@@ -627,11 +627,14 @@
             <h2>Be there when the <span class="accent-v">rift opens</span></h2>
             <p>ZYRAX is in development now. Leave your email and we'll send one message when the game launches — no spam, no newsletters.</p>
           </div>
-          <form class="notify-form" id="notifyForm" novalidate>
+          <form class="notify-form" id="notifyForm" novalidate
+                action="https://docs.google.com/forms/d/e/1FAIpQLSf84oyl0efROz74oY4kRWV54wi46CME8JKXFqChYAif3d1b3g/formResponse"
+                method="post" target="zyraxSignupFrame">
             <label for="notifyEmail" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
-            <input type="email" id="notifyEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <input type="email" id="notifyEmail" name="entry.1910568863" placeholder="you@example.com" autocomplete="email" required />
             <button type="submit" class="btn btn-blood">Notify Me</button>
           </form>
+          <iframe name="zyraxSignupFrame" id="zyraxSignupFrame" style="display:none" title="signup"></iframe>
           <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
           <div class="notify-done" id="notifyDone" hidden>
             <svg aria-hidden="true"><use href="#rune"/></svg>
@@ -680,18 +683,21 @@
         });
       })();
 
-      // Notify-me signup: validates in the browser and confirms in place.
+      // Notify-me signup: validates in the browser, posts to the Google Form
+      // in a hidden iframe, and confirms in place when the iframe loads.
       (function () {
         var form = document.getElementById("notifyForm");
         var input = document.getElementById("notifyEmail");
         var msg = document.getElementById("formMsg");
         var done = document.getElementById("notifyDone");
         var doneText = document.getElementById("doneText");
+        var frame = document.getElementById("zyraxSignupFrame");
+        var submitted = false;
         form.addEventListener("submit", function (e) {
-          e.preventDefault();
           var value = input.value.trim();
           var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
           if (!ok) {
+            e.preventDefault();
             input.setAttribute("aria-invalid", "true");
             msg.textContent = "Please enter a valid email address.";
             msg.className = "form-msg error";
@@ -699,7 +705,11 @@
             return;
           }
           input.removeAttribute("aria-invalid");
+          submitted = true;
           doneText.textContent = "We'll email " + value + " the day ZYRAX launches. One message — that's the whole deal.";
+        });
+        frame.addEventListener("load", function () {
+          if (!submitted) return;
           form.hidden = true;
           msg.hidden = true;
           done.hidden = false;
