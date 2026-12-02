@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYRAX — جرّب الديمو | Play the Demo</title>
+<meta name="description" content="افتح باكات ZYRAX واجمع الكروت — ديمو مجاني من لعبة الورق الخيالية. Open ZYRAX packs and collect cards — free demo of the dark fantasy card game.">
+<meta property="og:title" content="ZYRAX — جرّب الديمو | Play the Demo">
+<meta property="og:description" content="افتح باك واجمع الكروت! Open a pack and collect the cards!">
+<meta property="og:url" content="http://zyrax.is-an.ai/demo.html">
+<style>
+  :root{
+    --obsidian:#111111; --obsidian2:#1a1a1a; --obsidian3:#222222;
+    --blood:#A30D20; --blood-bright:#D21F36;
+    --silver:#BFC3CC; --violet:#6337A8; --gold:#C9A227;
+    --text:#F2F2F2; --muted:#9a9a9a;
+    --beast:#A30D20; --champion:#BFC3CC; --spell:#6337A8; --relic:#C9A227;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--obsidian); color:var(--text);
+    font-family:system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    min-height:100vh; line-height:1.6;
+  }
+  a{color:var(--silver);}
+  .wrap{max-width:960px; margin:0 auto; padding:16px;}
+  header{text-align:center; padding:24px 0 8px;}
+  .rune{width:72px; height:72px; margin:0 auto 8px; display:block;}
+  h1{font-size:44px; letter-spacing:6px; font-weight:900; line-height:1.1;}
+  h1 span{color:var(--blood-bright);}
+  .tagline{color:var(--muted); font-size:15px; margin-top:4px;}
+  .tagline b{color:var(--silver);}
+  .topbar{display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-size:14px;}
+  .topbar a{color:var(--silver); text-decoration:none;}
+  .stats{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px;}
+  .stat{background:var(--obsidian2); border:1px solid #333; border-radius:10px; padding:8px 14px; font-size:14px; text-align:center; min-width:110px;}
+  .stat b{display:block; font-size:20px; color:#fff;}
+  .stat .lbl{color:var(--muted); font-size:12px;}
+  .shard b{color:var(--gold);}
+  .section{margin:28px 0;}
+  .section h2{font-size:22px; margin-bottom:4px; text-align:center;}
+  .section .sub{text-align:center; color:var(--muted); font-size:14px; margin-bottom:16px;}
+  .odds{text-align:center; color:var(--muted); font-size:13px; margin-top:10px;}
+  .odds b{color:var(--silver);}
+  .pack-area{text-align:center;}
+  .pack{
+    width:170px; height:230px; margin:0 auto 16px; position:relative; cursor:pointer;
+    background:linear-gradient(160deg,#2a0a0f 0%, #111 55%, #1c0b1e 100%);
+    border:2px solid var(--blood); border-radius:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    box-shadow:0 0 34px rgba(163,13,32,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .pack:hover{transform:translateY(-3px) scale(1.02); box-shadow:0 0 44px rgba(163,13,32,.55);}
+  .pack.shaking{animation:shake .5s ease;}
+  @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}
+  .pack .rune-mini{width:64px; height:64px;}
+  .pack .pack-name{font-weight:900; letter-spacing:3px; font-size:18px;}
+  .pack .pack-sub{color:var(--muted); font-size:12px;}
+  .btn{
+    display:inline-block; border:none; cursor:pointer; font-family:inherit;
+    background:var(--blood); color:#fff; font-weight:800; font-size:18px;
+    padding:13px 34px; border-radius:12px; letter-spacing:.5px;
+    box-shadow:0 4px 18px rgba(163,13,32,.45);
+  }
+  .btn:hover{background:var(--blood-bright);}
+  .btn:disabled{opacity:.55; cursor:default;}
+  .btn.ghost{background:transparent; border:1px solid #555; color:var(--silver); box-shadow:none; font-size:14px; padding:9px 18px;}
+  .btn.ghost:hover{border-color:var(--silver); color:#fff;}
+  .btn.gold{background:var(--gold); color:#111; box-shadow:0 4px 18px rgba(201,162,39,.35);}
+  .btnrow{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+  .reveal{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:20px; min-height:20px;}
+  .summary{text-align:center; margin-top:16px; font-size:17px; min-height:28px;}
+  .summary .best{color:var(--gold); font-weight:800;}
+  /* ---- Card ---- */
+  .card{
+    width:158px; height:224px; border-radius:12px; position:relative; overflow:hidden;
+    background:var(--obsidian2); border:2px solid #555; flex:0 0 auto;
+    display:flex; flex-direction:column; color:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .card.beast{border-color:var(--beast);} .card.champion{border-color:var(--champion);}
+  .card.spell{border-color:var(--spell);} .card.relic{border-color:var(--relic);}
+  .card .art{height:112px; position:relative; overflow:hidden; background:#000;}
+  .card .art img{width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block;}
+  .card .art .drawn{width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+  .card .art .drawn svg{width:64px; height:64px; opacity:.9;}
+  .card.beast .art .drawn{background:radial-gradient(circle at 50% 35%, #5c0a13, #160507 75%);}
+  .card.champion .art .drawn{background:radial-gradient(circle at 50% 35%, #3a3f47, #101114 75%);}
+  .card.spell .art .drawn{background:radial-gradient(circle at 50% 35%, #3a1c66, #12081f 75%);}
+  .card.relic .art .drawn{background:radial-gradient(circle at 50% 35%, #6b5514, #171204 75%);}
+  .card .gem{
+    position:absolute; top:6px; inset-inline-start:6px; width:22px; height:22px;
+    transform:rotate(45deg); border-radius:4px; border:2px solid rgba(255,255,255,.65);
+  }
+  .gem.common{background:#8a8f98;} .gem.rare{background:#4A90D9;}
+  .gem.epic{background:var(--violet);} .gem.legendary{background:var(--gold);}
+  .card .cost{
+    position:absolute; top:6px; inset-inline-end:6px; width:26px; height:26px; border-radius:50%;
+    background:var(--blood); color:#fff; font-weight:900; font-size:14px;
+    display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,.5);
+  }
+  .card .body{padding:7px 8px 8px; flex:1; display:flex; flex-direction:column; gap:2px;}
+  .card .name-en{font-weight:800; font-size:14px; line-height:1.2;}
+  .card .name-ar{color:var(--silver); font-size:12px; line-height:1.3;}
+  .card .type{font-size:11px; color:var(--muted); margin-top:auto;}
+  .card .stats{display:flex; gap:8px; font-size:12px; font-weight:700; margin-top:2px;}
+  .card .stats span{background:rgba(255,255,255,.09); padding:1px 7px; border-radius:6px;}
+  .card .ability{font-size:11px; color:#d8d8d8; line-height:1.35; margin-top:2px;}
+  .card .count-badge{
+    position:absolute; bottom:6px; inset-inline-end:6px; background:#000; opacity:.85;
+    border:1px solid #777; color:#fff; font-size:12px; font-weight:800; padding:1px 8px; border-radius:8px;
+  }
+  .card.locked{filter:grayscale(1) brightness(.45);}
+  .card.locked .art .drawn{background:#000;}
+  .card .new-badge{
+    position:absolute; top:34px; inset-inline-start:6px; background:var(--gold); color:#111;
+    font-size:11px; font-weight:900; padding:1px 7px; border-radius:6px;
+  }
+  /* card back / flip */
+  .flip{perspective:800px;}
+  .flip .inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s ease;}
+  .flip .inner.flipped{transform:rotateY(180deg);}
+  .flip .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;}
+  .flip .face.back{transform:rotateY(180deg);}
+  .cardback{
+    width:158px; height:224px; border-radius:12px; border:2px solid var(--blood);
+    background:linear-gradient(160deg,#2a0a0f,#111 60%,#1c0b1e);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--silver);
+  }
+  .cardback .rune-mini{width:56px; height:56px;}
+  .cardback .t{letter-spacing:4px; font-weight:900; font-size:15px;}
+  /* collection */
+  .collection{display:grid; grid-template-columns:repeat(auto-fill, minmax(158px, 1fr)); gap:12px; justify-items:center;}
+  .collection .card{width:100%; max-width:180px;}
+  .note{text-align:center; color:var(--muted); font-size:13px; margin-top:14px;}
+  footer{text-align:center; color:var(--muted); font-size:13px; padding:28px 0 20px; border-top:1px solid #262626; margin-top:36px;}
+  footer a{color:var(--silver);}
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    background:#222; border:1px solid var(--gold); color:#fff; padding:10px 18px; border-radius:10px;
+    font-size:14px; display:none; z-index:50; box-shadow:0 6px 24px rgba(0,0,0,.6);
+  }
+  @media (max-width:520px){
+    h1{font-size:34px; letter-spacing:4px;}
+    .card{width:140px; height:204px;} .card .art{height:100px;}
+    .cardback{width:140px; height:204px;}
+    .collection{grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="index.html">← zyrax.is-an.ai</a>
+    <span>DEMO 1 — ديمو تجريبي</span>
+  </div>
+
+  <header>
+    <svg class="rune" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M18 12 L44 44 L34 56 L12 28 Z" fill="#A30D20"/>
+      <path d="M82 12 L56 44 L66 56 L88 28 Z" fill="#A30D20"/>
+      <path d="M18 88 L44 56 L34 44 L12 72 Z" fill="#A30D20"/>
+      <path d="M82 88 L56 56 L66 44 L88 72 Z" fill="#A30D20"/>
+      <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#6337A8" stroke="#BFC3CC" stroke-width="2"/>
+    </svg>
+    <h1>ZY<span>RAX</span></h1>
+    <p class="tagline"><b>جرّب الديمو — افتح باك واجمع الكروت</b><br>Try the demo — open a pack and collect the cards</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="statPacks">0</b><span class="lbl">باكات مفتوحة<br>Packs opened</span></div>
+    <div class="stat"><b id="statOwned">0 / 20</b><span class="lbl">كروت مملوكة<br>Cards owned</span></div>
+    <div class="stat shard"><b id="statShards">0</b><span class="lbl">شظايا ⬥ Shards</span></div>
+  </div>
+
+  <section class="section pack-area">
+    <h2>افتح باك 🎴</h2>
+    <p class="sub">5 كروت في كل باك — من غير فلوس، جرّب حظك<br>5 cards in every pack — free, test your luck</p>
+    <div class="pack" id="pack" title="افتح باك / Open a pack">
+      <svg class="rune-mini" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M18 12 L44 44 L34 56 L12 28 Z" fill="#A30D20"/>
+        <path d="M82 12 L56 44 L66 56 L88 28 Z" fill="#A30D20"/>
+        <path d="M18 88 L44 56 L34 44 L12 72 Z" fill="#A30D20"/>
+        <path d="M82 88 L56 56 L66 44 L88 72 Z" fill="#A30D20"/>
+        <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#6337A8" stroke="#BFC3CC" stroke-width="2"/>
+      </svg>
+      <div class="pack-name">ZYRAX</div>
+      <div class="pack-sub">باك تجريبي • Demo Pack</div>
+    </div>
+    <button class="btn" id="openBtn">افتح باك • Open Pack</button>
+    <p class="odds">نسب السحب: عادي <b>70%</b> • نادر <b>20%</b> • ملحمي <b>8%</b> • أسطوري <b>2%</b><br>
+    Drop rates: Common 70% • Rare 20% • Epic 8% • Legendary 2%</p>
+    <div class="reveal" id="reveal"></div>
+    <div class="summary" id="summary"></div>
+    <div class="btnrow" id="afterRow" style="display:none">
+      <button class="btn gold" id="shareBtn">شارك سحبتك • Share your pull</button>
+      <button class="btn ghost" id="againBtn">افتح باك تاني • Open another</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>مجموعتي • My Collection</h2>
+    <p class="sub">الكروت المكررة بتتحول لشظايا (شظية واحدة لكل تكرار)<br>Duplicates turn into shards (1 shard per duplicate)</p>
+    <div class="collection" id="collection"></div>
+    <div class="btnrow">
+      <button class="btn ghost" id="resetBtn">إعادة تعيين المجموعة • Reset collection</button>
+    </div>
+    <p class="note">المجموعة محفوظة على جهازك (localStorage) — الديمو تجريبي ومش بيأثر على حسابك في اللعبة الكاملة.<br>
+    Your collection is saved on your device — this is a demo and does not affect your account in the full game.</p>
+  </section>
+
+  <footer>
+    ZYRAX — AWAKEN YOUR POWER.<br>
+    <a href="index.html">الصفحة الرئيسية • Home</a> • <a href="http://zyrax.is-an.ai/">zyrax.is-an.ai</a><br>
+    اللعبة الكاملة قريباً • Full game coming soon
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- Data ---------- */
+var RAW = "https://raw.githubusercontent.com/abdelrahmanyhshahin-hue/zyrax/main/art/";
+var TYPE_AR = {beast:"وحش", champion:"بطل", spell:"تعويذة", relic:"أثر"};
+var TYPE_EN = {beast:"Beast", champion:"Champion", spell:"Spell", relic:"Relic"};
+var RARITY_AR = {common:"عادي", rare:"نادر", epic:"ملحمي", legendary:"أسطوري"};
+var RARITY_EN = {common:"Common", rare:"Rare", epic:"Epic", legendary:"Legendary"};
+var RARITY_RANK = {common:1, rare:2, epic:3, legendary:4};
+
+var CARDS = [
+  /* --- 4 sample cards (with art) --- */
+  {id:"drake",    en:"Infernal Drake",  ar:"التنين الملتهب", type:"beast",    rarity:"rare",      atk:5, hp:4, cost:4, art:RAW+"drake.webp",    ability:"Burning Strike — ضرر ناري لكل الأعداء"},
+  {id:"warden",   en:"Ashen Warden",    ar:"الحارس الرمادي", type:"champion", rarity:"epic",      atk:3, hp:6, cost:4, art:RAW+"warden.webp",   ability:"Last Stand — يصمد مرة واحدة بدل ما يسقط"},
+  {id:"rift",     en:"Rift Collapse",   ar:"انهيار الصدع",   type:"spell",    rarity:"rare",      atk:null, hp:null, cost:3, art:RAW+"rift.webp",     ability:"أبعد كارت عدو من اللعب"},
+  {id:"doomfall", en:"Doomfall Edge",   ar:"سيف الهلاك",     type:"relic",    rarity:"legendary", atk:null, hp:null, cost:5, art:RAW+"doomfall.webp", ability:"سيف سقط مع نجم محتضر"},
+  /* --- 16 Commons (code-drawn) --- */
+  {id:"ember-cub",   en:"Ember Cub",         ar:"شبل الجمر",          type:"beast",    rarity:"common", atk:1, hp:2, cost:1, art:null, ability:""},
+  {id:"ash-rat",     en:"Ash Rat",           ar:"جرذ الرماد",         type:"beast",    rarity:"common", atk:1, hp:1, cost:1, art:null, ability:""},
+  {id:"thorn-wolf",  en:"Thorn Wolf",        ar:"ذئب الشوك",          type:"beast",    rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""},
+  {id:"mire-toad",   en:"Mire Toad",         ar:"ضفدع المستنقع",      type:"beast",    rarity:"common", atk:1, hp:3, cost:1, art:null, ability:""},
+  {id:"cinder-bat",  en:"Cinder Bat",        ar:"خفاش الجمر",         type:"beast",    rarity:"common", atk:2, hp:1, cost:1, art:null, ability:""},
+  {id:"frost-hare",  en:"Frost Hare",        ar:"أرنب الصقيع",        type:"beast",    rarity:"common", atk:1, hp:2, cost:2, art:null, ability:""},
+  {id:"grave-moth",  en:"Grave Moth",        ar:"عثة القبر",          type:"beast",    rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""},
+  {id:"stone-boar",  en:"Stone Boar",        ar:"خنزير الحجر",        type:"beast",    rarity:"common", atk:3, hp:3, cost:3, art:null, ability:""},
+  {id:"dusk-serpent",en:"Dusk Serpent",      ar:"أفعى الغسق",         type:"beast",    rarity:"common", atk:3, hp:2, cost:3, art:null, ability:""},
+  {id:"hollow-hound",en:"Hollow Hound",      ar:"كلب الفراغ",         type:"beast",    rarity:"common", atk:2, hp:3, cost:2, art:null, ability:""},
+  {id:"plague-crow", en:"Plague Crow",       ar:"غراب الطاعون",       type:"beast",    rarity:"common", atk:2, hp:1, cost:2, art:null, ability:""},
+  {id:"iron-stag",   en:"Iron Antler Stag",  ar:"أيل القرون الحديدية", type:"beast",    rarity:"common", atk:3, hp:4, cost:3, art:null, ability:""},
+  {id:"squire",      en:"Squire of Ash",     ar:"فارس الرماد الصغير", type:"champion", rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""},
+  {id:"blade-recruit",en:"Blade Recruit",    ar:"مجند السيف",         type:"champion", rarity:"common", atk:2, hp:1, cost:1, art:null, ability:""},
+  {id:"shield-bearer",en:"Shield Bearer",    ar:"حامل الدرع",         type:"champion", rarity:"common", atk:1, hp:4, cost:2, art:null, ability:"Taunt — لازم يتضرب الأول"},
+  {id:"rune-acolyte",en:"Rune Acolyte",      ar:"تلميذ الرون",         type:"champion", rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""}
+];
+var BY_ID = {};
+CARDS.forEach(function(c){ BY_ID[c.id] = c; });
+
+/* ---------- Type glyphs (code-drawn SVG) ---------- */
+function glyph(type){
+  if(type==="beast") return '<svg viewBox="0 0 64 64"><path d="M10 52 L26 14 L32 30 L38 14 L54 52 L44 40 L32 52 L20 40 Z" fill="#D21F36" stroke="#F2F2F2" stroke-width="1.5"/></svg>';
+  if(type==="champion") return '<svg viewBox="0 0 64 64"><path d="M32 8 L52 16 V32 C52 46 44 54 32 58 C20 54 12 46 12 32 V16 Z" fill="#BFC3CC" stroke="#111" stroke-width="2"/><path d="M32 18 L32 48 M22 26 L42 26" stroke="#111" stroke-width="3"/></svg>';
+  if(type==="spell") return '<svg viewBox="0 0 64 64"><path d="M32 8 L50 32 L32 56 L14 32 Z" fill="#6337A8" stroke="#BFC3CC" stroke-width="2"/><path d="M32 20 L42 32 L32 44 L22 32 Z" fill="#BFC3CC"/></svg>';
+  return '<svg viewBox="0 0 64 64"><path d="M32 6 L38 22 L32 58 L26 22 Z" fill="#C9A227" stroke="#111" stroke-width="1.5"/><path d="M20 26 L44 26" stroke="#C9A227" stroke-width="4"/></svg>';
+}
+
+/* ---------- Card HTML ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function cardHTML(c, opts){
+  opts = opts || {};
+  var artInner = c.art
+    ? '<img src="'+esc(c.art)+'" alt="'+esc(c.en)+'" loading="lazy">'
+    : '<div class="drawn">'+glyph(c.type)+'</div>';
+  var stats = "";
+  if(c.atk !== null && c.atk !== undefined){
+    stats = '<div class="stats"><span>ATK '+c.atk+'</span><span>HP '+c.hp+'</span></div>';
+  }
+  var ability = c.ability ? '<div class="ability">'+esc(c.ability)+'</div>' : "";
+  var count = (opts.count && opts.count > 1) ? '<div class="count-badge">×'+opts.count+'</div>' : "";
+  var isNew = opts.isNew ? '<div class="new-badge">جديد! NEW</div>' : "";
+  return '<div class="card '+c.type+'">'
+    + '<div class="art">'+artInner
+    + '<div class="gem '+c.rarity+'" title="'+esc(RARITY_EN[c.rarity])+'"></div>'
+    + '<div class="cost">'+c.cost+'</div>'+ isNew +'</div>'
+    + '<div class="body"><div class="name-en">'+esc(c.en)+'</div>'
+    + '<div class="name-ar">'+esc(c.ar)+'</div>'
+    + '<div class="type">'+esc(TYPE_AR[c.type])+' • '+esc(TYPE_EN[c.type])+' — '+esc(RARITY_AR[c.rarity])+' • '+esc(RARITY_EN[c.rarity])+'</div>'
+    + stats + ability + '</div>' + count + '</div>';
+}
+function cardBackHTML(){
+  return '<div class="cardback"><svg class="rune-mini" viewBox="0 0 100 100"><path d="M18 12 L44 44 L34 56 L12 28 Z" fill="#A30D20"/><path d="M82 12 L56 44 L66 56 L88 28 Z" fill="#A30D20"/><path d="M18 88 L44 56 L34 44 L12 72 Z" fill="#A30D20"/><path d="M82 88 L56 56 L66 44 L88 72 Z" fill="#A30D20"/><path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#6337A8" stroke="#BFC3CC" stroke-width="2"/></svg><div class="t">ZYRAX</div></div>';
+}
+
+/* ---------- Storage ---------- */
+var KEY = "zyrax_demo_collection_v1";
+function loadState(){
+  try{
+    var s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(s && typeof s === "object" && s.counts) return s;
+  }catch(e){}
+  return {counts:{}, shards:0, packs:0, best:null};
+}
+function saveState(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+var state = loadState();
+
+/* ---------- Pack logic ---------- */
+function rollRarity(){
+  var r = Math.random()*100;
+  if(r < 70) return "common";
+  if(r < 90) return "rare";
+  if(r < 98) return "epic";
+  return "legendary";
+}
+function pickByRarity(rarity){
+  var pool = CARDS.filter(function(c){ return c.rarity === rarity; });
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function openPack(){
+  var packEl = document.getElementById("pack");
+  var btn = document.getElementById("openBtn");
+  var reveal = document.getElementById("reveal");
+  var summary = document.getElementById("summary");
+  var afterRow = document.getElementById("afterRow");
+  btn.disabled = true; afterRow.style.display = "none";
+  packEl.classList.add("shaking");
+  var pulled = [];
+  for(var i=0;i<5;i++){ pulled.push(pickByRarity(rollRarity())); }
+  setTimeout(function(){
+    packEl.classList.remove("shaking");
+    reveal.innerHTML = "";
+    summary.textContent = "";
+    pulled.forEach(function(c, idx){
+      var wasOwned = !!state.counts[c.id];
+      var wrap = document.createElement("div");
+      wrap.className = "flip";
+      wrap.innerHTML = '<div class="inner"><div class="face">'+cardBackHTML()+'</div><div class="face back">'+cardHTML(c, {isNew:!wasOwned})+'</div></div>';
+      reveal.appendChild(wrap);
+      setTimeout(function(){ wrap.querySelector(".inner").classList.add("flipped"); }, 350 + idx*500);
+    });
+    /* apply to collection after the reveal starts */
+    setTimeout(function(){
+      pulled.forEach(function(c){
+        if(state.counts[c.id]){ state.counts[c.id]++; state.shards++; }
+        else { state.counts[c.id] = 1; }
+        if(!state.best || RARITY_RANK[c.rarity] > RARITY_RANK[BY_ID[state.best].rarity]){
+          state.best = c.id;
+        }
+      });
+      state.packs++;
+      saveState(state);
+      renderAll();
+      var best = pulled.slice().sort(function(a,b){ return RARITY_RANK[b.rarity]-RARITY_RANK[a.rarity]; })[0];
+      var news = pulled.filter(function(c){ return state.counts[c.id] === 1; }).length;
+      summary.innerHTML = "أفضل سحبة: <span class=\"best\">"+esc(best.ar)+" ("+esc(RARITY_AR[best.rarity])+")</span>"
+        + " • Best pull: <span class=\"best\">"+esc(best.en)+" ("+esc(RARITY_EN[best.rarity])+")</span>"
+        + (news ? " • "+news+" كارت جديد! "+news+" new card"+(news>1?"s":"")+"!" : " • كلها مكررة → +"+(5-news)+" شظية");
+      btn.disabled = false;
+      afterRow.style.display = "flex";
+    }, 350 + 5*500 + 350);
+  }, 550);
+}
+
+/* ---------- Collection render ---------- */
+function renderStats(){
+  var owned = Object.keys(state.counts).length;
+  document.getElementById("statPacks").textContent = state.packs;
+  document.getElementById("statOwned").textContent = owned + " / " + CARDS.length;
+  document.getElementById("statShards").textContent = state.shards;
+}
+function renderCollection(){
+  var el = document.getElementById("collection");
+  el.innerHTML = "";
+  CARDS.forEach(function(c){
+    var n = state.counts[c.id] || 0;
+    var wrap = document.createElement("div");
+    if(n > 0){
+      wrap.innerHTML = cardHTML(c, {count:n});
+    }else{
+      wrap.innerHTML = '<div class="card '+c.type+' locked">'
+        + '<div class="art"><div class="drawn">'+glyph(c.type)+'</div><div class="gem '+c.rarity+'"></div><div class="cost">?</div></div>'
+        + '<div class="body"><div class="name-en">???</div><div class="name-ar">لم تُسحب بعد</div>'
+        + '<div class="type">'+esc(TYPE_AR[c.type])+' • '+esc(TYPE_EN[c.type])+' — '+esc(RARITY_AR[c.rarity])+' • '+esc(RARITY_EN[c.rarity])+'</div></div></div>';
+    }
+    el.appendChild(wrap.firstChild);
+  });
+}
+function renderAll(){ renderStats(); renderCollection(); }
+
+/* ---------- Share ---------- */
+function shareText(){
+  if(state.best){
+    var c = BY_ID[state.best];
+    return "سحبت «"+c.ar+"» ("+RARITY_AR[c.rarity]+") في ديمو ZYRAX! جرّب الديمو وافتح باكات: http://zyrax.is-an.ai/demo.html\n"
+      + "I pulled "+c.en+" ("+RARITY_EN[c.rarity]+") in the ZYRAX demo! Try it: http://zyrax.is-an.ai/demo.html";
+  }
+  return "جرّب ديمو ZYRAX — افتح باك واجمع الكروت: http://zyrax.is-an.ai/demo.html\nTry the ZYRAX demo — open a pack and collect the cards: http://zyrax.is-an.ai/demo.html";
+}
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.style.display = "block";
+  setTimeout(function(){ t.style.display = "none"; }, 2600);
+}
+function doShare(){
+  var text = shareText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("اتنسخ! Copied!"); }
+    catch(e){ toast("انسخ النص يدوياً — Copy the text manually"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("اتنسخ! Copied — شاركه مع أصحابك!"); }, fallback);
+  }else{ fallback(); }
+}
+
+/* ---------- Wire up ---------- */
+document.getElementById("openBtn").addEventListener("click", openPack);
+document.getElementById("pack").addEventListener("click", function(){ if(!document.getElementById("openBtn").disabled) openPack(); });
+document.getElementById("againBtn").addEventListener("click", openPack);
+document.getElementById("shareBtn").addEventListener("click", doShare);
+document.getElementById("resetBtn").addEventListener("click", function(){
+  if(confirm("متأكد؟ هتمسح كل الكروت والشظايا.\nAre you sure? This clears all cards and shards.")){
+    state = {counts:{}, shards:0, packs:0, best:null};
+    saveState(state); renderAll();
+    document.getElementById("reveal").innerHTML = "";
+    document.getElementById("summary").textContent = "";
+    document.getElementById("afterRow").style.display = "none";
+    toast("تمت إعادة التعيين • Collection reset");
+  }
+});
+renderAll();
+</script>
+</body>
+</html>
