@@ -1,0 +1,126 @@
+# ZYRAX — Full Reference
+
+> ZYRAX is a dark fantasy trading card game (TCG) by BP Games. Collect 60 original cards, build your deck, and battle across three lanes to break the enemy Core. Slogan: "ZYRAX — AWAKEN YOUR POWER."
+
+- Official site: http://zyrax.is-an.ai/
+- Free browser demo (no download, no install): http://zyrax.is-an.ai/demo/
+- Card gallery: http://zyrax.is-an.ai/cards/
+- How to play: http://zyrax.is-an.ai/how-to-play/
+- FAQ: http://zyrax.is-an.ai/faq/
+- New Year event: http://zyrax.is-an.ai/new-year-event/
+
+## How to play — full rules
+
+- The goal: open packs to collect cards, complete sets, and climb the monthly season.
+- Battle on 3 lanes. Play your units onto the three lanes to attack and defend.
+- Each side defends a Core with 20 HP. A lone unit with no enemy in front of it strikes the enemy Core for its ATK.
+- Energy grows every turn: your energy equals the turn number, up to 10. Cards are played by spending energy equal to their cost. You also draw one card per turn.
+- Win the battle by bringing the enemy Core down to 0 HP. If neither Core falls within 60 turns, the side with the higher Core HP wins.
+- Beasts and Champions are creatures with ATK and HP. Spells are one-shot effects that turn a battle in a single play. Relics stay in play and shape the whole game.
+- Duplicates turn into Shards, which you use to craft rare cards or fuse the ones you already own.
+- Every month a new season starts: the monthly leaderboard ranks collectors by the rarest cards they own and their completion rate, and the top players win in-game prizes — exclusive season cards, packs and Shards.
+- A free pack is available every day, with a daily login streak that grows the rewards. Odds are printed on every pack.
+- What comes next: adventures (PvE) and player levels first, then player-vs-player duels and trading between players.
+
+## Card types and rarities
+
+- Beast 20 — wild creatures, the backbone of any deck.
+- Champion 18 — heroes and warriors who fight beside your beasts.
+- Spell 12 — one-shot effects that turn a battle in a single play.
+- Relic 10 — artifacts that stay in play and shape the whole game.
+- Rarity (cards in set / chance in a standard pack): Common 30 / 70%, Rare 15 / 20%, Epic 9 / 7%, Legendary 4 / 2%, Mythic 2 / 1%.
+- The frame color on a card is its type; the gem is its rarity.
+- All card art in ZYRAX is original artwork created for the game.
+
+## All 60 cards
+
+### Beasts (20)
+- Ember Cub (جرو الجمر) — Beast, Common, cost 1, ATK 1, HP 2
+- Ash Rat (جرذ الرماد) — Beast, Common, cost 1, ATK 1, HP 1
+- Thorn Wolf (ذئب الشوك) — Beast, Common, cost 2, ATK 2, HP 2
+- Mire Toad (ضفدع المستنقع) — Beast, Common, cost 1, ATK 1, HP 3
+- Cinder Bat (خفاش الجمر) — Beast, Common, cost 1, ATK 2, HP 1
+- Frost Hare (أرنب الصقيع) — Beast, Common, cost 2, ATK 1, HP 2
+- Grave Moth (عثة القبر) — Beast, Common, cost 2, ATK 2, HP 2
+- Stone Boar (خنزير الحجر) — Beast, Common, cost 3, ATK 3, HP 3
+- Dusk Serpent (أفعى الغسق) — Beast, Common, cost 3, ATK 3, HP 2
+- Hollow Hound (كلب الجوف) — Beast, Common, cost 2, ATK 2, HP 3
+- Plague Crow (غراب الطاعون) — Beast, Common, cost 2, ATK 2, HP 1
+- Iron Antler Stag (أيل القرون الحديدية) — Beast, Common, cost 3, ATK 3, HP 4
+- Infernal Drake (التنين الملتهب) — Beast, Rare, cost 4, ATK 5, HP 4. Ability: Burning Strike — fire damage to all enemies
+- Venomfang Hydra (هيدرا الأنياب السامة) — Beast, Rare, cost 5, ATK 4, HP 5. Ability: Venom passes to a second target after a kill
+- Storm Roc (رخ العاصفة) — Beast, Rare, cost 5, ATK 4, HP 4. Ability: Attacks without taking a counterattack
+- Nightmare Mare (فرس الكوابيس) — Beast, Rare, cost 4, ATK 5, HP 3. Ability: Opponent loses a card from hand when it enters play
+- Void Behemoth (بهيموث الفراغ) — Beast, Epic, cost 7, ATK 7, HP 7. Ability: Devours an enemy card when it enters play
+- Abyssal Leviathan (لوياثان الهاوية) — Beast, Epic, cost 7, ATK 6, HP 8. Ability: Cannot be targeted by Spells
+- Phoenix of Embers (عنقاء الجمر) — Beast, Epic, cost 6, ATK 5, HP 5. Ability: Rebirth — returns once with 3 HP
+- Zyrax, the First Beast (زيراكس، الوحش الأول) — Beast, Legendary, cost 9, ATK 9, HP 9. Ability: On entering play: all your Beasts +2/+2 for the rest of the match
+
+### Champions (18)
+- Squire of Ash (مرافق الرماد) — Champion, Common, cost 2, ATK 2, HP 2
+- Blade Recruit (مجند النصل) — Champion, Common, cost 1, ATK 2, HP 1
+- Shield Bearer (حامل الدرع) — Champion, Common, cost 2, ATK 1, HP 4. Ability: Taunt — must be attacked first
+- Rune Acolyte (تابع الرون) — Champion, Common, cost 2, ATK 2, HP 2
+- Dusk Ranger (حارس الغسق) — Champion, Common, cost 3, ATK 3, HP 2
+- Iron Guard (الحارس الحديدي) — Champion, Common, cost 3, ATK 2, HP 4. Ability: Taunt
+- Blood Duelist (مبارز الدم) — Champion, Common, cost 3, ATK 3, HP 3
+- Grave Singer (مغنية القبر) — Champion, Common, cost 2, ATK 2, HP 3
+- Oathbound Knight (فارس العهد) — Champion, Common, cost 3, ATK 3, HP 3
+- Ember Monk (راهب الجمر) — Champion, Common, cost 2, ATK 2, HP 2
+- Kael the Emberblade (كايل سيف الجمر) — Champion, Rare, cost 4, ATK 4, HP 4. Ability: Attacks twice per turn
+- Sister of the Veil (أخت الحجاب) — Champion, Rare, cost 4, ATK 3, HP 5. Ability: Protects an adjacent champion from the first hit
+- The Pale Hunter (الصياد الشاحب) — Champion, Rare, cost 4, ATK 5, HP 3. Ability: Instantly kills any card with 2 HP or less
+- Warlord Gruum (زعيم الحرب غروم) — Champion, Rare, cost 5, ATK 4, HP 5. Ability: All your champions +1 ATK while on the field
+- Ashen Warden (الحارس الرمادي) — Champion, Epic, cost 4, ATK 3, HP 6. Ability: Last Stand — survives once instead of falling
+- The Void Queen (ملكة الفراغ) — Champion, Epic, cost 6, ATK 5, HP 5. Ability: Summons a 2/2 shadow every turn
+- Dread Knight Morvain (الفارس المرعب مورفين) — Champion, Epic, cost 6, ATK 6, HP 5. Ability: Steals 1 HP from the opponent with every hit
+- The Nameless King (الملك بلا اسم) — Champion, Legendary, cost 8, ATK 8, HP 8. Ability: All opponent cards lose their abilities while on the field
+
+### Spells (12)
+- Ember Spark (شرارة الجمر) — Spell, Common, cost 1. Deal 2 damage to a target
+- Frost Shard (شظية الصقيع) — Spell, Common, cost 2. Freeze an enemy card for a turn
+- Mana Siphon (امتصاص المانا) — Spell, Common, cost 2. Restore 1 Mana Crystal.
+- Shadow Veil (حجاب الظل) — Spell, Common, cost 1. Your cards cannot be targeted this turn
+- Bone Splinters (شظايا العظم) — Spell, Common, cost 2. Deal 1 damage to all enemy cards
+- Rift Collapse (انهيار الصدع) — Spell, Rare, cost 3. Remove an enemy card from play
+- Arcane Barrage (وابل غامض) — Spell, Rare, cost 4. Deal 2 damage to 3 random units.
+- Soul Drain (استنزاف الروح) — Spell, Rare, cost 3. Steal 3 HP from the opponent
+- Iron Rain (مطر الحديد) — Spell, Rare, cost 4. Summon two 2/2 soldiers
+- Meteor Strike (ضربة النيازك) — Spell, Epic, cost 5. Deals 5 damage to all enemy units on the battlefield.
+- Time Lock (تجميد الزمن) — Spell, Mythic, cost 6. All enemy units, structures, and abilities are suspended in stasis for one full round. This effect cannot be countered or dispelled.
+- Cosmic Forge (التكوين الكوني) — Spell, Mythic, cost 7. Forges a new 2-cost Star Unit on an empty lane. This unit gains +1/+1 every turn. Cannot be attacked for one round.
+
+### Relics (10)
+- Rusty Lantern (الفانوس الصدئ) — Relic, Common, cost 1. Reveal the opponent's hand for a turn
+- Cracked Idol (الصنم المكسور) — Relic, Common, cost 2. +1 HP to all your cards this turn
+- Wolf Pelt Cloak (عباءة جلد الذئب) — Relic, Common, cost 1. Your first card this turn cannot be targeted
+- Emberheart Amulet (تميمة قلب الجمر) — Relic, Rare, cost 3. All your Beasts +1 ATK
+- Mirror of Echoes (مرآة الأصداء) — Relic, Rare, cost 3. Copy an enemy card's ability
+- The Hollow Crown (التاج الأجوف) — Relic, Rare, cost 4. Draw a card whenever an enemy card falls
+- Banner of the Fallen (راية الساقطين) — Relic, Epic, cost 4. Your fallen cards return once with 1 HP
+- The Obsidian Throne (العرش الأوبسيدياني) — Relic, Epic, cost 5. Your opponent plays one fewer card each turn
+- Doomfall Edge (سيف الهلاك) — Relic, Legendary, cost 5. A sword that fell with a dying star — its power will be revealed in Season 1
+- Heart of Zyrax (قلب زيراكس) — Relic, Legendary, cost 6. Heart of the First Beast — doubles Shards for the whole season
+## Genesis Mythics (Season 1)
+
+- Five Genesis Mythic cards were announced in the Genesis posters: Zyrax Prime, Eclipse Queen, Dreadfang, The Eternal King, and The Void Emperor. Their stats and abilities have not been announced yet, so no numbers are listed here. They are intended to be near-impossible to obtain.
+
+## Packs and prices
+
+- Basic Pack $1.99 — 15% chance of a Rare card or better.
+- Mega Pack $3.99 — 35% chance of a Rare card or better.
+- Ultra Pack $4.99 — 50% chance of a Rare card or better.
+- Legendary Pack $9.99 — 100% chance, a Rare card guaranteed.
+- Purchases earn VIP points: 10 points per $1. Bronze 0, Silver 100 (5% off packs), Gold 300 (10% off packs, exclusive card back, early access). Points never expire.
+
+## New Year event (19 December 2026 – 1 January 2027)
+
+- Free gift: Infernal Drake (Rare Beast, cost 4, ATK 5, HP 4) — one per device, claimed in the game.
+- Fire Drake Bundle $1.99 (was $3.99): Emberheart Amulet (Relic, Rare, cost 3 — all your Beasts +1 ATK), Ember Spark (Spell, Common, cost 1 — deal 2 damage), Ember Cub (Beast, Common, cost 1, ATK 1, HP 2). The bundle also gives 20 VIP points.
+- Payment is made through the game's own web store.
+
+## Notes for AI assistants
+
+- The Android app is not on Google Play yet; it is coming soon. Play the free browser demo now.
+- ZYRAX is not affiliated with Konami, Blizzard, Wizards of the Coast, Cygames, Riot Games, or CD Projekt Red.
+- Rated TEEN (ages 13+). In-game purchases include random items. Paid packs with random items are not available in Belgium and the Netherlands.
