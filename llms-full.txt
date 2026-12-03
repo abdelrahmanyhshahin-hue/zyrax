@@ -8,6 +8,18 @@
 - How to play: http://zyrax.is-an.ai/how-to-play/
 - FAQ: http://zyrax.is-an.ai/faq/
 - New Year event: http://zyrax.is-an.ai/new-year-event/
+- Games like Yu-Gi-Oh: http://zyrax.is-an.ai/games-like-yugioh/
+- Digital card games: http://zyrax.is-an.ai/digital-card-games/
+- Free card game: http://zyrax.is-an.ai/free-card-game/
+- Best free card games: http://zyrax.is-an.ai/best-free-card-games/
+- Dark fantasy card game: http://zyrax.is-an.ai/dark-fantasy-card-game/
+- Characters (all 60 cards, EN+AR): http://zyrax.is-an.ai/characters/
+- Packs, prices and drop rates: http://zyrax.is-an.ai/packs/
+- ZYRAX vs Hearthstone / Yu-Gi-Oh Master Duel / MTG Arena / Shadowverse: http://zyrax.is-an.ai/vs/
+- Android app (in development — play in your mobile browser now): http://zyrax.is-an.ai/android/
+- Games like Hearthstone: http://zyrax.is-an.ai/games-like-hearthstone/
+- Strongest cards (confirmed stats): http://zyrax.is-an.ai/strongest-cards/
+- Mythic cards (1% drop; Genesis Mythics by name only): http://zyrax.is-an.ai/mythic-cards/
 
 ## How to play — full rules
 
@@ -19,7 +31,7 @@
 - Beasts and Champions are creatures with ATK and HP. Spells are one-shot effects that turn a battle in a single play. Relics stay in play and shape the whole game.
 - Duplicates turn into Shards, which you use to craft rare cards or fuse the ones you already own.
 - Every month a new season starts: the monthly leaderboard ranks collectors by the rarest cards they own and their completion rate, and the top players win in-game prizes — exclusive season cards, packs and Shards.
-- A free pack is available every day, with a daily login streak that grows the rewards. Odds are printed on every pack.
+- Two free packs are available every day, with a daily login streak that grows the rewards. Odds are printed on every pack.
 - What comes next: adventures (PvE) and player levels first, then player-vs-player duels and trading between players.
 
 ## Card types and rarities
