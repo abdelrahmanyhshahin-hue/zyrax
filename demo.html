@@ -141,6 +141,56 @@
     background:#222; border:1px solid var(--gold); color:#fff; padding:10px 18px; border-radius:10px;
     font-size:14px; display:none; z-index:50; box-shadow:0 6px 24px rgba(0,0,0,.6);
   }
+  /* ---- New Year event ---- */
+  .event{
+    margin:22px 0 6px; border:2px solid var(--gold); border-radius:16px; overflow:hidden;
+    background:linear-gradient(160deg,#2a0a0f 0%, #111 50%, #241305 100%);
+    box-shadow:0 0 34px rgba(201,162,39,.28); position:relative;
+  }
+  .event .banner{padding:20px 14px 12px; text-align:center; position:relative; overflow:hidden;}
+  .event .banner h2{font-size:26px; color:#fff;}
+  .event .banner h2 .gold{color:var(--gold);}
+  .event .banner .sub{color:var(--silver); font-size:14px; margin-top:2px;}
+  .event .banner .dates{color:var(--muted); font-size:13px; margin-top:6px;}
+  .ember{position:absolute; border-radius:50%; pointer-events:none; animation:rise linear infinite;}
+  @keyframes rise{0%{transform:translateY(0); opacity:0;}15%{opacity:.9;}100%{transform:translateY(-90px); opacity:0;}}
+  .countdown{display:flex; gap:8px; justify-content:center; margin:12px 0 4px; flex-wrap:wrap;}
+  .cd-box{background:rgba(0,0,0,.45); border:1px solid #6b5514; border-radius:10px; min-width:64px; padding:6px 8px;}
+  .cd-box b{display:block; font-size:22px; color:var(--gold); line-height:1.1;}
+  .cd-box span{font-size:11px; color:var(--muted);}
+  .event .part{padding:16px 14px 20px; border-top:1px solid #333; text-align:center; position:relative;}
+  .event .part h3{font-size:20px; margin-bottom:2px;}
+  .event .part .sub{color:var(--muted); font-size:13px; margin-bottom:14px;}
+  .event .gift-card{display:flex; justify-content:center; margin-bottom:14px;}
+  .event .gift-card .card{box-shadow:0 0 26px rgba(201,162,39,.35);}
+  .btn.claimed{background:#2e7d32; box-shadow:none; color:#fff;}
+  .btn.reserved{background:#2e7d32; box-shadow:none; color:#fff;}
+  .price-row{display:flex; gap:10px; align-items:center; justify-content:center; margin:12px 0 4px; flex-wrap:wrap;}
+  .price-old{color:var(--muted); text-decoration:line-through; font-size:18px;}
+  .price-new{color:var(--gold); font-weight:900; font-size:28px;}
+  .badge-50{background:var(--blood); color:#fff; font-weight:900; font-size:14px; padding:3px 10px; border-radius:8px;}
+  .bundle-cards{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:10px 0 14px;}
+  .synergy{color:var(--silver); font-size:14px; max-width:560px; margin:0 auto 6px;}
+  .synergy b{color:var(--gold);}
+  .reserve-note{color:var(--muted); font-size:13px; margin-top:10px;}
+  .burst{position:absolute; width:8px; height:8px; border-radius:50%; pointer-events:none; animation:burst .9s ease-out forwards;}
+  @keyframes burst{0%{transform:translate(0,0) scale(1); opacity:1;}100%{transform:translate(var(--dx),var(--dy)) scale(.4); opacity:0;}}
+  .coming-soon{display:inline-block; border:1.5px solid var(--gold); color:var(--gold); font-weight:900; font-size:13px; letter-spacing:2px; padding:3px 12px; border-radius:20px; margin-top:10px;}
+  .cd-label{color:var(--muted); font-size:13px; margin-top:10px;}
+  .btn.locked{opacity:.6; cursor:not-allowed; background:#333; color:#bbb; box-shadow:none;}
+  .vip-earn{display:inline-block; border:1px solid var(--gold); color:var(--gold); font-weight:800; font-size:13px; padding:3px 12px; border-radius:20px; margin:8px 0 2px;}
+  .redeem{margin-top:16px; border-top:1px dashed #444; padding-top:14px;}
+  .redeem-label{font-weight:800; font-size:15px; margin-bottom:8px;}
+  .redeem-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  .redeem-row input{background:#000; border:1px solid #555; color:#fff; border-radius:10px; padding:10px 12px; font-size:15px; font-family:inherit; width:220px; text-transform:uppercase; letter-spacing:1px;}
+  .redeem-row input:disabled{opacity:.5;}
+  .tiers{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:12px 0 6px;}
+  .tier{background:var(--obsidian2); border:1px solid #444; border-radius:12px; padding:10px 12px; min-width:150px; max-width:220px; flex:1;}
+  .tier b{display:block; font-size:16px; letter-spacing:1px;}
+  .tier span{display:block; color:var(--gold); font-weight:800; font-size:14px; margin:2px 0;}
+  .tier i{display:block; font-style:normal; color:var(--muted); font-size:12px; line-height:1.4;}
+  .tier.active{border-color:var(--gold); box-shadow:0 0 16px rgba(201,162,39,.35);}
+  .vip .sub b{color:var(--gold); font-size:18px;}
   @media (max-width:520px){
     h1{font-size:34px; letter-spacing:4px;}
     .card{width:140px; height:204px;} .card .art{height:100px;}
@@ -168,6 +218,61 @@
     <h1>ZY<span>RAX</span></h1>
     <p class="tagline"><b>جرّب الديمو — افتح باك واجمع الكروت</b><br><span dir="ltr">Try the demo — open a pack and collect the cards</span></p>
   </header>
+
+  <section class="event" id="newYearEvent">
+    <div class="banner" id="eventBanner">
+      <h2>🎄 حدث رأس السنة<br><span dir="ltr" class="gold">NEW YEAR EVENT</span></h2>
+      <p class="sub">هدية مجانية + حزمة خاصة بخصم 50% — لفترة محدودة<br><span dir="ltr">A free gift + a special bundle at 50% off — limited time</span></p>
+      <p class="dates"><span dir="ltr">19 Dec 2026 – 1 Jan 2027</span><br>١٩ ديسمبر ٢٠٢٦ – ١ يناير ٢٠٢٧</p>
+      <div class="coming-soon" id="comingSoon">قريبًا • COMING SOON</div>
+      <div class="cd-label" id="cdLabel">يبدأ خلال • Starts in</div>
+      <div class="countdown" dir="ltr">
+        <div class="cd-box"><b id="cdD">--</b><span>DAYS • أيام</span></div>
+        <div class="cd-box"><b id="cdH">--</b><span>HRS • ساعات</span></div>
+        <div class="cd-box"><b id="cdM">--</b><span>MIN • دقائق</span></div>
+        <div class="cd-box"><b id="cdS">--</b><span>SEC • ثواني</span></div>
+      </div>
+    </div>
+
+    <div class="part" id="giftPart">
+      <h3>🎁 هدية مجانية • FREE GIFT</h3>
+      <p class="sub">التنين الملتهب مجاناً — كارت قوي، من غير ندرة أسطورية<br><span dir="ltr">Infernal Drake, free — a strong card, no mythic rarity needed</span></p>
+      <div class="gift-card" id="giftCard"></div>
+      <button class="btn gold" id="claimBtn">احصل على الهدية • Claim Gift</button>
+      <p class="reserve-note">هدية واحدة لكل جهاز — تنضاف لمجموعتك فوراً<br><span dir="ltr">One gift per device — added to your collection instantly</span></p>
+    </div>
+
+    <div class="part" id="bundlePart">
+      <h3>🔥 حزمة تنين النار<br><span dir="ltr">FIRE DRAKE BUNDLE</span></h3>
+      <p class="sub">ثلاث كروت بتقوّي بعض<br><span dir="ltr">Three cards that power each other up</span></p>
+      <div class="bundle-cards" id="bundleCards"></div>
+      <p class="synergy"><b>تميمة قلب الجمر</b> بتقوّي التنين (+1 هجوم لكل وحوشك)، <b>شرارة الجمر</b> بتخلّص على اللي التنين جرحه، و<b>شبل الجمر</b> أخو التنين الصغير.<br><span dir="ltr">The Amulet powers up the Drake (+1 ATK to all your units), the Spark finishes what the Drake wounds, and the Cub is the Drake's little brother.</span></p>
+      <div class="price-row" dir="ltr"><span class="price-old">$3.99</span><span class="price-new">$1.99</span><span class="badge-50">-50%</span></div>
+      <div class="vip-earn">★ <span dir="ltr">+20 VIP points</span> عند الشراء<br><span dir="ltr">Earn on purchase</span></div>
+      <p class="sub" style="margin-bottom:10px">رأس السنة فقط • New Year only</p>
+      <button class="btn" id="reserveBtn">احجز الحزمة • Reserve</button>
+      <p class="reserve-note" id="reserveNote">الدفع عند الإطلاق — الحجز بيسجّل اهتمامك بس، من غير دفع دلوقتي<br><span dir="ltr">Pay at launch — reserving only records your interest, no payment now</span></p>
+      <div class="redeem" id="redeemBox">
+        <div class="redeem-label">استبدال كود • Redeem code</div>
+        <div class="redeem-row" dir="ltr">
+          <input id="redeemInput" type="text" placeholder="ZYRAX-NY26-XXXX" maxlength="15" autocomplete="off">
+          <button class="btn ghost" id="redeemBtn">استبدال • Redeem</button>
+        </div>
+        <p class="reserve-note" id="redeemNote">كود هدية من فعاليات رأس السنة • Gift codes from New Year events</p>
+      </div>
+    </div>
+
+    <div class="part vip" id="vipPart">
+      <h3>⭐ نقاط VIP • VIP POINTS</h3>
+      <p class="sub">نقاطك الآن: <b class="vipTotal" dir="ltr">0</b><br><span dir="ltr">Your points: <b class="vipTotal">0</b></span><br><span dir="ltr">10 points per $1 spent — free gifts earn 0 points</span></p>
+      <div class="tiers">
+        <div class="tier" data-min="0"><b>BRONZE</b><span dir="ltr">0 pts</span><i>شارة VIP<br><span dir="ltr">VIP badge</span></i></div>
+        <div class="tier" data-min="100"><b>SILVER</b><span dir="ltr">100 pts</span><i>خصم 5% على كل الباكات<br><span dir="ltr">5% off all packs</span></i></div>
+        <div class="tier" data-min="300"><b>GOLD</b><span dir="ltr">300 pts</span><i>خصم 10% + ظهر كارت حصري + وصول مبكر<br><span dir="ltr">10% off + exclusive card back + early access</span></i></div>
+      </div>
+      <p class="reserve-note">النقاط لا تنتهي أبداً<br><span dir="ltr">Points never expire.</span><br>معاينة محلية — النقاط الحقيقية بتتحفظ في حسابك في اللعبة الكاملة لاحقاً.<br><span dir="ltr">Local preview — real points will live in your game account later.</span></p>
+    </div>
+  </section>
 
   <div class="stats">
     <div class="stat"><b id="statPacks">0</b><span class="lbl">باكات مفتوحة<br>Packs opened</span></div>
@@ -431,6 +536,214 @@ document.getElementById("resetBtn").addEventListener("click", function(){
     toast("تمت إعادة التعيين");
   }
 });
+/* ---------- New Year event ---------- */
+/* PAYMENT_URL: Stripe Payment Link for the Fire Drake Bundle ($1.99).
+   Empty = no checkout yet: the Buy button records a reservation instead.
+   Set it to the Stripe URL when ready, e.g. "https://buy.stripe.com/..." */
+var PAYMENT_URL = "";
+var NY_START = new Date("2026-12-19T00:00:00+04:00");
+var NY_END = new Date("2027-01-01T00:00:00+04:00");
+/* Preview hook: ?event=live forces the live state (claim + buy enabled)
+   even before 19 Dec. Without it, the section follows the real date. */
+var FORCE_LIVE = /[?&]event=live/.test(location.search);
+function isLive(){ var n = new Date(); return FORCE_LIVE || (n >= NY_START && n <= NY_END); }
+function eventOver(){ return new Date() > NY_END; }
+function readJSON(key){
+  try{ return JSON.parse(localStorage.getItem(key) || "null"); }catch(e){ return null; }
+}
+var GIFT_KEY = "zyrax_newyear_gift_v1";
+var RESERVE_KEY = "zyrax_newyear_bundle_interest";
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function tickCountdown(){
+  var now = new Date();
+  var target = isLive() ? NY_END : NY_START;
+  var diff = target - now;
+  var label = document.getElementById("cdLabel");
+  if(label){ label.textContent = isLive() ? "ينتهي خلال • Ends in" : "يبدأ خلال • Starts in"; }
+  var coming = document.getElementById("comingSoon");
+  if(coming){ coming.style.display = isLive() ? "none" : "inline-block"; }
+  var dEl = document.getElementById("cdD"), hEl = document.getElementById("cdH"),
+      mEl = document.getElementById("cdM"), sEl = document.getElementById("cdS");
+  if(!dEl) return;
+  if(diff <= 0){ dEl.textContent = "0"; hEl.textContent = "00"; mEl.textContent = "00"; sEl.textContent = "00"; return; }
+  var s = Math.floor(diff/1000);
+  dEl.textContent = Math.floor(s/86400);
+  hEl.textContent = pad2(Math.floor(s%86400/3600));
+  mEl.textContent = pad2(Math.floor(s%3600/60));
+  sEl.textContent = pad2(s%60);
+}
+setInterval(tickCountdown, 1000); tickCountdown();
+
+/* embers floating in the banner */
+(function(){
+  var banner = document.getElementById("eventBanner");
+  if(!banner) return;
+  var colors = ["#D21F36","#C9A227","#FF7A1A","#6337A8"];
+  for(var i=0;i<14;i++){
+    var e = document.createElement("span");
+    e.className = "ember";
+    var size = 3 + Math.random()*5;
+    e.style.width = size+"px"; e.style.height = size+"px";
+    e.style.left = (Math.random()*100)+"%";
+    e.style.bottom = (Math.random()*30)+"px";
+    e.style.background = colors[i % colors.length];
+    e.style.animationDuration = (2.5 + Math.random()*3)+"s";
+    e.style.animationDelay = (Math.random()*3)+"s";
+    banner.appendChild(e);
+  }
+})();
+
+/* gift: the demo's own Drake card (same data as the sample Drake) */
+var giftEl = document.getElementById("giftCard");
+if(giftEl){ giftEl.innerHTML = cardHTML(BY_ID["drake"]); }
+var claimBtn = document.getElementById("claimBtn");
+function renderClaim(){
+  var claimed = readJSON(GIFT_KEY);
+  claimBtn.classList.remove("claimed", "locked");
+  if(eventOver()){
+    claimBtn.textContent = "انتهى الحدث • Event ended";
+    claimBtn.classList.add("claimed"); claimBtn.disabled = true;
+  }else if(!isLive()){
+    claimBtn.textContent = "🔒 يفتح 19 ديسمبر • Unlocks 19 Dec";
+    claimBtn.classList.add("locked"); claimBtn.disabled = true;
+  }else if(claimed){
+    claimBtn.textContent = "تم الاستلام ✓ • Claimed";
+    claimBtn.classList.add("claimed"); claimBtn.disabled = true;
+  }else{
+    claimBtn.textContent = "احصل على الهدية • Claim Gift";
+    claimBtn.disabled = false;
+  }
+}
+function burstGold(container){
+  var colors = ["#C9A227","#D21F36","#FF7A1A","#BFC3CC","#6337A8"];
+  for(var i=0;i<26;i++){
+    var b = document.createElement("span");
+    b.className = "burst";
+    b.style.background = colors[i % colors.length];
+    b.style.left = "50%"; b.style.top = "50%";
+    var ang = Math.random()*Math.PI*2, dist = 60 + Math.random()*110;
+    b.style.setProperty("--dx", Math.cos(ang)*dist + "px");
+    b.style.setProperty("--dy", Math.sin(ang)*dist + "px");
+    container.appendChild(b);
+    (function(el){ setTimeout(function(){ el.remove(); }, 1000); })(b);
+  }
+}
+claimBtn.addEventListener("click", function(){
+  if(!isLive() || eventOver()) return;
+  try{ localStorage.setItem(GIFT_KEY, JSON.stringify({ts:new Date().toISOString()})); }catch(e){}
+  if(state.counts["drake"]){ state.counts["drake"]++; state.shards++; }
+  else { state.counts["drake"] = 1; }
+  saveState(state); renderAll(); renderClaim();
+  burstGold(document.getElementById("giftPart"));
+  toast("التنين الملتهب بقى في مجموعتك! 🎁");
+});
+renderClaim();
+
+/* bundle: 3 cards from the 60-card plan (not in the pack pool) */
+var BUNDLE = [
+  {id:"emberheart-amulet", en:"Emberheart Amulet", ar:"تميمة قلب الجمر", type:"relic",  rarity:"rare",   atk:null, hp:null, cost:3, art:null, ability:"All your units +1 ATK • كل وحوشك +1 هجوم"},
+  {id:"ember-spark",       en:"Ember Spark",       ar:"شرارة الجمر",      type:"spell", rarity:"common", atk:null, hp:null, cost:1, art:null, ability:"Deal 2 damage to a target • ضرر 2 لهدف"},
+  {id:"ember-cub",         en:"Ember Cub",         ar:"شبل الجمر",        type:"beast", rarity:"common", atk:1,    hp:2,    cost:1, art:null, ability:""}
+];
+var bundleEl = document.getElementById("bundleCards");
+if(bundleEl){
+  bundleEl.innerHTML = "";
+  BUNDLE.forEach(function(c){
+    var w = document.createElement("div");
+    w.innerHTML = cardHTML(c);
+    bundleEl.appendChild(w.firstChild);
+  });
+}
+var OWNED_KEY = "zyrax_newyear_bundle_owned";
+var reserveBtn = document.getElementById("reserveBtn");
+function renderReserve(){
+  var r = readJSON(RESERVE_KEY), owned = readJSON(OWNED_KEY);
+  reserveBtn.classList.remove("reserved", "locked");
+  if(eventOver()){
+    reserveBtn.textContent = "انتهى الحدث • Event ended";
+    reserveBtn.classList.add("reserved"); reserveBtn.disabled = true;
+  }else if(!isLive()){
+    reserveBtn.textContent = "🔒 يفتح 19 ديسمبر • Unlocks 19 Dec";
+    reserveBtn.classList.add("locked"); reserveBtn.disabled = true;
+  }else if(owned){
+    reserveBtn.textContent = "مملوكة ✓ • Owned";
+    reserveBtn.classList.add("reserved"); reserveBtn.disabled = true;
+  }else if(PAYMENT_URL){
+    reserveBtn.textContent = "اشترِ الآن • Buy now — $1.99";
+    reserveBtn.disabled = false;
+  }else if(r){
+    reserveBtn.textContent = "تم الحجز ✓ • Reserved — الدفع عند الإطلاق";
+    reserveBtn.classList.add("reserved"); reserveBtn.disabled = true;
+  }else{
+    reserveBtn.textContent = "احجز الحزمة • Reserve";
+    reserveBtn.disabled = false;
+  }
+}
+reserveBtn.addEventListener("click", function(){
+  if(!isLive() || eventOver() || readJSON(OWNED_KEY)) return;
+  if(PAYMENT_URL){ window.open(PAYMENT_URL, "_blank"); return; }
+  try{ localStorage.setItem(RESERVE_KEY, JSON.stringify({ts:new Date().toISOString(), bundle:"fire-drake", price:"1.99"})); }catch(e){}
+  awardVIPOnce();
+  renderReserve();
+  toast("تم الحجز! هنبلغك أول ما اللعبة تنزل 🎄");
+});
+renderReserve();
+
+/* redeem code: pattern ZYRAX-NY26-XXXX (any 4 letters/digits).
+   PLACEHOLDER validation only — the real code list comes later. */
+var CODE_RE = /^ZYRAX-NY26-[A-Z0-9]{4}$/;
+var redeemInput = document.getElementById("redeemInput");
+var redeemBtn = document.getElementById("redeemBtn");
+var redeemNote = document.getElementById("redeemNote");
+function renderRedeem(){
+  var owned = readJSON(OWNED_KEY);
+  if(owned){
+    redeemInput.disabled = true; redeemBtn.disabled = true;
+    redeemNote.innerHTML = "الحزمة مملوكة ✓ • Owned — الكود: <span dir=\"ltr\">" + esc(owned.code || "") + "</span>";
+  }else if(!isLive() || eventOver()){
+    redeemInput.disabled = true; redeemBtn.disabled = true;
+  }else{
+    redeemInput.disabled = false; redeemBtn.disabled = false;
+  }
+}
+redeemBtn.addEventListener("click", function(){
+  if(!isLive() || eventOver()) return;
+  var code = (redeemInput.value || "").trim().toUpperCase();
+  if(!CODE_RE.test(code)){ toast("الكود غير صحيح • Invalid code"); return; }
+  try{ localStorage.setItem(OWNED_KEY, JSON.stringify({ts:new Date().toISOString(), code:code})); }catch(e){}
+  awardVIPOnce();
+  renderRedeem(); renderReserve();
+  toast("مبروك! الحزمة بقت ملكك 🎄 +20 VIP points");
+});
+renderRedeem();
+
+/* VIP points: 10 pts per $1 — the $1.99 bundle = 20 pts. Free gift = 0.
+   Local preview only (localStorage); real verified points live in player
+   accounts later. Awarded once, when the bundle is first marked owned
+   (redeem) or reserved. */
+var VIP_KEY = "zyrax_vip_points";
+var VIP_AWARD_KEY = "zyrax_vip_awarded_bundle";
+function getVIP(){
+  var v = parseInt(localStorage.getItem(VIP_KEY) || "0", 10);
+  return isNaN(v) ? 0 : v;
+}
+function awardVIPOnce(){
+  try{
+    if(localStorage.getItem(VIP_AWARD_KEY)) return;
+    localStorage.setItem(VIP_KEY, String(getVIP() + 20));
+    localStorage.setItem(VIP_AWARD_KEY, JSON.stringify({ts:new Date().toISOString()}));
+  }catch(e){}
+  renderVIP();
+}
+function renderVIP(){
+  var total = getVIP();
+  document.querySelectorAll(".vipTotal").forEach(function(el){ el.textContent = total; });
+  document.querySelectorAll(".tier").forEach(function(t){
+    t.classList.toggle("active", total >= parseInt(t.getAttribute("data-min") || "0", 10));
+  });
+}
+renderVIP();
+
 renderAll();
 </script>
 </body>
