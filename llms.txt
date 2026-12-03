@@ -11,6 +11,15 @@
 - Games like Yu-Gi-Oh: http://zyrax.is-an.ai/games-like-yugioh/
 - Digital card games: http://zyrax.is-an.ai/digital-card-games/
 - Free card game: http://zyrax.is-an.ai/free-card-game/
+- Best free card games: http://zyrax.is-an.ai/best-free-card-games/
+- Dark fantasy card game: http://zyrax.is-an.ai/dark-fantasy-card-game/
+- Characters (all 60 cards, EN+AR): http://zyrax.is-an.ai/characters/
+- Packs, prices and drop rates: http://zyrax.is-an.ai/packs/
+- ZYRAX vs Hearthstone / Yu-Gi-Oh Master Duel / MTG Arena / Shadowverse: http://zyrax.is-an.ai/vs/
+- Android app (in development — play in your mobile browser now): http://zyrax.is-an.ai/android/
+- Games like Hearthstone: http://zyrax.is-an.ai/games-like-hearthstone/
+- Strongest cards (confirmed stats): http://zyrax.is-an.ai/strongest-cards/
+- Mythic cards (1% drop; Genesis Mythics by name only): http://zyrax.is-an.ai/mythic-cards/
 
 ## How to play
 
@@ -19,7 +28,7 @@
 - Win by bringing the enemy Core to 0 HP. If neither Core falls within 60 turns, the side with the higher Core HP wins.
 - Beasts and Champions are creatures with ATK and HP. Spells are one-shot effects. Relics stay in play and shape the whole game.
 - Open packs to collect cards. Duplicates turn into Shards, used to craft rare cards or fuse the ones you own.
-- A free pack is available every day, with a daily login streak that grows the rewards.
+- Two free packs are available every day, with a daily login streak that grows the rewards.
 - Adventures (PvE) and player levels come first; player-vs-player duels and trading arrive in a later phase.
 
 ## Cards
