@@ -138,6 +138,28 @@
   .collection{display:grid; grid-template-columns:repeat(auto-fill, minmax(158px, 1fr)); gap:12px; justify-items:center;}
   .collection .card{width:100%; max-width:180px;}
   .note{text-align:center; color:var(--muted); font-size:13px; margin-top:14px;}
+  /* ---- Daily free-pack limit ---- */
+  .daily-note{text-align:center; color:var(--muted); font-size:14px; margin-top:10px;}
+  .daily-note b{color:var(--gold);}
+  .daily-note.done{color:var(--silver);}
+  .daily-note.done b{color:var(--blood-bright);}
+  .pack.locked-pack{opacity:.55; cursor:not-allowed; box-shadow:none;}
+  .pack.locked-pack:hover{transform:none; box-shadow:none;}
+  /* ---- Card sets ---- */
+  .sets{display:flex; flex-direction:column; gap:12px; max-width:720px; margin:0 auto;}
+  .set{background:var(--obsidian2); border:1px solid #333; border-radius:12px; padding:12px 14px; text-align:start;}
+  .set.done{border-color:var(--gold); box-shadow:0 0 18px rgba(201,162,39,.3);}
+  .set .set-head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+  .set .set-name{font-weight:900; font-size:16px;}
+  .set .set-prog{color:var(--muted); font-size:13px; font-weight:700;}
+  .set .set-prog b{color:#fff;}
+  .set.done .set-prog b{color:var(--gold);}
+  .set .set-members{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .set .chip{font-size:12px; padding:3px 9px; border-radius:14px; border:1px solid #555; color:var(--muted);}
+  .set .chip.owned{border-color:var(--gold); color:#fff; background:rgba(201,162,39,.15);}
+  .set .set-bonus{font-size:13px; color:var(--silver); margin-top:8px;}
+  .set .set-bonus b{color:var(--gold);}
+  .set .set-badge{display:inline-block; background:var(--gold); color:#111; font-size:12px; font-weight:900; padding:2px 10px; border-radius:12px; margin-inline-start:8px;}
   footer{text-align:center; color:var(--muted); font-size:13px; padding:28px 0 20px; border-top:1px solid #262626; margin-top:36px;}
   footer a{color:var(--silver);}
   .toast{
@@ -304,12 +326,19 @@
     </div>
     <button class="btn" id="openBtn" data-i18n="openBtn"></button>
     <p class="odds" data-i18n="odds"></p>
+    <p class="daily-note" id="dailyNote"></p>
     <div class="reveal" id="reveal"></div>
     <div class="summary" id="summary"></div>
     <div class="btnrow" id="afterRow" style="display:none">
       <button class="btn gold" id="shareBtn" data-i18n="shareBtn"></button>
       <button class="btn ghost" id="againBtn" data-i18n="againBtn"></button>
     </div>
+  </section>
+
+  <section class="section" id="setsSection">
+    <h2 data-i18n="setsH"></h2>
+    <p class="sub" data-i18n="setsSub"></p>
+    <div class="sets" id="sets"></div>
   </section>
 
   <section class="section">
@@ -362,6 +391,15 @@ var I18N = {
     "packTitle": "افتح باك",
     "openBtn": "افتح باك",
     "odds": "نسب السحب: عادي <b>70%</b> • نادر <b>20%</b> • ملحمي <b>8%</b> • أسطوري <b>2%</b>",
+    "dailyLeft": "باكات مجانية النهاردة: باقي <b>{n}</b> من 2",
+    "dailyDone": "خلصت الباكات المجانية النهاردة <b>(2/2)</b> — باكات جديدة بكرة",
+    "dailyAdSoon": "جاي قريب: باك إضافي بمشاهدة إعلان",
+    "setsH": "المجموعات",
+    "setsSub": "اجمع كل كروت المجموعة عشان تفعّل قوتها الإضافية — الكروت اللي برّه المجموعات مالهاش قوة إضافية",
+    "setComplete": "مكتملة ✓",
+    "setBonus": "القوة:",
+    "setActive": "مفعّلة",
+    "toastSet": "اكتملت المجموعة: {name} — {bonus} مفعّلة!",
     "shareBtn": "شارك سحبتك",
     "againBtn": "افتح باك تاني",
     "collH": "مجموعتي",
@@ -433,6 +471,15 @@ var I18N = {
     "packTitle": "Open a pack",
     "openBtn": "Open Pack",
     "odds": "Drop rates: Common <b>70%</b> • Rare <b>20%</b> • Epic <b>8%</b> • Legendary <b>2%</b>",
+    "dailyLeft": "Free packs today: <b>{n}</b> of 2 left",
+    "dailyDone": "Today's free packs are used up <b>(2/2)</b> — new free packs tomorrow",
+    "dailyAdSoon": "Coming soon: an extra pack by watching an ad",
+    "setsH": "Card Sets",
+    "setsSub": "Collect every card in a set to activate its bonus power — cards outside sets have no bonus power",
+    "setComplete": "Complete ✓",
+    "setBonus": "Power:",
+    "setActive": "Active",
+    "toastSet": "Set complete: {name} — {bonus} active!",
     "shareBtn": "Share your pull",
     "againBtn": "Open another",
     "collH": "My Collection",
@@ -545,6 +592,7 @@ function applyLang(){
   if(typeof renderReveal === "function") renderReveal();
   if(typeof renderSummary === "function") renderSummary();
   if(typeof renderAll === "function") renderAll();
+  if(typeof renderDaily === "function") renderDaily();
   if(typeof renderEventCards === "function") renderEventCards();
   if(typeof renderClaim === "function") renderClaim();
   if(typeof renderReserve === "function") renderReserve();
@@ -583,6 +631,31 @@ var CARDS = [
 ];
 var BY_ID = {};
 CARDS.forEach(function(c){ BY_ID[c.id] = c; });
+
+/* ---------- Card sets ---------- */
+/* Completing a set (owning every member) activates its bonus power.
+   Bonuses are stored as data (type/value) so the battle engine can use
+   them later; in the demo they show in the collection UI. Cards outside
+   sets have no bonus power. Sets are built from the demo's 20-card pool
+   (a subset of the full 60) so they can actually be completed here. */
+var SETS = [
+  {id:"ember", name_en:"Ember Trio", name_ar:"ثلاثي الجمر",
+   members:["ember-cub","cinder-bat","drake"],
+   bonus:{type:"beast_atk", value:1, text_en:"Ember Fury — all your Beasts +1 ATK", text_ar:"غضب الجمر — كل وحوشك +1 هجوم"}},
+  {id:"shadow", name_en:"Shadow Pack", name_ar:"قطيع الظل",
+   members:["grave-moth","dusk-serpent","hollow-hound","plague-crow"],
+   bonus:{type:"draw_extra", value:1, text_en:"Shadow Step — draw 1 extra card at the start of your turn", text_ar:"خطوة الظل — اسحب ورقة إضافية في بداية دورك"}},
+  {id:"guard", name_en:"Ashen Guard", name_ar:"حرس الرماد",
+   members:["shield-bearer","iron-stag","warden"],
+   bonus:{type:"all_hp", value:2, text_en:"Stone Guard — all your cards +2 HP", text_ar:"حرس الحجر — كل كروتك +2 صحة"}},
+  {id:"blade", name_en:"Blade Oath", name_ar:"عهد النصل",
+   members:["squire","blade-recruit","rune-acolyte"],
+   bonus:{type:"champion_atk", value:1, text_en:"Blade Oath — all your Champions +1 ATK", text_ar:"عهد النصل — كل أبطالك +1 هجوم"}}
+];
+function setName(s){ return LANG === "ar" ? s.name_ar : s.name_en; }
+function setOwned(s){ return s.members.filter(function(id){ return !!state.counts[id]; }).length; }
+function setDone(s){ return setOwned(s) === s.members.length; }
+function activeSets(){ return SETS.filter(setDone); }
 
 /* ---------- Type glyphs (code-drawn SVG) ---------- */
 function glyph(type){
@@ -631,6 +704,45 @@ function loadState(){
 function saveState(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
 var state = loadState();
 
+/* ---------- Daily free packs (2/day) ---------- */
+/* Free pack openings are limited to 2 per day (local date) so the
+   collection can't be finished in one day. The 3rd+ opening is locked;
+   extra packs by watching an ad are planned for later (no ads yet).
+   The daily counter is independent of the collection reset, so resetting
+   the collection does not reset the limit. */
+var FREE_DAILY = 2;
+var DAILY_KEY = "zyrax_demo_daily_packs_v1";
+var opening = false; /* true while a pack is animating */
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function loadDaily(){
+  try{
+    var s = JSON.parse(localStorage.getItem(DAILY_KEY) || "null");
+    if(s && s.date === todayStr() && typeof s.used === "number") return s;
+  }catch(e){}
+  return {date:todayStr(), used:0};
+}
+function saveDaily(s){ try{ localStorage.setItem(DAILY_KEY, JSON.stringify(s)); }catch(e){} }
+var daily = loadDaily();
+function dailyLeft(){ return Math.max(0, FREE_DAILY - daily.used); }
+function renderDaily(){
+  var el = document.getElementById("dailyNote");
+  var btn = document.getElementById("openBtn");
+  var packEl = document.getElementById("pack");
+  if(!el) return;
+  if(dailyLeft() > 0){
+    el.className = "daily-note";
+    el.innerHTML = t("dailyLeft").split("{n}").join(String(dailyLeft()));
+    if(!opening){ btn.disabled = false; btn.classList.remove("locked"); packEl.classList.remove("locked-pack"); }
+  }else{
+    el.className = "daily-note done";
+    el.innerHTML = t("dailyDone") + "<br>" + t("dailyAdSoon");
+    if(!opening){ btn.disabled = true; btn.classList.add("locked"); packEl.classList.add("locked-pack"); }
+  }
+}
+
 /* ---------- Pack logic ---------- */
 function rollRarity(){
   var r = Math.random()*100;
@@ -644,13 +756,19 @@ function pickByRarity(rarity){
   return pool[Math.floor(Math.random()*pool.length)];
 }
 function openPack(){
+  if(opening) return;
+  if(dailyLeft() <= 0){ renderDaily(); return; }
+  opening = true;
   var packEl = document.getElementById("pack");
   var btn = document.getElementById("openBtn");
   var reveal = document.getElementById("reveal");
   var summary = document.getElementById("summary");
   var afterRow = document.getElementById("afterRow");
+  /* scroll the reveal into view so the opening is visible on mobile */
+  if(reveal && reveal.scrollIntoView){ reveal.scrollIntoView({behavior:"smooth", block:"center"}); }
   btn.disabled = true; afterRow.style.display = "none";
   packEl.classList.add("shaking");
+  var beforeDone = activeSets().map(function(s){ return s.id; });
   var pulled = [];
   for(var i=0;i<5;i++){ pulled.push(pickByRarity(rollRarity())); }
   setTimeout(function(){
@@ -676,13 +794,21 @@ function openPack(){
         }
       });
       state.packs++;
+      daily.used++; saveDaily(daily);
       saveState(state);
       renderAll();
+      var newlyDone = activeSets().filter(function(s){ return beforeDone.indexOf(s.id) === -1; });
+      if(newlyDone.length){
+        var s0 = newlyDone[0];
+        var bonusText = (LANG === "ar") ? s0.bonus.text_ar : s0.bonus.text_en;
+        toast(t("toastSet").split("{name}").join(setName(s0)).split("{bonus}").join(bonusText));
+      }
       var best = pulled.slice().sort(function(a,b){ return RARITY_RANK[b.rarity]-RARITY_RANK[a.rarity]; })[0];
       var news = pulled.filter(function(c){ return state.counts[c.id] === 1; }).length;
       lastSummary = {best:best.id, news:news};
       renderSummary();
-      btn.disabled = false;
+      opening = false;
+      renderDaily();
       afterRow.style.display = "flex";
     }, 350 + 5*500 + 350);
   }, 550);
@@ -740,7 +866,30 @@ function renderCollection(){
     el.appendChild(wrap.firstChild);
   });
 }
-function renderAll(){ renderStats(); renderCollection(); }
+function renderSets(){
+  var el = document.getElementById("sets");
+  if(!el) return;
+  el.innerHTML = "";
+  SETS.forEach(function(s){
+    var owned = setOwned(s), done = owned === s.members.length;
+    var chips = s.members.map(function(id){
+      var c = BY_ID[id];
+      var has = !!state.counts[id];
+      return '<span class="chip'+(has?" owned":"")+'">'+esc(cardName(c))+'</span>';
+    }).join("");
+    var bonusText = (LANG === "ar") ? s.bonus.text_ar : s.bonus.text_en;
+    var w = document.createElement("div");
+    w.className = "set" + (done ? " done" : "");
+    w.innerHTML = '<div class="set-head"><div><span class="set-name">'+esc(setName(s))+'</span>'
+      + (done ? '<span class="set-badge">'+esc(t("setComplete"))+'</span>' : '')
+      + '</div><div class="set-prog"><b>'+owned+'/'+s.members.length+'</b></div></div>'
+      + '<div class="set-members">'+chips+'</div>'
+      + '<div class="set-bonus">'+esc(t("setBonus"))+' <b>'+esc(bonusText)+'</b>'
+      + (done ? ' • '+esc(t("setActive")) : '') + '</div>';
+    el.appendChild(w);
+  });
+}
+function renderAll(){ renderStats(); renderCollection(); renderSets(); }
 
 /* ---------- Share ---------- */
 function shareText(){
