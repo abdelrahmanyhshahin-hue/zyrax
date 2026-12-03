@@ -537,10 +537,10 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   }
 });
 /* ---------- New Year event ---------- */
-/* PAYMENT_URL: Stripe Payment Link for the Fire Drake Bundle ($1.99).
-   Empty = no checkout yet: the Buy button records a reservation instead.
-   Set it to the Stripe URL when ready, e.g. "https://buy.stripe.com/..." */
-var PAYMENT_URL = "";
+/* PAYMENT_URL: Ziina Payment Link for the Fire Drake Bundle ($1.99 = AED 7.31).
+   Set: the Buy button opens this link in a new tab.
+   Empty = no checkout yet: the Buy button records a reservation instead. */
+var PAYMENT_URL = "https://pay.ziina.com/Bido/fdC0VG8sO?source=app";
 var NY_START = new Date("2026-12-19T00:00:00+04:00");
 var NY_END = new Date("2027-01-01T00:00:00+04:00");
 /* Preview hook: ?event=live forces the live state (claim + buy enabled)
