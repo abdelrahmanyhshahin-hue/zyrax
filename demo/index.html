@@ -30,8 +30,12 @@
   h1 span{color:var(--blood-bright);}
   .tagline{color:var(--muted); font-size:15px; margin-top:4px;}
   .tagline b{color:var(--silver);}
-  .topbar{display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-size:14px;}
+  .topbar{display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-size:14px; flex-wrap:wrap; gap:8px;}
   .topbar a{color:var(--silver); text-decoration:none;}
+  .lang-toggle{display:flex; border:1px solid #555; border-radius:9px; overflow:hidden;}
+  .lang-toggle button{background:transparent; border:none; cursor:pointer; font-family:inherit; color:var(--silver); font-weight:800; font-size:13px; padding:6px 12px;}
+  .lang-toggle button:hover{color:#fff;}
+  .lang-toggle button.active{background:var(--blood); color:#fff;}
   .stats{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px;}
   .stat{background:var(--obsidian2); border:1px solid #333; border-radius:10px; padding:8px 14px; font-size:14px; text-align:center; min-width:110px;}
   .stat b{display:block; font-size:20px; color:#fff;}
@@ -101,8 +105,8 @@
     display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,.5);
   }
   .card .body{padding:7px 8px 8px; flex:1; display:flex; flex-direction:column; gap:2px;}
-  .card .name-en{font-weight:800; font-size:14px; line-height:1.2;}
-  .card .name-ar{color:var(--silver); font-size:12px; line-height:1.3;}
+  .card .name{font-weight:800; font-size:14px; line-height:1.2;}
+  .card .name-sub{color:var(--silver); font-size:12px; line-height:1.3;}
   .card .type{font-size:11px; color:var(--muted); margin-top:auto;}
   .card .stats{display:flex; gap:8px; font-size:12px; font-weight:700; margin-top:2px;}
   .card .stats span{background:rgba(255,255,255,.09); padding:1px 7px; border-radius:6px;}
@@ -204,7 +208,11 @@
 <div class="wrap">
   <div class="topbar">
     <a href="index.html">← zyrax.is-an.ai</a>
-    <span>DEMO 1 — ديمو تجريبي</span>
+    <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar">عربي</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <span data-i18n="demoBadge">DEMO 1 — ديمو تجريبي</span>
   </div>
 
   <header>
@@ -216,74 +224,74 @@
       <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#6337A8" stroke="#BFC3CC" stroke-width="2"/>
     </svg>
     <h1>ZY<span>RAX</span></h1>
-    <p class="tagline"><b>جرّب الديمو — افتح باك واجمع الكروت</b><br><span dir="ltr">Try the demo — open a pack and collect the cards</span></p>
+    <p class="tagline"><b data-i18n="tagline"></b></p>
   </header>
 
   <section class="event" id="newYearEvent">
     <div class="banner" id="eventBanner">
-      <h2>🎄 حدث رأس السنة<br><span dir="ltr" class="gold">NEW YEAR EVENT</span></h2>
-      <p class="sub">هدية مجانية + حزمة خاصة بخصم 50% — لفترة محدودة<br><span dir="ltr">A free gift + a special bundle at 50% off — limited time</span></p>
-      <p class="dates"><span dir="ltr">19 Dec 2026 – 1 Jan 2027</span><br>١٩ ديسمبر ٢٠٢٦ – ١ يناير ٢٠٢٧</p>
-      <div class="coming-soon" id="comingSoon">قريبًا • COMING SOON</div>
+      <h2 data-i18n="eventTitle"></h2>
+      <p class="sub" data-i18n="eventSub"></p>
+      <p class="dates" data-i18n="eventDates"></p>
+      <div class="coming-soon" id="comingSoon" data-i18n="comingSoon"></div>
       <div class="cd-label" id="cdLabel">يبدأ خلال • Starts in</div>
       <div class="countdown" dir="ltr">
-        <div class="cd-box"><b id="cdD">--</b><span>DAYS • أيام</span></div>
-        <div class="cd-box"><b id="cdH">--</b><span>HRS • ساعات</span></div>
-        <div class="cd-box"><b id="cdM">--</b><span>MIN • دقائق</span></div>
-        <div class="cd-box"><b id="cdS">--</b><span>SEC • ثواني</span></div>
+        <div class="cd-box"><b id="cdD">--</b><span data-i18n="cdDays"></span></div>
+        <div class="cd-box"><b id="cdH">--</b><span data-i18n="cdHrs"></span></div>
+        <div class="cd-box"><b id="cdM">--</b><span data-i18n="cdMin"></span></div>
+        <div class="cd-box"><b id="cdS">--</b><span data-i18n="cdSec"></span></div>
       </div>
     </div>
 
     <div class="part" id="giftPart">
-      <h3>🎁 هدية مجانية • FREE GIFT</h3>
-      <p class="sub">التنين الملتهب مجاناً — كارت قوي، من غير ندرة أسطورية<br><span dir="ltr">Infernal Drake, free — a strong card, no mythic rarity needed</span></p>
+      <h3 data-i18n="giftH"></h3>
+      <p class="sub" data-i18n="giftSub"></p>
       <div class="gift-card" id="giftCard"></div>
-      <button class="btn gold" id="claimBtn">احصل على الهدية • Claim Gift</button>
-      <p class="reserve-note">هدية واحدة لكل جهاز — تنضاف لمجموعتك فوراً<br><span dir="ltr">One gift per device — added to your collection instantly</span></p>
+      <button class="btn gold" id="claimBtn">احصل على الهدية</button>
+      <p class="reserve-note" data-i18n="giftNote"></p>
     </div>
 
     <div class="part" id="bundlePart">
-      <h3>🔥 حزمة تنين النار<br><span dir="ltr">FIRE DRAKE BUNDLE</span></h3>
-      <p class="sub">ثلاث كروت بتقوّي بعض<br><span dir="ltr">Three cards that power each other up</span></p>
+      <h3 data-i18n="bundleH"></h3>
+      <p class="sub" data-i18n="bundleSub"></p>
       <div class="bundle-cards" id="bundleCards"></div>
-      <p class="synergy"><b>تميمة قلب الجمر</b> بتقوّي التنين (+1 هجوم لكل وحوشك)، <b>شرارة الجمر</b> بتخلّص على اللي التنين جرحه، و<b>شبل الجمر</b> أخو التنين الصغير.<br><span dir="ltr">The Amulet powers up the Drake (+1 ATK to all your units), the Spark finishes what the Drake wounds, and the Cub is the Drake's little brother.</span></p>
+      <p class="synergy" data-i18n="synergy"></p>
       <div class="price-row" dir="ltr"><span class="price-old">$3.99</span><span class="price-new">$1.99</span><span class="badge-50">-50%</span></div>
-      <div class="vip-earn">★ <span dir="ltr">+20 VIP points</span> عند الشراء<br><span dir="ltr">Earn on purchase</span></div>
-      <p class="sub" style="margin-bottom:10px">رأس السنة فقط • New Year only</p>
-      <button class="btn" id="reserveBtn">احجز الحزمة • Reserve</button>
-      <p class="reserve-note" id="reserveNote">الدفع عند الإطلاق — الحجز بيسجّل اهتمامك بس، من غير دفع دلوقتي<br><span dir="ltr">Pay at launch — reserving only records your interest, no payment now</span></p>
+      <div class="vip-earn" data-i18n="vipEarn"></div>
+      <p class="sub" style="margin-bottom:10px" data-i18n="bundleOnly"></p>
+      <button class="btn" id="reserveBtn">احجز الحزمة</button>
+      <p class="reserve-note" id="reserveNote" data-i18n="reserveNote"></p>
       <div class="redeem" id="redeemBox">
-        <div class="redeem-label">استبدال كود • Redeem code</div>
+        <div class="redeem-label" data-i18n="redeemLabel"></div>
         <div class="redeem-row" dir="ltr">
           <input id="redeemInput" type="text" placeholder="ZYRAX-NY26-XXXX" maxlength="15" autocomplete="off">
-          <button class="btn ghost" id="redeemBtn">استبدال • Redeem</button>
+          <button class="btn ghost" id="redeemBtn" data-i18n="redeemBtn"></button>
         </div>
-        <p class="reserve-note" id="redeemNote">كود هدية من فعاليات رأس السنة • Gift codes from New Year events</p>
+        <p class="reserve-note" id="redeemNote" data-i18n="redeemNote"></p>
       </div>
     </div>
 
     <div class="part vip" id="vipPart">
-      <h3>⭐ نقاط VIP • VIP POINTS</h3>
-      <p class="sub">نقاطك الآن: <b class="vipTotal" dir="ltr">0</b><br><span dir="ltr">Your points: <b class="vipTotal">0</b></span><br><span dir="ltr">10 points per $1 spent — free gifts earn 0 points</span></p>
+      <h3 data-i18n="vipH"></h3>
+      <p class="sub" id="vipSub"></p>
       <div class="tiers">
-        <div class="tier" data-min="0"><b>BRONZE</b><span dir="ltr">0 pts</span><i>شارة VIP<br><span dir="ltr">VIP badge</span></i></div>
-        <div class="tier" data-min="100"><b>SILVER</b><span dir="ltr">100 pts</span><i>خصم 5% على كل الباكات<br><span dir="ltr">5% off all packs</span></i></div>
-        <div class="tier" data-min="300"><b>GOLD</b><span dir="ltr">300 pts</span><i>خصم 10% + ظهر كارت حصري + وصول مبكر<br><span dir="ltr">10% off + exclusive card back + early access</span></i></div>
+        <div class="tier" data-min="0"><b>BRONZE</b><span dir="ltr">0 pts</span><i data-i18n="tierBronze"></i></div>
+        <div class="tier" data-min="100"><b>SILVER</b><span dir="ltr">100 pts</span><i data-i18n="tierSilver"></i></div>
+        <div class="tier" data-min="300"><b>GOLD</b><span dir="ltr">300 pts</span><i data-i18n="tierGold"></i></div>
       </div>
-      <p class="reserve-note">النقاط لا تنتهي أبداً<br><span dir="ltr">Points never expire.</span><br>معاينة محلية — النقاط الحقيقية بتتحفظ في حسابك في اللعبة الكاملة لاحقاً.<br><span dir="ltr">Local preview — real points will live in your game account later.</span></p>
+      <p class="reserve-note" data-i18n="vipNote"></p>
     </div>
   </section>
 
   <div class="stats">
-    <div class="stat"><b id="statPacks">0</b><span class="lbl">باكات مفتوحة<br>Packs opened</span></div>
-    <div class="stat"><b id="statOwned">0 / 20</b><span class="lbl">كروت مملوكة<br>Cards owned</span></div>
-    <div class="stat shard"><b id="statShards">0</b><span class="lbl">شظايا ⬥ Shards</span></div>
+    <div class="stat"><b id="statPacks">0</b><span class="lbl" data-i18n="statPacks"></span></div>
+    <div class="stat"><b id="statOwned">0 / 20</b><span class="lbl" data-i18n="statOwned"></span></div>
+    <div class="stat shard"><b id="statShards">0</b><span class="lbl" data-i18n="statShards"></span></div>
   </div>
 
   <section class="section pack-area">
-    <h2>افتح باك</h2>
-    <p class="sub">5 كروت في كل باك — من غير فلوس، جرّب حظك<br><span dir="ltr">5 cards in every pack — free, test your luck</span></p>
-    <div class="pack" id="pack" title="افتح باك / Open a pack">
+    <h2 data-i18n="openPackH"></h2>
+    <p class="sub" data-i18n="openPackSub"></p>
+    <div class="pack" id="pack" data-i18n-title="packTitle" title="افتح باك">
       <svg class="rune-mini" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M18 12 L44 44 L34 56 L12 28 Z" fill="#A30D20"/>
         <path d="M82 12 L56 44 L66 56 L88 28 Z" fill="#A30D20"/>
@@ -292,34 +300,32 @@
         <path d="M50 34 L66 50 L50 66 L34 50 Z" fill="#6337A8" stroke="#BFC3CC" stroke-width="2"/>
       </svg>
       <div class="pack-name">ZYRAX</div>
-      <div class="pack-sub">باك تجريبي • Demo Pack</div>
+      <div class="pack-sub" data-i18n="packSub"></div>
     </div>
-    <button class="btn" id="openBtn">افتح باك • Open Pack</button>
-    <p class="odds">نسب السحب: عادي <b>70%</b> • نادر <b>20%</b> • ملحمي <b>8%</b> • أسطوري <b>2%</b><br>
-    <span dir="ltr" style="display:block">Drop rates: Common 70% • Rare 20% • Epic 8% • Legendary 2%</span></p>
+    <button class="btn" id="openBtn" data-i18n="openBtn"></button>
+    <p class="odds" data-i18n="odds"></p>
     <div class="reveal" id="reveal"></div>
     <div class="summary" id="summary"></div>
     <div class="btnrow" id="afterRow" style="display:none">
-      <button class="btn gold" id="shareBtn">شارك سحبتك • Share your pull</button>
-      <button class="btn ghost" id="againBtn">افتح باك تاني • Open another</button>
+      <button class="btn gold" id="shareBtn" data-i18n="shareBtn"></button>
+      <button class="btn ghost" id="againBtn" data-i18n="againBtn"></button>
     </div>
   </section>
 
   <section class="section">
-    <h2>مجموعتي • My Collection</h2>
-    <p class="sub">الكروت المكررة بتتحول لشظايا (شظية واحدة لكل تكرار)<br><span dir="ltr">Duplicates turn into shards (1 shard per duplicate)</span></p>
+    <h2 data-i18n="collH"></h2>
+    <p class="sub" data-i18n="collSub"></p>
     <div class="collection" id="collection"></div>
     <div class="btnrow">
-      <button class="btn ghost" id="resetBtn">إعادة تعيين المجموعة • Reset collection</button>
+      <button class="btn ghost" id="resetBtn" data-i18n="resetBtn"></button>
     </div>
-    <p class="note">المجموعة محفوظة على جهازك (localStorage) — الديمو تجريبي ومش بيأثر على حسابك في اللعبة الكاملة.<br>
-    <span dir="ltr">Your collection is saved on your device — this is a demo and does not affect your account in the full game.</span></p>
+    <p class="note" data-i18n="note"></p>
   </section>
 
   <footer>
     ZYRAX — AWAKEN YOUR POWER.<br>
-    <a href="index.html">الصفحة الرئيسية • Home</a> • <a href="http://zyrax.is-an.ai/">zyrax.is-an.ai</a><br>
-    اللعبة الكاملة قريباً • Full game coming soon
+    <a href="index.html" data-i18n="homeLink"></a> • <a href="http://zyrax.is-an.ai/">zyrax.is-an.ai</a><br>
+    <span data-i18n="footerSoon"></span>
   </footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -334,29 +340,246 @@ var RARITY_AR = {common:"عادي", rare:"نادر", epic:"ملحمي", legendar
 var RARITY_EN = {common:"Common", rare:"Rare", epic:"Epic", legendary:"Legendary"};
 var RARITY_RANK = {common:1, rare:2, epic:3, legendary:4};
 
+/* ---------- Language (single-language UI) ---------- */
+/* ONE language at a time: Arabic OR English, never both. First visit:
+   auto-detect from the visitor's browser language (Arabic → ar, anything
+   else → en). Choice persists in localStorage ("zyrax_lang"); ?lang=ar|en
+   in the URL overrides once (e.g. a shared link) and is then saved. */
+var LANG_KEY = "zyrax_lang";
+var I18N = {
+  ar:   {
+    "pageTitle": "ZYRAX — جرّب الديمو",
+    "metaDesc": "افتح باكات ZYRAX واجمع الكروت — ديمو مجاني من لعبة الورق الخيالية.",
+    "ogDesc": "افتح باك واجمع الكروت!",
+    "demoBadge": "DEMO 1 — ديمو تجريبي",
+    "tagline": "جرّب الديمو — افتح باك واجمع الكروت",
+    "statPacks": "باكات مفتوحة",
+    "statOwned": "كروت مملوكة",
+    "statShards": "شظايا ⬥",
+    "openPackH": "افتح باك",
+    "openPackSub": "5 كروت في كل باك — من غير فلوس، جرّب حظك",
+    "packSub": "باك تجريبي",
+    "packTitle": "افتح باك",
+    "openBtn": "افتح باك",
+    "odds": "نسب السحب: عادي <b>70%</b> • نادر <b>20%</b> • ملحمي <b>8%</b> • أسطوري <b>2%</b>",
+    "shareBtn": "شارك سحبتك",
+    "againBtn": "افتح باك تاني",
+    "collH": "مجموعتي",
+    "collSub": "الكروت المكررة بتتحول لشظايا (شظية واحدة لكل تكرار)",
+    "resetBtn": "إعادة تعيين المجموعة",
+    "note": "المجموعة محفوظة على جهازك (localStorage) — الديمو تجريبي ومش بيأثر على حسابك في اللعبة الكاملة.",
+    "homeLink": "الصفحة الرئيسية",
+    "footerSoon": "اللعبة الكاملة قريباً",
+    "newBadge": "جديد!",
+    "notPulled": "لم تُسحب بعد",
+    "copied": "اتنسخ! شاركه مع أصحابك",
+    "copyManual": "انسخ النص يدوياً",
+    "resetConfirm": "متأكد؟ هتمسح كل الكروت والشظايا.",
+    "resetDone": "تمت إعادة التعيين",
+    "eventTitle": "🎄 حدث رأس السنة",
+    "eventSub": "هدية مجانية + حزمة خاصة بخصم 50% — لفترة محدودة",
+    "eventDates": "١٩ ديسمبر ٢٠٢٦ – ١ يناير ٢٠٢٧",
+    "comingSoon": "قريبًا",
+    "cdStartsIn": "يبدأ خلال",
+    "cdEndsIn": "ينتهي خلال",
+    "cdDays": "أيام",
+    "cdHrs": "ساعات",
+    "cdMin": "دقائق",
+    "cdSec": "ثواني",
+    "giftH": "🎁 هدية مجانية",
+    "giftSub": "التنين الملتهب مجاناً — كارت قوي، من غير ندرة أسطورية",
+    "giftNote": "هدية واحدة لكل جهاز — تنضاف لمجموعتك فوراً",
+    "claimBtn": "احصل على الهدية",
+    "claimDone": "تم الاستلام ✓",
+    "unlocksDec19": "🔒 يفتح 19 ديسمبر",
+    "eventEnded": "انتهى الحدث",
+    "bundleH": "🔥 حزمة تنين النار",
+    "bundleSub": "ثلاث كروت بتقوّي بعض",
+    "synergy": "<b>تميمة قلب الجمر</b> بتقوّي التنين (+1 هجوم لكل وحوشك)، <b>شرارة الجمر</b> بتخلّص على اللي التنين جرحه، و<b>شبل الجمر</b> أخو التنين الصغير.",
+    "vipEarn": "★ +20 نقطة VIP عند الشراء",
+    "bundleOnly": "رأس السنة فقط",
+    "reserveBtn": "احجز الحزمة",
+    "buyBtn": "اشترِ الآن — $1.99",
+    "reservedBtn": "تم الحجز ✓ — الدفع عند الإطلاق",
+    "ownedBtn": "مملوكة ✓",
+    "reserveNote": "الدفع عند الإطلاق — الحجز بيسجّل اهتمامك بس، من غير دفع دلوقتي",
+    "redeemLabel": "استبدال كود",
+    "redeemBtn": "استبدال",
+    "redeemNote": "كود هدية من فعاليات رأس السنة",
+    "redeemOwned": "الحزمة مملوكة ✓ — الكود: ",
+    "vipH": "⭐ نقاط VIP",
+    "vipSub": "نقاطك الآن: <b>{pts}</b><br>10 نقاط لكل $1 — الهدايا المجانية 0 نقطة",
+    "tierBronze": "شارة VIP",
+    "tierSilver": "خصم 5% على كل الباكات",
+    "tierGold": "خصم 10% + ظهر كارت حصري + وصول مبكر",
+    "vipNote": "النقاط لا تنتهي أبداً<br>معاينة محلية — النقاط الحقيقية بتتحفظ في حسابك في اللعبة الكاملة لاحقاً.",
+    "toastClaim": "التنين الملتهب بقى في مجموعتك! 🎁",
+    "toastReserve": "تم الحجز! هنبلغك أول ما اللعبة تنزل 🎄",
+    "toastBadCode": "الكود غير صحيح",
+    "toastRedeem": "مبروك! الحزمة بقت ملكك 🎄 +20 نقطة VIP"
+  },
+  en:   {
+    "pageTitle": "ZYRAX — Play the Demo",
+    "metaDesc": "Open ZYRAX packs and collect cards — free demo of the dark fantasy card game.",
+    "ogDesc": "Open a pack and collect the cards!",
+    "demoBadge": "DEMO 1 — Demo",
+    "tagline": "Try the demo — open a pack and collect the cards",
+    "statPacks": "Packs opened",
+    "statOwned": "Cards owned",
+    "statShards": "Shards ⬥",
+    "openPackH": "Open a pack",
+    "openPackSub": "5 cards in every pack — free, test your luck",
+    "packSub": "Demo Pack",
+    "packTitle": "Open a pack",
+    "openBtn": "Open Pack",
+    "odds": "Drop rates: Common <b>70%</b> • Rare <b>20%</b> • Epic <b>8%</b> • Legendary <b>2%</b>",
+    "shareBtn": "Share your pull",
+    "againBtn": "Open another",
+    "collH": "My Collection",
+    "collSub": "Duplicates turn into shards (1 shard per duplicate)",
+    "resetBtn": "Reset collection",
+    "note": "Your collection is saved on your device — this is a demo and does not affect your account in the full game.",
+    "homeLink": "Home",
+    "footerSoon": "Full game coming soon",
+    "newBadge": "NEW!",
+    "notPulled": "Not pulled yet",
+    "copied": "Copied! Share it with your friends",
+    "copyManual": "Copy the text manually",
+    "resetConfirm": "Are you sure? This clears all cards and shards.",
+    "resetDone": "Collection reset",
+    "eventTitle": "🎄 <span class=\"gold\">NEW YEAR EVENT</span>",
+    "eventSub": "A free gift + a special bundle at 50% off — limited time",
+    "eventDates": "19 Dec 2026 – 1 Jan 2027",
+    "comingSoon": "COMING SOON",
+    "cdStartsIn": "Starts in",
+    "cdEndsIn": "Ends in",
+    "cdDays": "DAYS",
+    "cdHrs": "HRS",
+    "cdMin": "MIN",
+    "cdSec": "SEC",
+    "giftH": "🎁 FREE GIFT",
+    "giftSub": "Infernal Drake, free — a strong card, no mythic rarity needed",
+    "giftNote": "One gift per device — added to your collection instantly",
+    "claimBtn": "Claim Gift",
+    "claimDone": "Claimed ✓",
+    "unlocksDec19": "🔒 Unlocks 19 Dec",
+    "eventEnded": "Event ended",
+    "bundleH": "🔥 FIRE DRAKE BUNDLE",
+    "bundleSub": "Three cards that power each other up",
+    "synergy": "The <b>Emberheart Amulet</b> powers up the Drake (+1 ATK to all your units), the <b>Ember Spark</b> finishes what the Drake wounds, and the <b>Ember Cub</b> is the Drake's little brother.",
+    "vipEarn": "★ Earn +20 VIP points on purchase",
+    "bundleOnly": "New Year only",
+    "reserveBtn": "Reserve",
+    "buyBtn": "Buy now — $1.99",
+    "reservedBtn": "Reserved ✓ — Pay at launch",
+    "ownedBtn": "Owned ✓",
+    "reserveNote": "Pay at launch — reserving only records your interest, no payment now",
+    "redeemLabel": "Redeem code",
+    "redeemBtn": "Redeem",
+    "redeemNote": "Gift codes from New Year events",
+    "redeemOwned": "Owned ✓ — Code: ",
+    "vipH": "⭐ VIP POINTS",
+    "vipSub": "Your points: <b>{pts}</b><br>10 points per $1 spent — free gifts earn 0 points",
+    "tierBronze": "VIP badge",
+    "tierSilver": "5% off all packs",
+    "tierGold": "10% off + exclusive card back + early access",
+    "vipNote": "Points never expire.<br>Local preview — real points will live in your game account later.",
+    "toastClaim": "Infernal Drake is now in your collection! 🎁",
+    "toastReserve": "Reserved! We'll let you know as soon as the game launches 🎄",
+    "toastBadCode": "Invalid code",
+    "toastRedeem": "Congratulations! The bundle is yours 🎄 +20 VIP points"
+  }
+};
+/* First visit (no saved choice): follow the visitor's browser language —
+   Arabic browser → Arabic, anything else → English. A saved choice in
+   localStorage always wins on later visits; ?lang= still overrides once. */
+function detectLang(){
+  try{
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+    var first = String(langs[0] || "").toLowerCase();
+    if(first.indexOf("ar") === 0) return "ar";
+  }catch(e){}
+  return "en";
+}
+function getLang(){
+  try{
+    var l = localStorage.getItem(LANG_KEY);
+    if(l === "ar" || l === "en") return l;
+  }catch(e){}
+  return detectLang();
+}
+var LANG = getLang();
+/* ?lang=ar|en in the URL is a one-time override (e.g. a shared link): it is
+   saved, then removed from the URL so the toggle keeps working afterwards. */
+try{
+  var _ql = new URLSearchParams(location.search).get("lang");
+  if(_ql === "ar" || _ql === "en"){
+    try{ localStorage.setItem(LANG_KEY, _ql); }catch(e){}
+    LANG = _ql;
+    var _u = new URL(location.href);
+    _u.searchParams.delete("lang");
+    history.replaceState(null, "", _u);
+  }
+}catch(e){}
+function t(key){
+  var d = I18N[LANG] && I18N[LANG][key];
+  if(d !== undefined) return d;
+  return (I18N.ar[key] !== undefined) ? I18N.ar[key] : key;
+}
+function cardName(c){ return LANG === "ar" ? c.ar : c.en; }
+function typeName(ty){ return LANG === "ar" ? TYPE_AR[ty] : TYPE_EN[ty]; }
+function rarityName(r){ return LANG === "ar" ? RARITY_AR[r] : RARITY_EN[r]; }
+function abilityText(c){ return LANG === "ar" ? (c.ability_ar || "") : (c.ability_en || ""); }
+function applyLang(){
+  LANG = getLang();
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = (LANG === "ar") ? "rtl" : "ltr";
+  document.title = t("pageTitle");
+  var md = document.querySelector('meta[name="description"]');
+  if(md) md.setAttribute("content", t("metaDesc"));
+  var ogd = document.querySelector('meta[property="og:description"]');
+  if(ogd) ogd.setAttribute("content", t("ogDesc"));
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-title]").forEach(function(el){ el.setAttribute("title", t(el.getAttribute("data-i18n-title"))); });
+  document.querySelectorAll(".lang-toggle button").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-lang") === LANG); });
+  if(typeof renderReveal === "function") renderReveal();
+  if(typeof renderSummary === "function") renderSummary();
+  if(typeof renderAll === "function") renderAll();
+  if(typeof renderEventCards === "function") renderEventCards();
+  if(typeof renderClaim === "function") renderClaim();
+  if(typeof renderReserve === "function") renderReserve();
+  if(typeof renderRedeem === "function") renderRedeem();
+  if(typeof renderVIP === "function") renderVIP();
+  if(typeof tickCountdown === "function") tickCountdown();
+}
+function setLang(l){
+  try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+  applyLang();
+}
+
 var CARDS = [
   /* --- 4 sample cards (with art) --- */
-  {id:"drake",    en:"Infernal Drake",  ar:"التنين الملتهب", type:"beast",    rarity:"rare",      atk:5, hp:4, cost:4, art:RAW+"drake.webp",    ability:"Burning Strike — ضرر ناري لكل الأعداء"},
-  {id:"warden",   en:"Ashen Warden",    ar:"الحارس الرمادي", type:"champion", rarity:"epic",      atk:3, hp:6, cost:4, art:RAW+"warden.webp",   ability:"Last Stand — يصمد مرة واحدة بدل ما يسقط"},
-  {id:"rift",     en:"Rift Collapse",   ar:"انهيار الصدع",   type:"spell",    rarity:"rare",      atk:null, hp:null, cost:3, art:RAW+"rift.webp",     ability:"أبعد كارت عدو من اللعب"},
-  {id:"doomfall", en:"Doomfall Edge",   ar:"سيف الهلاك",     type:"relic",    rarity:"legendary", atk:null, hp:null, cost:5, art:RAW+"doomfall.webp", ability:"سيف سقط مع نجم محتضر"},
+  {id:"drake",    en:"Infernal Drake",  ar:"التنين الملتهب", type:"beast",    rarity:"rare",      atk:5, hp:4, cost:4, art:RAW+"drake.webp",    ability_ar:"ضربة محترقة — ضرر ناري لكل الأعداء", ability_en:"Burning Strike — fire damage to all enemies"},
+  {id:"warden",   en:"Ashen Warden",    ar:"الحارس الرمادي", type:"champion", rarity:"epic",      atk:3, hp:6, cost:4, art:RAW+"warden.webp",   ability_ar:"الوقفة الأخيرة — يصمد مرة واحدة بدل ما يسقط", ability_en:"Last Stand — survives once instead of falling"},
+  {id:"rift",     en:"Rift Collapse",   ar:"انهيار الصدع",   type:"spell",    rarity:"rare",      atk:null, hp:null, cost:3, art:RAW+"rift.webp",     ability_ar:"أبعد كارت عدو من اللعب", ability_en:"Banish an enemy card from play"},
+  {id:"doomfall", en:"Doomfall Edge",   ar:"سيف الهلاك",     type:"relic",    rarity:"legendary", atk:null, hp:null, cost:5, art:RAW+"doomfall.webp", ability_ar:"سيف سقط مع نجم محتضر", ability_en:"A sword that fell with a dying star"},
   /* --- 16 Commons (code-drawn) --- */
-  {id:"ember-cub",   en:"Ember Cub",         ar:"شبل الجمر",          type:"beast",    rarity:"common", atk:1, hp:2, cost:1, art:null, ability:""},
-  {id:"ash-rat",     en:"Ash Rat",           ar:"جرذ الرماد",         type:"beast",    rarity:"common", atk:1, hp:1, cost:1, art:null, ability:""},
-  {id:"thorn-wolf",  en:"Thorn Wolf",        ar:"ذئب الشوك",          type:"beast",    rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""},
-  {id:"mire-toad",   en:"Mire Toad",         ar:"ضفدع المستنقع",      type:"beast",    rarity:"common", atk:1, hp:3, cost:1, art:null, ability:""},
-  {id:"cinder-bat",  en:"Cinder Bat",        ar:"خفاش الجمر",         type:"beast",    rarity:"common", atk:2, hp:1, cost:1, art:null, ability:""},
-  {id:"frost-hare",  en:"Frost Hare",        ar:"أرنب الصقيع",        type:"beast",    rarity:"common", atk:1, hp:2, cost:2, art:null, ability:""},
-  {id:"grave-moth",  en:"Grave Moth",        ar:"عثة القبر",          type:"beast",    rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""},
-  {id:"stone-boar",  en:"Stone Boar",        ar:"خنزير الحجر",        type:"beast",    rarity:"common", atk:3, hp:3, cost:3, art:null, ability:""},
-  {id:"dusk-serpent",en:"Dusk Serpent",      ar:"أفعى الغسق",         type:"beast",    rarity:"common", atk:3, hp:2, cost:3, art:null, ability:""},
-  {id:"hollow-hound",en:"Hollow Hound",      ar:"كلب الفراغ",         type:"beast",    rarity:"common", atk:2, hp:3, cost:2, art:null, ability:""},
-  {id:"plague-crow", en:"Plague Crow",       ar:"غراب الطاعون",       type:"beast",    rarity:"common", atk:2, hp:1, cost:2, art:null, ability:""},
-  {id:"iron-stag",   en:"Iron Antler Stag",  ar:"أيل القرون الحديدية", type:"beast",    rarity:"common", atk:3, hp:4, cost:3, art:null, ability:""},
-  {id:"squire",      en:"Squire of Ash",     ar:"فارس الرماد الصغير", type:"champion", rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""},
-  {id:"blade-recruit",en:"Blade Recruit",    ar:"مجند السيف",         type:"champion", rarity:"common", atk:2, hp:1, cost:1, art:null, ability:""},
-  {id:"shield-bearer",en:"Shield Bearer",    ar:"حامل الدرع",         type:"champion", rarity:"common", atk:1, hp:4, cost:2, art:null, ability:"Taunt — لازم يتضرب الأول"},
-  {id:"rune-acolyte",en:"Rune Acolyte",      ar:"تلميذ الرون",         type:"champion", rarity:"common", atk:2, hp:2, cost:2, art:null, ability:""}
+  {id:"ember-cub",   en:"Ember Cub",         ar:"شبل الجمر",          type:"beast",    rarity:"common", atk:1, hp:2, cost:1, art:null, ability_ar:"", ability_en:""},
+  {id:"ash-rat",     en:"Ash Rat",           ar:"جرذ الرماد",         type:"beast",    rarity:"common", atk:1, hp:1, cost:1, art:null, ability_ar:"", ability_en:""},
+  {id:"thorn-wolf",  en:"Thorn Wolf",        ar:"ذئب الشوك",          type:"beast",    rarity:"common", atk:2, hp:2, cost:2, art:null, ability_ar:"", ability_en:""},
+  {id:"mire-toad",   en:"Mire Toad",         ar:"ضفدع المستنقع",      type:"beast",    rarity:"common", atk:1, hp:3, cost:1, art:null, ability_ar:"", ability_en:""},
+  {id:"cinder-bat",  en:"Cinder Bat",        ar:"خفاش الجمر",         type:"beast",    rarity:"common", atk:2, hp:1, cost:1, art:null, ability_ar:"", ability_en:""},
+  {id:"frost-hare",  en:"Frost Hare",        ar:"أرنب الصقيع",        type:"beast",    rarity:"common", atk:1, hp:2, cost:2, art:null, ability_ar:"", ability_en:""},
+  {id:"grave-moth",  en:"Grave Moth",        ar:"عثة القبر",          type:"beast",    rarity:"common", atk:2, hp:2, cost:2, art:null, ability_ar:"", ability_en:""},
+  {id:"stone-boar",  en:"Stone Boar",        ar:"خنزير الحجر",        type:"beast",    rarity:"common", atk:3, hp:3, cost:3, art:null, ability_ar:"", ability_en:""},
+  {id:"dusk-serpent",en:"Dusk Serpent",      ar:"أفعى الغسق",         type:"beast",    rarity:"common", atk:3, hp:2, cost:3, art:null, ability_ar:"", ability_en:""},
+  {id:"hollow-hound",en:"Hollow Hound",      ar:"كلب الفراغ",         type:"beast",    rarity:"common", atk:2, hp:3, cost:2, art:null, ability_ar:"", ability_en:""},
+  {id:"plague-crow", en:"Plague Crow",       ar:"غراب الطاعون",       type:"beast",    rarity:"common", atk:2, hp:1, cost:2, art:null, ability_ar:"", ability_en:""},
+  {id:"iron-stag",   en:"Iron Antler Stag",  ar:"أيل القرون الحديدية", type:"beast",    rarity:"common", atk:3, hp:4, cost:3, art:null, ability_ar:"", ability_en:""},
+  {id:"squire",      en:"Squire of Ash",     ar:"فارس الرماد الصغير", type:"champion", rarity:"common", atk:2, hp:2, cost:2, art:null, ability_ar:"", ability_en:""},
+  {id:"blade-recruit",en:"Blade Recruit",    ar:"مجند السيف",         type:"champion", rarity:"common", atk:2, hp:1, cost:1, art:null, ability_ar:"", ability_en:""},
+  {id:"shield-bearer",en:"Shield Bearer",    ar:"حامل الدرع",         type:"champion", rarity:"common", atk:1, hp:4, cost:2, art:null, ability_ar:"استفزاز — لازم يتضرب الأول", ability_en:"Taunt — must be attacked first"},
+  {id:"rune-acolyte",en:"Rune Acolyte",      ar:"تلميذ الرون",         type:"champion", rarity:"common", atk:2, hp:2, cost:2, art:null, ability_ar:"", ability_en:""}
 ];
 var BY_ID = {};
 CARDS.forEach(function(c){ BY_ID[c.id] = c; });
@@ -374,22 +597,22 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function cardHTML(c, opts){
   opts = opts || {};
   var artInner = c.art
-    ? '<img src="'+esc(c.art)+'" alt="'+esc(c.en)+'" loading="lazy">'
+    ? '<img src="'+esc(c.art)+'" alt="'+esc(cardName(c))+'" loading="lazy">'
     : '<div class="drawn">'+glyph(c.type)+'</div>';
   var stats = "";
   if(c.atk !== null && c.atk !== undefined){
     stats = '<div class="stats"><span>ATK '+c.atk+'</span><span>HP '+c.hp+'</span></div>';
   }
-  var ability = c.ability ? '<div class="ability">'+esc(c.ability)+'</div>' : "";
+  var ab = abilityText(c);
+  var ability = ab ? '<div class="ability">'+esc(ab)+'</div>' : "";
   var count = (opts.count && opts.count > 1) ? '<div class="count-badge">×'+opts.count+'</div>' : "";
-  var isNew = opts.isNew ? '<div class="new-badge">جديد! NEW</div>' : "";
+  var isNew = opts.isNew ? '<div class="new-badge">'+esc(t("newBadge"))+'</div>' : "";
   return '<div class="card '+c.type+'">'
     + '<div class="art">'+artInner
-    + '<div class="gem '+c.rarity+'" title="'+esc(RARITY_EN[c.rarity])+'"></div>'
+    + '<div class="gem '+c.rarity+'" title="'+esc(rarityName(c.rarity))+'"></div>'
     + '<div class="cost">'+c.cost+'</div>'+ isNew +'</div>'
-    + '<div class="body"><div class="name-en">'+esc(c.en)+'</div>'
-    + '<div class="name-ar">'+esc(c.ar)+'</div>'
-    + '<div class="type">'+esc(TYPE_AR[c.type])+' • '+esc(RARITY_AR[c.rarity])+' <span dir="ltr">('+esc(TYPE_EN[c.type])+' • '+esc(RARITY_EN[c.rarity])+')</span></div>'
+    + '<div class="body"><div class="name">'+esc(cardName(c))+'</div>'
+    + '<div class="type">'+esc(typeName(c.type))+' • '+esc(rarityName(c.rarity))+'</div>'
     + stats + ability + '</div>' + count + '</div>';
 }
 function cardBackHTML(){
@@ -433,7 +656,7 @@ function openPack(){
   setTimeout(function(){
     packEl.classList.remove("shaking");
     reveal.innerHTML = "";
-    summary.textContent = "";
+    lastSummary = null; lastPulledMeta = []; renderSummary();
     pulled.forEach(function(c, idx){
       var wasOwned = !!state.counts[c.id];
       var wrap = document.createElement("div");
@@ -442,6 +665,7 @@ function openPack(){
       reveal.appendChild(wrap);
       setTimeout(function(){ wrap.querySelector(".inner").classList.add("flipped"); }, 350 + idx*500);
     });
+    lastPulledMeta = pulled.map(function(c){ return {id:c.id, isNew:!state.counts[c.id]}; });
     /* apply to collection after the reveal starts */
     setTimeout(function(){
       pulled.forEach(function(c){
@@ -456,14 +680,40 @@ function openPack(){
       renderAll();
       var best = pulled.slice().sort(function(a,b){ return RARITY_RANK[b.rarity]-RARITY_RANK[a.rarity]; })[0];
       var news = pulled.filter(function(c){ return state.counts[c.id] === 1; }).length;
-      summary.innerHTML = "أفضل سحبة: <span class=\"best\">"+esc(best.ar)+" ("+esc(RARITY_AR[best.rarity])+")</span>"
-        + (news ? " • "+news+" كارت جديد!" : " • كلها مكررة ← +"+(5-news)+" شظية")
-        + "<span dir=\"ltr\" style=\"display:block\">Best pull: <span class=\"best\">"+esc(best.en)+" ("+esc(RARITY_EN[best.rarity])+")</span>"
-        + (news ? " • "+news+" new card"+(news>1?"s":"")+"!" : " • all duplicates → +"+(5-news)+" shards") + "</span>";
+      lastSummary = {best:best.id, news:news};
+      renderSummary();
       btn.disabled = false;
       afterRow.style.display = "flex";
     }, 350 + 5*500 + 350);
   }, 550);
+}
+
+/* ---------- Last pull (re-rendered in the active language on switch) ---------- */
+var lastPulledMeta = [];
+var lastSummary = null;
+function renderReveal(){
+  var reveal = document.getElementById("reveal");
+  reveal.innerHTML = "";
+  lastPulledMeta.forEach(function(m){
+    var c = BY_ID[m.id];
+    var wrap = document.createElement("div");
+    wrap.className = "flip";
+    wrap.innerHTML = '<div class="inner flipped"><div class="face">'+cardBackHTML()+'</div><div class="face back">'+cardHTML(c, {isNew:m.isNew})+'</div></div>';
+    reveal.appendChild(wrap);
+  });
+}
+function renderSummary(){
+  var summary = document.getElementById("summary");
+  if(!lastSummary){ summary.textContent = ""; return; }
+  var best = BY_ID[lastSummary.best];
+  var news = lastSummary.news;
+  if(LANG === "en"){
+    summary.innerHTML = "Best pull: <span class=\"best\">"+esc(best.en)+" ("+esc(RARITY_EN[best.rarity])+")</span>"
+      + (news ? " • "+news+" new card"+(news>1?"s":"")+"!" : " • all duplicates → +"+(5-news)+" shards");
+  }else{
+    summary.innerHTML = "أفضل سحبة: <span class=\"best\">"+esc(best.ar)+" ("+esc(RARITY_AR[best.rarity])+")</span>"
+      + (news ? " • "+news+" كارت جديد!" : " • كلها مكررة ← +"+(5-news)+" شظية");
+  }
 }
 
 /* ---------- Collection render ---------- */
@@ -484,8 +734,8 @@ function renderCollection(){
     }else{
       wrap.innerHTML = '<div class="card '+c.type+' locked">'
         + '<div class="art"><div class="drawn">'+glyph(c.type)+'</div><div class="gem '+c.rarity+'"></div><div class="cost">?</div></div>'
-        + '<div class="body"><div class="name-en">???</div><div class="name-ar">لم تُسحب بعد</div>'
-        + '<div class="type">'+esc(TYPE_AR[c.type])+' • '+esc(RARITY_AR[c.rarity])+' <span dir="ltr">('+esc(TYPE_EN[c.type])+' • '+esc(RARITY_EN[c.rarity])+')</span></div></div></div>';
+        + '<div class="body"><div class="name">???</div><div class="name-sub">'+esc(t("notPulled"))+'</div>'
+        + '<div class="type">'+esc(typeName(c.type))+' • '+esc(rarityName(c.rarity))+'</div></div></div>';
     }
     el.appendChild(wrap.firstChild);
   });
@@ -496,10 +746,11 @@ function renderAll(){ renderStats(); renderCollection(); }
 function shareText(){
   if(state.best){
     var c = BY_ID[state.best];
-    return "سحبت «"+c.ar+"» ("+RARITY_AR[c.rarity]+") في ديمو ZYRAX! جرّب الديمو وافتح باكات: http://zyrax.is-an.ai/demo.html\n"
-      + "I pulled "+c.en+" ("+RARITY_EN[c.rarity]+") in the ZYRAX demo! Try it: http://zyrax.is-an.ai/demo.html";
+    if(LANG === "en") return "I pulled "+c.en+" ("+RARITY_EN[c.rarity]+") in the ZYRAX demo! Try it: http://zyrax.is-an.ai/demo.html";
+    return "سحبت «"+c.ar+"» ("+RARITY_AR[c.rarity]+") في ديمو ZYRAX! جرّب الديمو وافتح باكات: http://zyrax.is-an.ai/demo.html";
   }
-  return "جرّب ديمو ZYRAX — افتح باك واجمع الكروت: http://zyrax.is-an.ai/demo.html\nTry the ZYRAX demo — open a pack and collect the cards: http://zyrax.is-an.ai/demo.html";
+  if(LANG === "en") return "Try the ZYRAX demo — open a pack and collect the cards: http://zyrax.is-an.ai/demo.html";
+  return "جرّب ديمو ZYRAX — افتح باك واجمع الكروت: http://zyrax.is-an.ai/demo.html";
 }
 function toast(msg){
   var t = document.getElementById("toast");
@@ -512,28 +763,32 @@ function doShare(){
     var ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); toast("اتنسخ! شاركه مع أصحابك"); }
-    catch(e){ toast("انسخ النص يدوياً — Copy the text manually"); }
+    try{ document.execCommand("copy"); toast(t("copied")); }
+    catch(e){ toast(t("copyManual")); }
     document.body.removeChild(ta);
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ toast("اتنسخ! شاركه مع أصحابك"); }, fallback);
+    navigator.clipboard.writeText(text).then(function(){ toast(t("copied")); }, fallback);
   }else{ fallback(); }
 }
 
 /* ---------- Wire up ---------- */
 document.getElementById("openBtn").addEventListener("click", openPack);
+document.querySelectorAll(".lang-toggle button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
 document.getElementById("pack").addEventListener("click", function(){ if(!document.getElementById("openBtn").disabled) openPack(); });
 document.getElementById("againBtn").addEventListener("click", openPack);
 document.getElementById("shareBtn").addEventListener("click", doShare);
 document.getElementById("resetBtn").addEventListener("click", function(){
-  if(confirm("متأكد؟ هتمسح كل الكروت والشظايا.\nAre you sure? This clears all cards and shards.")){
+  if(confirm(t("resetConfirm"))){
     state = {counts:{}, shards:0, packs:0, best:null};
     saveState(state); renderAll();
     document.getElementById("reveal").innerHTML = "";
+    lastSummary = null; lastPulledMeta = [];
     document.getElementById("summary").textContent = "";
     document.getElementById("afterRow").style.display = "none";
-    toast("تمت إعادة التعيين");
+    toast(t("resetDone"));
   }
 });
 /* ---------- New Year event ---------- */
@@ -559,7 +814,7 @@ function tickCountdown(){
   var target = isLive() ? NY_END : NY_START;
   var diff = target - now;
   var label = document.getElementById("cdLabel");
-  if(label){ label.textContent = isLive() ? "ينتهي خلال • Ends in" : "يبدأ خلال • Starts in"; }
+  if(label){ label.textContent = isLive() ? t("cdEndsIn") : t("cdStartsIn"); }
   var coming = document.getElementById("comingSoon");
   if(coming){ coming.style.display = isLive() ? "none" : "inline-block"; }
   var dEl = document.getElementById("cdD"), hEl = document.getElementById("cdH"),
@@ -594,23 +849,21 @@ setInterval(tickCountdown, 1000); tickCountdown();
 })();
 
 /* gift: the demo's own Drake card (same data as the sample Drake) */
-var giftEl = document.getElementById("giftCard");
-if(giftEl){ giftEl.innerHTML = cardHTML(BY_ID["drake"]); }
 var claimBtn = document.getElementById("claimBtn");
 function renderClaim(){
   var claimed = readJSON(GIFT_KEY);
   claimBtn.classList.remove("claimed", "locked");
   if(eventOver()){
-    claimBtn.textContent = "انتهى الحدث • Event ended";
+    claimBtn.textContent = t("eventEnded");
     claimBtn.classList.add("claimed"); claimBtn.disabled = true;
   }else if(!isLive()){
-    claimBtn.textContent = "🔒 يفتح 19 ديسمبر • Unlocks 19 Dec";
+    claimBtn.textContent = t("unlocksDec19");
     claimBtn.classList.add("locked"); claimBtn.disabled = true;
   }else if(claimed){
-    claimBtn.textContent = "تم الاستلام ✓ • Claimed";
+    claimBtn.textContent = t("claimDone");
     claimBtn.classList.add("claimed"); claimBtn.disabled = true;
   }else{
-    claimBtn.textContent = "احصل على الهدية • Claim Gift";
+    claimBtn.textContent = t("claimBtn");
     claimBtn.disabled = false;
   }
 }
@@ -635,47 +888,52 @@ claimBtn.addEventListener("click", function(){
   else { state.counts["drake"] = 1; }
   saveState(state); renderAll(); renderClaim();
   burstGold(document.getElementById("giftPart"));
-  toast("التنين الملتهب بقى في مجموعتك! 🎁");
+  toast(t("toastClaim"));
 });
 renderClaim();
 
 /* bundle: 3 cards from the 60-card plan (not in the pack pool) */
 var BUNDLE = [
-  {id:"emberheart-amulet", en:"Emberheart Amulet", ar:"تميمة قلب الجمر", type:"relic",  rarity:"rare",   atk:null, hp:null, cost:3, art:null, ability:"All your units +1 ATK • كل وحوشك +1 هجوم"},
-  {id:"ember-spark",       en:"Ember Spark",       ar:"شرارة الجمر",      type:"spell", rarity:"common", atk:null, hp:null, cost:1, art:null, ability:"Deal 2 damage to a target • ضرر 2 لهدف"},
-  {id:"ember-cub",         en:"Ember Cub",         ar:"شبل الجمر",        type:"beast", rarity:"common", atk:1,    hp:2,    cost:1, art:null, ability:""}
+  {id:"emberheart-amulet", en:"Emberheart Amulet", ar:"تميمة قلب الجمر", type:"relic",  rarity:"rare",   atk:null, hp:null, cost:3, art:null, ability_ar:"كل وحوشك +1 هجوم", ability_en:"All your units +1 ATK"},
+  {id:"ember-spark",       en:"Ember Spark",       ar:"شرارة الجمر",      type:"spell", rarity:"common", atk:null, hp:null, cost:1, art:null, ability_ar:"ضرر 2 لهدف", ability_en:"Deal 2 damage to a target"},
+  {id:"ember-cub",         en:"Ember Cub",         ar:"شبل الجمر",        type:"beast", rarity:"common", atk:1,    hp:2,    cost:1, art:null, ability_ar:"", ability_en:""}
 ];
-var bundleEl = document.getElementById("bundleCards");
-if(bundleEl){
-  bundleEl.innerHTML = "";
-  BUNDLE.forEach(function(c){
-    var w = document.createElement("div");
-    w.innerHTML = cardHTML(c);
-    bundleEl.appendChild(w.firstChild);
-  });
+function renderEventCards(){
+  var giftEl = document.getElementById("giftCard");
+  if(giftEl){ giftEl.innerHTML = cardHTML(BY_ID["drake"]); }
+  var bundleEl = document.getElementById("bundleCards");
+  if(bundleEl){
+    bundleEl.innerHTML = "";
+    BUNDLE.forEach(function(c){
+      var w = document.createElement("div");
+      w.innerHTML = cardHTML(c);
+      bundleEl.appendChild(w.firstChild);
+    });
+  }
 }
+renderEventCards();
 var OWNED_KEY = "zyrax_newyear_bundle_owned";
 var reserveBtn = document.getElementById("reserveBtn");
 function renderReserve(){
   var r = readJSON(RESERVE_KEY), owned = readJSON(OWNED_KEY);
   reserveBtn.classList.remove("reserved", "locked");
   if(eventOver()){
-    reserveBtn.textContent = "انتهى الحدث • Event ended";
+    reserveBtn.textContent = t("eventEnded");
     reserveBtn.classList.add("reserved"); reserveBtn.disabled = true;
   }else if(!isLive()){
-    reserveBtn.textContent = "🔒 يفتح 19 ديسمبر • Unlocks 19 Dec";
+    reserveBtn.textContent = t("unlocksDec19");
     reserveBtn.classList.add("locked"); reserveBtn.disabled = true;
   }else if(owned){
-    reserveBtn.textContent = "مملوكة ✓ • Owned";
+    reserveBtn.textContent = t("ownedBtn");
     reserveBtn.classList.add("reserved"); reserveBtn.disabled = true;
   }else if(PAYMENT_URL){
-    reserveBtn.textContent = "اشترِ الآن • Buy now — $1.99";
+    reserveBtn.textContent = t("buyBtn");
     reserveBtn.disabled = false;
   }else if(r){
-    reserveBtn.textContent = "تم الحجز ✓ • Reserved — الدفع عند الإطلاق";
+    reserveBtn.textContent = t("reservedBtn");
     reserveBtn.classList.add("reserved"); reserveBtn.disabled = true;
   }else{
-    reserveBtn.textContent = "احجز الحزمة • Reserve";
+    reserveBtn.textContent = t("reserveBtn");
     reserveBtn.disabled = false;
   }
 }
@@ -685,7 +943,7 @@ reserveBtn.addEventListener("click", function(){
   try{ localStorage.setItem(RESERVE_KEY, JSON.stringify({ts:new Date().toISOString(), bundle:"fire-drake", price:"1.99"})); }catch(e){}
   awardVIPOnce();
   renderReserve();
-  toast("تم الحجز! هنبلغك أول ما اللعبة تنزل 🎄");
+  toast(t("toastReserve"));
 });
 renderReserve();
 
@@ -699,7 +957,7 @@ function renderRedeem(){
   var owned = readJSON(OWNED_KEY);
   if(owned){
     redeemInput.disabled = true; redeemBtn.disabled = true;
-    redeemNote.innerHTML = "الحزمة مملوكة ✓ • Owned — الكود: <span dir=\"ltr\">" + esc(owned.code || "") + "</span>";
+    redeemNote.innerHTML = esc(t("redeemOwned")) + "<span dir=\"ltr\">" + esc(owned.code || "") + "</span>";
   }else if(!isLive() || eventOver()){
     redeemInput.disabled = true; redeemBtn.disabled = true;
   }else{
@@ -709,11 +967,11 @@ function renderRedeem(){
 redeemBtn.addEventListener("click", function(){
   if(!isLive() || eventOver()) return;
   var code = (redeemInput.value || "").trim().toUpperCase();
-  if(!CODE_RE.test(code)){ toast("الكود غير صحيح • Invalid code"); return; }
+  if(!CODE_RE.test(code)){ toast(t("toastBadCode")); return; }
   try{ localStorage.setItem(OWNED_KEY, JSON.stringify({ts:new Date().toISOString(), code:code})); }catch(e){}
   awardVIPOnce();
   renderRedeem(); renderReserve();
-  toast("مبروك! الحزمة بقت ملكك 🎄 +20 VIP points");
+  toast(t("toastRedeem"));
 });
 renderRedeem();
 
@@ -737,14 +995,15 @@ function awardVIPOnce(){
 }
 function renderVIP(){
   var total = getVIP();
-  document.querySelectorAll(".vipTotal").forEach(function(el){ el.textContent = total; });
+  var vipSub = document.getElementById("vipSub");
+  if(vipSub){ vipSub.innerHTML = t("vipSub").split("{pts}").join(String(total)); }
   document.querySelectorAll(".tier").forEach(function(t){
     t.classList.toggle("active", total >= parseInt(t.getAttribute("data-min") || "0", 10));
   });
 }
 renderVIP();
 
-renderAll();
+applyLang();
 </script>
 </body>
 </html>
