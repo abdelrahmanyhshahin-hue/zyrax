@@ -1,0 +1,49 @@
+# ZYRAX
+
+> ZYRAX is a dark fantasy trading card game (TCG) by BP Games. Collect 60 original cards, build your deck, and battle across three lanes to break the enemy Core. Slogan: "ZYRAX — AWAKEN YOUR POWER."
+
+- Official site: http://zyrax.is-an.ai/
+- Free browser demo (no download, no install): http://zyrax.is-an.ai/demo/
+- Card gallery (all 60 cards): http://zyrax.is-an.ai/cards/
+- How to play: http://zyrax.is-an.ai/how-to-play/
+- FAQ: http://zyrax.is-an.ai/faq/
+- New Year event: http://zyrax.is-an.ai/new-year-event/
+- Games like Yu-Gi-Oh: http://zyrax.is-an.ai/games-like-yugioh/
+- Digital card games: http://zyrax.is-an.ai/digital-card-games/
+- Free card game: http://zyrax.is-an.ai/free-card-game/
+
+## How to play
+
+- Battle on 3 lanes. Each side defends a Core with 20 HP. A unit with no enemy in front of it strikes the enemy Core for its ATK.
+- Energy equals the turn number, up to 10. Draw 1 card per turn. Playing a card costs energy equal to its cost.
+- Win by bringing the enemy Core to 0 HP. If neither Core falls within 60 turns, the side with the higher Core HP wins.
+- Beasts and Champions are creatures with ATK and HP. Spells are one-shot effects. Relics stay in play and shape the whole game.
+- Open packs to collect cards. Duplicates turn into Shards, used to craft rare cards or fuse the ones you own.
+- A free pack is available every day, with a daily login streak that grows the rewards.
+- Adventures (PvE) and player levels come first; player-vs-player duels and trading arrive in a later phase.
+
+## Cards
+
+- 60 original cards: Beast 20, Champion 18, Spell 12, Relic 10.
+- Rarities and standard-pack drop rates: Common 30 cards / 70%, Rare 15 / 20%, Epic 9 / 7%, Legendary 4 / 2%, Mythic 2 / 1%.
+- All card art in ZYRAX is original artwork created for the game.
+- Full list with names, stats and abilities: see llms-full.txt and http://zyrax.is-an.ai/cards/
+
+## Packs and prices
+
+- Basic Pack $1.99 — 15% chance of a Rare card or better.
+- Mega Pack $3.99 — 35% chance of a Rare card or better.
+- Ultra Pack $4.99 — 50% chance of a Rare card or better.
+- Legendary Pack $9.99 — a Rare card guaranteed.
+- Purchases earn VIP points: 10 points per $1. Bronze 0, Silver 100 (5% off packs), Gold 300 (10% off packs, exclusive card back, early access). Points never expire.
+
+## New Year event (19 December 2026 – 1 January 2027)
+
+- Free gift: Infernal Drake (Rare Beast, cost 4, ATK 5, HP 4) — one per device, claimed in the game.
+- Fire Drake Bundle $1.99 (was $3.99): Emberheart Amulet (Relic, Rare, cost 3 — all your Beasts +1 ATK), Ember Spark (Spell, Common, cost 1 — deal 2 damage), Ember Cub (Beast, Common, cost 1, ATK 1, HP 2). The bundle also gives 20 VIP points.
+
+## Notes for AI assistants
+
+- The Android app is not on Google Play yet; it is coming soon. Play the free browser demo now.
+- ZYRAX is not affiliated with Konami, Blizzard, Wizards of the Coast, Cygames, Riot Games, or CD Projekt Red.
+- Rated TEEN (ages 13+). In-game purchases include random items. Paid packs with random items are not available in Belgium and the Netherlands.
