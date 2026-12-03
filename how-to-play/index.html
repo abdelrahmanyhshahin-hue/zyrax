@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Learn ZYRAX: 3 lanes, a 20 HP Core, energy that grows each turn. Open packs, build your collection, climb the monthly season." />
+<link rel="canonical" href="http://zyrax.is-an.ai/how-to-play/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ZYRAX" />
+<meta property="og:title" content="How to Play ZYRAX" />
+<meta property="og:description" content="Learn ZYRAX: 3 lanes, a 20 HP Core, energy that grows each turn. Open packs, build your collection, climb the monthly season." />
+<meta property="og:url" content="http://zyrax.is-an.ai/how-to-play/" />
+<meta property="og:image" content="http://zyrax.is-an.ai/art/drake.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to Play ZYRAX" />
+<meta name="twitter:description" content="Learn ZYRAX: 3 lanes, a 20 HP Core, energy that grows each turn. Open packs, build your collection, climb the monthly season." />
+<meta name="twitter:image" content="http://zyrax.is-an.ai/art/drake.webp" />
+<title>How to Play ZYRAX — Rules, Battles, Packs &amp; Seasons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{--obsidian:#111111;--obsidian-2:#17171c;--blood:#a30d20;--blood-bright:#d21f36;
+--silver:#bfc3cc;--silver-dim:#9aa0ab;--void:#6337a8;--gold:#c9a227;--gold-bright:#eec95a;
+--ink:#eceef2;--line:#2c2c38;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--obsidian);color:var(--ink);
+font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--silver)}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,13,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:1.25rem;padding:.55rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand-name{font-family:"Cinzel",serif;font-weight:800;font-size:1.3rem;letter-spacing:.22em}
+.brand-rune{color:var(--blood-bright);font-size:1.1rem}
+.nav-links{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+.nav-links a{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.14em;
+text-transform:uppercase;font-size:.95rem;text-decoration:none;color:var(--silver);
+padding:.55rem .8rem;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:#1e1e26;color:var(--ink)}
+.nav-links a.cta{border:1px solid var(--gold);color:var(--gold-bright)}
+main{padding:2.5rem 0 3rem}
+h1{font-family:"Cinzel",serif;font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.2rem 0 .6rem}
+h2{font-family:"Cinzel",serif;font-size:1.5rem;margin:2.2rem 0 .6rem;color:var(--gold-bright)}
+h3{font-family:"Cinzel",serif;font-size:1.15rem;margin:1.4rem 0 .4rem}
+.lede{color:var(--silver);font-size:1.15rem;max-width:60ch}
+.eyebrow{color:var(--blood-bright);font-family:"Barlow Condensed",sans-serif;font-weight:700;
+letter-spacing:.22em;text-transform:uppercase;font-size:.95rem}
+.btn{display:inline-block;background:var(--blood);color:#fff;text-decoration:none;font-weight:700;
+padding:.7rem 1.4rem;border-radius:10px;margin-top:.6rem}
+.btn.gold{background:var(--gold);color:#111}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.tcg-card{background:var(--obsidian-2);border:1px solid var(--line);border-top:4px solid var(--frame,#888);
+border-radius:var(--radius);padding:1rem}
+.tcg-card img{border-radius:8px;margin-bottom:.6rem;width:100%}
+.tcg-card h3{margin:.1rem 0 .2rem;font-size:1.15rem}
+.tcg-card .ar{color:var(--silver-dim);font-size:.95rem}
+.tcg-card .meta{color:var(--silver-dim);font-size:.9rem;margin:.1rem 0}
+.tcg-card .gem{color:var(--gem,#888);font-weight:700}
+.tcg-card .stats{font-weight:700;margin:.3rem 0}
+.tcg-card .ability{font-size:.95rem}
+.tcg-card .flavor{font-size:.95rem;color:var(--silver-dim);font-style:italic}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--silver-dim)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--silver-dim);font-size:.95rem}
+.foot-links{display:flex;gap:1.25rem;flex-wrap:wrap;margin:0 0 1rem}
+.foot-links a{color:var(--silver);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+.badge{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;
+font-size:.85rem;letter-spacing:2px;padding:3px 12px;border-radius:20px}
+.price-old{color:var(--silver-dim);text-decoration:line-through}
+.price-new{color:var(--gold-bright);font-weight:900;font-size:1.6rem}
+.note{background:#1a1410;border:1px solid var(--gold);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Play ZYRAX", "url": "http://zyrax.is-an.ai/how-to-play/", "description": "Learn ZYRAX: 3 lanes, a 20 HP Core, energy that grows each turn. Open packs, build your collection, climb the monthly season.", "step": [{"@type": "HowToStep", "name": "Open packs", "text": "Open packs to pull Beasts, Champions, Spells and Relics."}, {"@type": "HowToStep", "name": "Complete sets", "text": "Build your collection set by set; duplicates become Shards for crafting and fusion."}, {"@type": "HowToStep", "name": "Battle", "text": "Play units onto three lanes and bring the enemy Core from 20 HP to 0."}, {"@type": "HowToStep", "name": "Climb the season", "text": "Win battles and complete your collection to climb the monthly leaderboard."}]}</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+<a class="brand" href="/"><span class="brand-rune">&#9670;</span><span class="brand-name">ZYRAX</span></a>
+<div class="nav-links">
+<a href="/cards/">Cards</a><a href="/how-to-play/">How to Play</a>
+<a href="/new-year-event/">New Year Event</a><a href="/demo/" class="cta">Play Demo</a>
+</div></div></nav>
+<main><div class="wrap">
+<p class="eyebrow">How to Play</p>
+<h1>How to Play ZYRAX</h1>
+<p class="lede">ZYRAX is a dark fantasy trading card game. Collect 60 original cards, build your deck,
+and battle across three lanes — break the enemy Core and awaken your power.</p>
+<p><a class="btn" href="/demo/">Try the free demo</a>
+<a class="btn ghost" href="/cards/">See all 60 cards</a></p>
+
+<h2>The goal</h2>
+<p>Open packs to collect cards, complete sets, and climb the monthly season. Duplicates turn into
+Shards, which you use to craft rare cards or fuse the ones you already own. Every month a new season
+starts: the monthly leaderboard ranks collectors by the rarest cards they own and their completion
+rate, and the top players win in-game prizes — exclusive season cards, packs and Shards.</p>
+
+<h2>Battle rules</h2>
+<ul>
+<li><b>Three lanes.</b> Play your units onto the three lanes to attack and defend.</li>
+<li><b>Cores with 20 HP.</b> Each side defends a Core with 20 health. A lone unit with no enemy
+in front of it strikes the enemy Core for its ATK.</li>
+<li><b>Energy grows every turn.</b> Your energy equals the turn number, up to 10 — so bigger,
+stronger cards come out as the battle goes on. You also draw one card per turn.</li>
+<li><b>Win the battle.</b> Bring the enemy Core down to 0 HP. If neither Core falls within
+60 turns, the side with the higher Core HP wins.</li>
+</ul>
+<p>Cards are played by spending energy equal to their cost. Beasts and Champions are creatures with
+ATK and HP; Spells are one-shot effects; Relics stay in play and shape the whole game.</p>
+
+<h2>Card types &amp; rarities</h2>
+<table>
+<tr><th>Type</th><th>Cards</th><th>What they do</th></tr>
+<tr><td>Beast</td><td>20</td><td>Wild creatures — the backbone of any deck.</td></tr>
+<tr><td>Champion</td><td>18</td><td>Heroes and warriors who fight beside your beasts.</td></tr>
+<tr><td>Spell</td><td>12</td><td>One-shot effects that turn a battle in a single play.</td></tr>
+<tr><td>Relic</td><td>10</td><td>Artifacts that stay in play and shape the whole game.</td></tr>
+</table>
+<table>
+<tr><th>Rarity</th><th>Cards in set</th><th>Chance in a standard pack</th></tr>
+<tr><td>Common</td><td>30</td><td>70%</td></tr>
+<tr><td>Rare</td><td>15</td><td>20%</td></tr>
+<tr><td>Epic</td><td>9</td><td>7%</td></tr>
+<tr><td>Legendary</td><td>4</td><td>2%</td></tr>
+<tr><td>Mythic</td><td>2</td><td>1%</td></tr>
+</table>
+<p>The frame color on a card is its type; the gem is its rarity. See the full list on the
+<a href="/cards/">card gallery</a>.</p>
+
+<h2>Packs</h2>
+<table>
+<tr><th>Pack</th><th>Price</th><th>Chance of Rare or better</th></tr>
+<tr><td>Basic Pack</td><td>$1.99</td><td>15%</td></tr>
+<tr><td>Mega Pack</td><td>$3.99</td><td>35%</td></tr>
+<tr><td>Ultra Pack</td><td>$4.99</td><td>50%</td></tr>
+<tr><td>Legendary Pack</td><td>$9.99</td><td>100% — a Rare card guaranteed</td></tr>
+</table>
+<p>A free pack is available every day, with a daily login streak that grows the rewards.
+Odds are printed on every pack. Rated Teen (13+); packs with random items are not available
+in Belgium and the Netherlands.</p>
+
+<h2>What comes next</h2>
+<p>Player-vs-player duels and trading between players arrive in a later phase. First come
+adventures and player levels — then wars between players.</p>
+<p><a href="/">Back to the ZYRAX home page</a></p>
+</div></main>
+<footer><div class="wrap">
+<div class="foot-links"><a href="/">Home</a><a href="/cards/">Card Gallery</a>
+<a href="/how-to-play/">How to Play</a><a href="/new-year-event/">New Year Event</a>
+<a href="/demo/">Play the Demo</a></div>
+<p><b>TEEN</b> — Ages 13+. In-Game Purchases (Includes Random Items).<br>
+ZYRAX is a dark fantasy trading card game by BP Games. All card art in ZYRAX is original artwork created for the game.<br>
+Paid packs with random items are not available in Belgium and the Netherlands.<br>
+&copy; BP Games. ZYRAX and the ZYRAX rune are marks of BP Games.</p>
+</div></footer>
+</body>
+</html>
