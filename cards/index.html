@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Browse all 60 ZYRAX cards: 20 Beasts, 18 Champions, 12 Spells and 10 Relics, from Common to Mythic. Stats, abilities and pack drop rates." />
+<link rel="canonical" href="http://zyrax.is-an.ai/cards/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ZYRAX" />
+<meta property="og:title" content="ZYRAX Cards — All 60 Cards" />
+<meta property="og:description" content="Browse all 60 ZYRAX cards: 20 Beasts, 18 Champions, 12 Spells and 10 Relics, from Common to Mythic. Stats, abilities and pack drop rates." />
+<meta property="og:url" content="http://zyrax.is-an.ai/cards/" />
+<meta property="og:image" content="http://zyrax.is-an.ai/art/drake.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ZYRAX Cards — All 60 Cards" />
+<meta name="twitter:description" content="Browse all 60 ZYRAX cards: 20 Beasts, 18 Champions, 12 Spells and 10 Relics, from Common to Mythic. Stats, abilities and pack drop rates." />
+<meta name="twitter:image" content="http://zyrax.is-an.ai/art/drake.webp" />
+<title>ZYRAX Cards — All 60 Cards | Beasts, Champions, Spells &amp; Relics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{--obsidian:#111111;--obsidian-2:#17171c;--blood:#a30d20;--blood-bright:#d21f36;
+--silver:#bfc3cc;--silver-dim:#9aa0ab;--void:#6337a8;--gold:#c9a227;--gold-bright:#eec95a;
+--ink:#eceef2;--line:#2c2c38;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--obsidian);color:var(--ink);
+font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--silver)}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,13,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:1.25rem;padding:.55rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand-name{font-family:"Cinzel",serif;font-weight:800;font-size:1.3rem;letter-spacing:.22em}
+.brand-rune{color:var(--blood-bright);font-size:1.1rem}
+.nav-links{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+.nav-links a{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.14em;
+text-transform:uppercase;font-size:.95rem;text-decoration:none;color:var(--silver);
+padding:.55rem .8rem;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:#1e1e26;color:var(--ink)}
+.nav-links a.cta{border:1px solid var(--gold);color:var(--gold-bright)}
+main{padding:2.5rem 0 3rem}
+h1{font-family:"Cinzel",serif;font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.2rem 0 .6rem}
+h2{font-family:"Cinzel",serif;font-size:1.5rem;margin:2.2rem 0 .6rem;color:var(--gold-bright)}
+h3{font-family:"Cinzel",serif;font-size:1.15rem;margin:1.4rem 0 .4rem}
+.lede{color:var(--silver);font-size:1.15rem;max-width:60ch}
+.eyebrow{color:var(--blood-bright);font-family:"Barlow Condensed",sans-serif;font-weight:700;
+letter-spacing:.22em;text-transform:uppercase;font-size:.95rem}
+.btn{display:inline-block;background:var(--blood);color:#fff;text-decoration:none;font-weight:700;
+padding:.7rem 1.4rem;border-radius:10px;margin-top:.6rem}
+.btn.gold{background:var(--gold);color:#111}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.tcg-card{background:var(--obsidian-2);border:1px solid var(--line);border-top:4px solid var(--frame,#888);
+border-radius:var(--radius);padding:1rem}
+.tcg-card img{border-radius:8px;margin-bottom:.6rem;width:100%}
+.tcg-card h3{margin:.1rem 0 .2rem;font-size:1.15rem}
+.tcg-card .ar{color:var(--silver-dim);font-size:.95rem}
+.tcg-card .meta{color:var(--silver-dim);font-size:.9rem;margin:.1rem 0}
+.tcg-card .gem{color:var(--gem,#888);font-weight:700}
+.tcg-card .stats{font-weight:700;margin:.3rem 0}
+.tcg-card .ability{font-size:.95rem}
+.tcg-card .flavor{font-size:.95rem;color:var(--silver-dim);font-style:italic}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--silver-dim)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--silver-dim);font-size:.95rem}
+.foot-links{display:flex;gap:1.25rem;flex-wrap:wrap;margin:0 0 1rem}
+.foot-links a{color:var(--silver);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+.badge{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;
+font-size:.85rem;letter-spacing:2px;padding:3px 12px;border-radius:20px}
+.price-old{color:var(--silver-dim);text-decoration:line-through}
+.price-new{color:var(--gold-bright);font-weight:900;font-size:1.6rem}
+.note{background:#1a1410;border:1px solid var(--gold);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "ZYRAX Cards — All 60 Cards", "url": "http://zyrax.is-an.ai/cards/", "description": "All 60 ZYRAX launch cards: Beasts, Champions, Spells and Relics.", "mainEntity": {"@type": "ItemList", "numberOfItems": 60, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ash Rat", "url": "http://zyrax.is-an.ai/cards/#zyx002"}, {"@type": "ListItem", "position": 2, "name": "Cinder Bat", "url": "http://zyrax.is-an.ai/cards/#zyx005"}, {"@type": "ListItem", "position": 3, "name": "Ember Cub", "url": "http://zyrax.is-an.ai/cards/#zyx001"}, {"@type": "ListItem", "position": 4, "name": "Mire Toad", "url": "http://zyrax.is-an.ai/cards/#zyx004"}, {"@type": "ListItem", "position": 5, "name": "Frost Hare", "url": "http://zyrax.is-an.ai/cards/#zyx006"}, {"@type": "ListItem", "position": 6, "name": "Grave Moth", "url": "http://zyrax.is-an.ai/cards/#zyx007"}, {"@type": "ListItem", "position": 7, "name": "Hollow Hound", "url": "http://zyrax.is-an.ai/cards/#zyx010"}, {"@type": "ListItem", "position": 8, "name": "Plague Crow", "url": "http://zyrax.is-an.ai/cards/#zyx011"}, {"@type": "ListItem", "position": 9, "name": "Thorn Wolf", "url": "http://zyrax.is-an.ai/cards/#zyx003"}, {"@type": "ListItem", "position": 10, "name": "Dusk Serpent", "url": "http://zyrax.is-an.ai/cards/#zyx009"}, {"@type": "ListItem", "position": 11, "name": "Iron Antler Stag", "url": "http://zyrax.is-an.ai/cards/#zyx012"}, {"@type": "ListItem", "position": 12, "name": "Stone Boar", "url": "http://zyrax.is-an.ai/cards/#zyx008"}, {"@type": "ListItem", "position": 13, "name": "Infernal Drake", "url": "http://zyrax.is-an.ai/cards/#zyx013"}, {"@type": "ListItem", "position": 14, "name": "Nightmare Mare", "url": "http://zyrax.is-an.ai/cards/#zyx016"}, {"@type": "ListItem", "position": 15, "name": "Storm Roc", "url": "http://zyrax.is-an.ai/cards/#zyx015"}, {"@type": "ListItem", "position": 16, "name": "Venomfang Hydra", "url": "http://zyrax.is-an.ai/cards/#zyx014"}, {"@type": "ListItem", "position": 17, "name": "Phoenix of Embers", "url": "http://zyrax.is-an.ai/cards/#zyx019"}, {"@type": "ListItem", "position": 18, "name": "Abyssal Leviathan", "url": "http://zyrax.is-an.ai/cards/#zyx018"}, {"@type": "ListItem", "position": 19, "name": "Void Behemoth", "url": "http://zyrax.is-an.ai/cards/#zyx017"}, {"@type": "ListItem", "position": 20, "name": "Zyrax, the First Beast", "url": "http://zyrax.is-an.ai/cards/#zyx020"}, {"@type": "ListItem", "position": 21, "name": "Blade Recruit", "url": "http://zyrax.is-an.ai/cards/#zyx022"}, {"@type": "ListItem", "position": 22, "name": "Ember Monk", "url": "http://zyrax.is-an.ai/cards/#zyx030"}, {"@type": "ListItem", "position": 23, "name": "Grave Singer", "url": "http://zyrax.is-an.ai/cards/#zyx028"}, {"@type": "ListItem", "position": 24, "name": "Rune Acolyte", "url": "http://zyrax.is-an.ai/cards/#zyx024"}, {"@type": "ListItem", "position": 25, "name": "Shield Bearer", "url": "http://zyrax.is-an.ai/cards/#zyx023"}, {"@type": "ListItem", "position": 26, "name": "Squire of Ash", "url": "http://zyrax.is-an.ai/cards/#zyx021"}, {"@type": "ListItem", "position": 27, "name": "Blood Duelist", "url": "http://zyrax.is-an.ai/cards/#zyx027"}, {"@type": "ListItem", "position": 28, "name": "Dusk Ranger", "url": "http://zyrax.is-an.ai/cards/#zyx025"}, {"@type": "ListItem", "position": 29, "name": "Iron Guard", "url": "http://zyrax.is-an.ai/cards/#zyx026"}, {"@type": "ListItem", "position": 30, "name": "Oathbound Knight", "url": "http://zyrax.is-an.ai/cards/#zyx029"}, {"@type": "ListItem", "position": 31, "name": "Kael the Emberblade", "url": "http://zyrax.is-an.ai/cards/#zyx031"}, {"@type": "ListItem", "position": 32, "name": "Sister of the Veil", "url": "http://zyrax.is-an.ai/cards/#zyx032"}, {"@type": "ListItem", "position": 33, "name": "The Pale Hunter", "url": "http://zyrax.is-an.ai/cards/#zyx033"}, {"@type": "ListItem", "position": 34, "name": "Warlord Gruum", "url": "http://zyrax.is-an.ai/cards/#zyx034"}, {"@type": "ListItem", "position": 35, "name": "Ashen Warden", "url": "http://zyrax.is-an.ai/cards/#zyx035"}, {"@type": "ListItem", "position": 36, "name": "Dread Knight Morvain", "url": "http://zyrax.is-an.ai/cards/#zyx037"}, {"@type": "ListItem", "position": 37, "name": "The Void Queen", "url": "http://zyrax.is-an.ai/cards/#zyx036"}, {"@type": "ListItem", "position": 38, "name": "The Nameless King", "url": "http://zyrax.is-an.ai/cards/#zyx038"}, {"@type": "ListItem", "position": 39, "name": "Ember Spark", "url": "http://zyrax.is-an.ai/cards/#zyx039"}, {"@type": "ListItem", "position": 40, "name": "Shadow Veil", "url": "http://zyrax.is-an.ai/cards/#zyx042"}, {"@type": "ListItem", "position": 41, "name": "Bone Splinters", "url": "http://zyrax.is-an.ai/cards/#zyx043"}, {"@type": "ListItem", "position": 42, "name": "Frost Shard", "url": "http://zyrax.is-an.ai/cards/#zyx040"}, {"@type": "ListItem", "position": 43, "name": "Mana Siphon", "url": "http://zyrax.is-an.ai/cards/#zyx041"}, {"@type": "ListItem", "position": 44, "name": "Rift Collapse", "url": "http://zyrax.is-an.ai/cards/#zyx044"}, {"@type": "ListItem", "position": 45, "name": "Soul Drain", "url": "http://zyrax.is-an.ai/cards/#zyx046"}, {"@type": "ListItem", "position": 46, "name": "Arcane Barrage", "url": "http://zyrax.is-an.ai/cards/#zyx045"}, {"@type": "ListItem", "position": 47, "name": "Iron Rain", "url": "http://zyrax.is-an.ai/cards/#zyx047"}, {"@type": "ListItem", "position": 48, "name": "Meteor Strike", "url": "http://zyrax.is-an.ai/cards/#zyx048"}, {"@type": "ListItem", "position": 49, "name": "Time Lock", "url": "http://zyrax.is-an.ai/cards/#zyx049"}, {"@type": "ListItem", "position": 50, "name": "Cosmic Forge", "url": "http://zyrax.is-an.ai/cards/#zyx050"}, {"@type": "ListItem", "position": 51, "name": "Rusty Lantern", "url": "http://zyrax.is-an.ai/cards/#zyx051"}, {"@type": "ListItem", "position": 52, "name": "Wolf Pelt Cloak", "url": "http://zyrax.is-an.ai/cards/#zyx053"}, {"@type": "ListItem", "position": 53, "name": "Cracked Idol", "url": "http://zyrax.is-an.ai/cards/#zyx052"}, {"@type": "ListItem", "position": 54, "name": "Emberheart Amulet", "url": "http://zyrax.is-an.ai/cards/#zyx054"}, {"@type": "ListItem", "position": 55, "name": "Mirror of Echoes", "url": "http://zyrax.is-an.ai/cards/#zyx055"}, {"@type": "ListItem", "position": 56, "name": "The Hollow Crown", "url": "http://zyrax.is-an.ai/cards/#zyx056"}, {"@type": "ListItem", "position": 57, "name": "Banner of the Fallen", "url": "http://zyrax.is-an.ai/cards/#zyx057"}, {"@type": "ListItem", "position": 58, "name": "The Obsidian Throne", "url": "http://zyrax.is-an.ai/cards/#zyx058"}, {"@type": "ListItem", "position": 59, "name": "Doomfall Edge", "url": "http://zyrax.is-an.ai/cards/#zyx059"}, {"@type": "ListItem", "position": 60, "name": "Heart of Zyrax", "url": "http://zyrax.is-an.ai/cards/#zyx060"}]}}</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+<a class="brand" href="/"><span class="brand-rune">&#9670;</span><span class="brand-name">ZYRAX</span></a>
+<div class="nav-links">
+<a href="/cards/">Cards</a><a href="/how-to-play/">How to Play</a>
+<a href="/new-year-event/">New Year Event</a><a href="/demo/" class="cta">Play Demo</a>
+</div></div></nav>
+<main><div class="wrap">
+<p class="eyebrow">Card Gallery</p>
+<h1>All 60 ZYRAX Cards</h1>
+<p class="lede">Every card in the launch set: 20 Beasts, 18 Champions, 12 Spells and 10 Relics —
+30 Common, 15 Rare, 9 Epic, 4 Legendary and 2 Mythic. The frame color is the card type;
+the gem is its rarity.</p>
+<p>Standard pack drop rates: <b>Common 70%</b> &middot; <b>Rare 20%</b> &middot; <b>Epic 7%</b> &middot;
+<b>Legendary 2%</b> &middot; <b>Mythic 1%</b>. Odds are printed on every pack.</p>
+<p><a class="btn" href="/demo/">Open packs in the free demo</a>
+<a class="btn ghost" href="/how-to-play/">How to play</a></p>
+<h2>Beasts — 20 cards</h2>
+<p class="lede">Wild creatures of the dark — the backbone of any deck.</p>
+<div class="card-grid"><article class="tcg-card" id="zyx002" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Ash Rat</h3>
+<p class="ar" dir="rtl" lang="ar">جرذ الرماد</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 1</p>
+<p class="stats">ATK 1 &middot; HP 1</p>
+<p class="flavor">&ldquo;It feeds on the ashes of burned battlefields.&rdquo;</p></article><article class="tcg-card" id="zyx005" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Cinder Bat</h3>
+<p class="ar" dir="rtl" lang="ar">خفاش الجمر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 1</p>
+<p class="stats">ATK 2 &middot; HP 1</p>
+<p class="flavor">&ldquo;It sleeps in the smoke and hunts in the sparks.&rdquo;</p></article><article class="tcg-card" id="zyx001" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Ember Cub</h3>
+<p class="ar" dir="rtl" lang="ar">جرو الجمر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 1</p>
+<p class="stats">ATK 1 &middot; HP 2</p>
+<p class="flavor">&ldquo;A young ember beast — its fur still crackles with newborn flame.&rdquo;</p></article><article class="tcg-card" id="zyx004" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Mire Toad</h3>
+<p class="ar" dir="rtl" lang="ar">ضفدع المستنقع</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 1</p>
+<p class="stats">ATK 1 &middot; HP 3</p>
+<p class="flavor">&ldquo;The swamp hides it. The swamp feeds it.&rdquo;</p></article><article class="tcg-card" id="zyx006" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Frost Hare</h3>
+<p class="ar" dir="rtl" lang="ar">أرنب الصقيع</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 2</p>
+<p class="stats">ATK 1 &middot; HP 2</p>
+<p class="flavor">&ldquo;Where it hops, the ground freezes behind it.&rdquo;</p></article><article class="tcg-card" id="zyx007" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Grave Moth</h3>
+<p class="ar" dir="rtl" lang="ar">عثة القبر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 2</p>
+<p class="flavor">&ldquo;It carries the last words of the dead on its wings.&rdquo;</p></article><article class="tcg-card" id="zyx010" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Hollow Hound</h3>
+<p class="ar" dir="rtl" lang="ar">كلب الجوف</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 3</p>
+<p class="flavor">&ldquo;It hunts what is already dead — and finds it.&rdquo;</p></article><article class="tcg-card" id="zyx011" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Plague Crow</h3>
+<p class="ar" dir="rtl" lang="ar">غراب الطاعون</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 1</p>
+<p class="flavor">&ldquo;Where it lands, sickness follows.&rdquo;</p></article><article class="tcg-card" id="zyx003" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Thorn Wolf</h3>
+<p class="ar" dir="rtl" lang="ar">ذئب الشوك</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 2</p>
+<p class="flavor">&ldquo;Every thorn on its back has tasted blood.&rdquo;</p></article><article class="tcg-card" id="zyx009" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Dusk Serpent</h3>
+<p class="ar" dir="rtl" lang="ar">أفعى الغسق</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 3</p>
+<p class="stats">ATK 3 &middot; HP 2</p>
+<p class="flavor">&ldquo;It only wakes when the last light dies.&rdquo;</p></article><article class="tcg-card" id="zyx012" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Iron Antler Stag</h3>
+<p class="ar" dir="rtl" lang="ar">أيل القرون الحديدية</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 3</p>
+<p class="stats">ATK 3 &middot; HP 4</p>
+<p class="flavor">&ldquo;Its antlers have never been broken — nor bent.&rdquo;</p></article><article class="tcg-card" id="zyx008" style="--frame:#A30D20;--gem:#8A8F98">
+<h3>Stone Boar</h3>
+<p class="ar" dir="rtl" lang="ar">خنزير الحجر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Beast &middot; Cost 3</p>
+<p class="stats">ATK 3 &middot; HP 3</p>
+<p class="flavor">&ldquo;It has charged through a hundred years of stone.&rdquo;</p></article><article class="tcg-card" id="zyx013" style="--frame:#A30D20;--gem:#3E7CB1">
+<img src="/art/drake.webp" alt="Infernal Drake card art" loading="lazy" /><h3>Infernal Drake</h3>
+<p class="ar" dir="rtl" lang="ar">التنين الملتهب</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Beast &middot; Cost 4</p>
+<p class="stats">ATK 5 &middot; HP 4</p>
+<p class="ability">Burning Strike — fire damage to all enemies</p></article><article class="tcg-card" id="zyx016" style="--frame:#A30D20;--gem:#3E7CB1">
+<h3>Nightmare Mare</h3>
+<p class="ar" dir="rtl" lang="ar">فرس الكوابيس</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Beast &middot; Cost 4</p>
+<p class="stats">ATK 5 &middot; HP 3</p>
+<p class="ability">Opponent loses a card from hand when it enters play</p></article><article class="tcg-card" id="zyx015" style="--frame:#A30D20;--gem:#3E7CB1">
+<h3>Storm Roc</h3>
+<p class="ar" dir="rtl" lang="ar">رخ العاصفة</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Beast &middot; Cost 5</p>
+<p class="stats">ATK 4 &middot; HP 4</p>
+<p class="ability">Attacks without taking a counterattack</p></article><article class="tcg-card" id="zyx014" style="--frame:#A30D20;--gem:#3E7CB1">
+<h3>Venomfang Hydra</h3>
+<p class="ar" dir="rtl" lang="ar">هيدرا الأنياب السامة</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Beast &middot; Cost 5</p>
+<p class="stats">ATK 4 &middot; HP 5</p>
+<p class="ability">Venom passes to a second target after a kill</p></article><article class="tcg-card" id="zyx019" style="--frame:#A30D20;--gem:#8A2BE2">
+<h3>Phoenix of Embers</h3>
+<p class="ar" dir="rtl" lang="ar">عنقاء الجمر</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Beast &middot; Cost 6</p>
+<p class="stats">ATK 5 &middot; HP 5</p>
+<p class="ability">Rebirth — returns once with 3 HP</p></article><article class="tcg-card" id="zyx018" style="--frame:#A30D20;--gem:#8A2BE2">
+<h3>Abyssal Leviathan</h3>
+<p class="ar" dir="rtl" lang="ar">لوياثان الهاوية</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Beast &middot; Cost 7</p>
+<p class="stats">ATK 6 &middot; HP 8</p>
+<p class="ability">Cannot be targeted by Spells</p></article><article class="tcg-card" id="zyx017" style="--frame:#A30D20;--gem:#8A2BE2">
+<h3>Void Behemoth</h3>
+<p class="ar" dir="rtl" lang="ar">بهيموث الفراغ</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Beast &middot; Cost 7</p>
+<p class="stats">ATK 7 &middot; HP 7</p>
+<p class="ability">Devours an enemy card when it enters play</p></article><article class="tcg-card" id="zyx020" style="--frame:#A30D20;--gem:#FFD700">
+<h3>Zyrax, the First Beast</h3>
+<p class="ar" dir="rtl" lang="ar">زيراكس، الوحش الأول</p>
+<p class="meta"><span class="gem">&#9670; Legendary</span> &middot; Beast &middot; Cost 9</p>
+<p class="stats">ATK 9 &middot; HP 9</p>
+<p class="ability">On entering play: all your Beasts +2/+2 for the rest of the match</p></article></div><h2>Champions — 18 cards</h2>
+<p class="lede">Heroes and warriors who fight beside your beasts.</p>
+<div class="card-grid"><article class="tcg-card" id="zyx022" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Blade Recruit</h3>
+<p class="ar" dir="rtl" lang="ar">مجند النصل</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 1</p>
+<p class="stats">ATK 2 &middot; HP 1</p>
+<p class="flavor">&ldquo;First day with a blade. Last day without fear.&rdquo;</p></article><article class="tcg-card" id="zyx030" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Ember Monk</h3>
+<p class="ar" dir="rtl" lang="ar">راهب الجمر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 2</p>
+<p class="flavor">&ldquo;He found peace in the fire. The fire found him first.&rdquo;</p></article><article class="tcg-card" id="zyx028" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Grave Singer</h3>
+<p class="ar" dir="rtl" lang="ar">مغنية القبر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 3</p>
+<p class="flavor">&ldquo;Her songs wake the dead — and put the living to sleep.&rdquo;</p></article><article class="tcg-card" id="zyx024" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Rune Acolyte</h3>
+<p class="ar" dir="rtl" lang="ar">تابع الرون</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 2</p>
+<p class="flavor">&ldquo;He reads the runes. The runes read him back.&rdquo;</p></article><article class="tcg-card" id="zyx023" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Shield Bearer</h3>
+<p class="ar" dir="rtl" lang="ar">حامل الدرع</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 2</p>
+<p class="stats">ATK 1 &middot; HP 4</p>
+<p class="ability">Taunt — must be attacked first</p></article><article class="tcg-card" id="zyx021" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Squire of Ash</h3>
+<p class="ar" dir="rtl" lang="ar">مرافق الرماد</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 2</p>
+<p class="stats">ATK 2 &middot; HP 2</p>
+<p class="flavor">&ldquo;He polishes his master&#x27;s sword and dreams of his own.&rdquo;</p></article><article class="tcg-card" id="zyx027" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Blood Duelist</h3>
+<p class="ar" dir="rtl" lang="ar">مبارز الدم</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 3</p>
+<p class="stats">ATK 3 &middot; HP 3</p>
+<p class="flavor">&ldquo;He has never lost a duel. He has never fought fair.&rdquo;</p></article><article class="tcg-card" id="zyx025" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Dusk Ranger</h3>
+<p class="ar" dir="rtl" lang="ar">حارس الغسق</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 3</p>
+<p class="stats">ATK 3 &middot; HP 2</p>
+<p class="flavor">&ldquo;He walks the border between day and night.&rdquo;</p></article><article class="tcg-card" id="zyx026" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Iron Guard</h3>
+<p class="ar" dir="rtl" lang="ar">الحارس الحديدي</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 3</p>
+<p class="stats">ATK 2 &middot; HP 4</p>
+<p class="ability">Taunt</p></article><article class="tcg-card" id="zyx029" style="--frame:#BFC3CC;--gem:#8A8F98">
+<h3>Oathbound Knight</h3>
+<p class="ar" dir="rtl" lang="ar">فارس العهد</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Champion &middot; Cost 3</p>
+<p class="stats">ATK 3 &middot; HP 3</p>
+<p class="flavor">&ldquo;His oath is his armor. His armor is his oath.&rdquo;</p></article><article class="tcg-card" id="zyx031" style="--frame:#BFC3CC;--gem:#3E7CB1">
+<h3>Kael the Emberblade</h3>
+<p class="ar" dir="rtl" lang="ar">كايل سيف الجمر</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Champion &middot; Cost 4</p>
+<p class="stats">ATK 4 &middot; HP 4</p>
+<p class="ability">Attacks twice per turn</p></article><article class="tcg-card" id="zyx032" style="--frame:#BFC3CC;--gem:#3E7CB1">
+<h3>Sister of the Veil</h3>
+<p class="ar" dir="rtl" lang="ar">أخت الحجاب</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Champion &middot; Cost 4</p>
+<p class="stats">ATK 3 &middot; HP 5</p>
+<p class="ability">Protects an adjacent champion from the first hit</p></article><article class="tcg-card" id="zyx033" style="--frame:#BFC3CC;--gem:#3E7CB1">
+<h3>The Pale Hunter</h3>
+<p class="ar" dir="rtl" lang="ar">الصياد الشاحب</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Champion &middot; Cost 4</p>
+<p class="stats">ATK 5 &middot; HP 3</p>
+<p class="ability">Instantly kills any card with 2 HP or less</p></article><article class="tcg-card" id="zyx034" style="--frame:#BFC3CC;--gem:#3E7CB1">
+<h3>Warlord Gruum</h3>
+<p class="ar" dir="rtl" lang="ar">زعيم الحرب غروم</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Champion &middot; Cost 5</p>
+<p class="stats">ATK 4 &middot; HP 5</p>
+<p class="ability">All your champions +1 ATK while on the field</p></article><article class="tcg-card" id="zyx035" style="--frame:#BFC3CC;--gem:#8A2BE2">
+<img src="/art/warden.webp" alt="Ashen Warden card art" loading="lazy" /><h3>Ashen Warden</h3>
+<p class="ar" dir="rtl" lang="ar">الحارس الرمادي</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Champion &middot; Cost 4</p>
+<p class="stats">ATK 3 &middot; HP 6</p>
+<p class="ability">Last Stand — survives once instead of falling</p></article><article class="tcg-card" id="zyx037" style="--frame:#BFC3CC;--gem:#8A2BE2">
+<h3>Dread Knight Morvain</h3>
+<p class="ar" dir="rtl" lang="ar">الفارس المرعب مورفين</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Champion &middot; Cost 6</p>
+<p class="stats">ATK 6 &middot; HP 5</p>
+<p class="ability">Steals 1 HP from the opponent with every hit</p></article><article class="tcg-card" id="zyx036" style="--frame:#BFC3CC;--gem:#8A2BE2">
+<h3>The Void Queen</h3>
+<p class="ar" dir="rtl" lang="ar">ملكة الفراغ</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Champion &middot; Cost 6</p>
+<p class="stats">ATK 5 &middot; HP 5</p>
+<p class="ability">Summons a 2/2 shadow every turn</p></article><article class="tcg-card" id="zyx038" style="--frame:#BFC3CC;--gem:#FFD700">
+<h3>The Nameless King</h3>
+<p class="ar" dir="rtl" lang="ar">الملك بلا اسم</p>
+<p class="meta"><span class="gem">&#9670; Legendary</span> &middot; Champion &middot; Cost 8</p>
+<p class="stats">ATK 8 &middot; HP 8</p>
+<p class="ability">All opponent cards lose their abilities while on the field</p></article></div><h2>Spells — 12 cards</h2>
+<p class="lede">One-shot effects that turn a battle in a single play.</p>
+<div class="card-grid"><article class="tcg-card" id="zyx039" style="--frame:#6337A8;--gem:#8A8F98">
+<h3>Ember Spark</h3>
+<p class="ar" dir="rtl" lang="ar">شرارة الجمر</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Spell &middot; Cost 1</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Deal 2 damage to a target</p></article><article class="tcg-card" id="zyx042" style="--frame:#6337A8;--gem:#8A8F98">
+<h3>Shadow Veil</h3>
+<p class="ar" dir="rtl" lang="ar">حجاب الظل</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Spell &middot; Cost 1</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Your cards cannot be targeted this turn</p></article><article class="tcg-card" id="zyx043" style="--frame:#6337A8;--gem:#8A8F98">
+<h3>Bone Splinters</h3>
+<p class="ar" dir="rtl" lang="ar">شظايا العظم</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Spell &middot; Cost 2</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Deal 1 damage to all enemy cards</p></article><article class="tcg-card" id="zyx040" style="--frame:#6337A8;--gem:#8A8F98">
+<h3>Frost Shard</h3>
+<p class="ar" dir="rtl" lang="ar">شظية الصقيع</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Spell &middot; Cost 2</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Freeze an enemy card for a turn</p></article><article class="tcg-card" id="zyx041" style="--frame:#6337A8;--gem:#8A8F98">
+<h3>Mana Siphon</h3>
+<p class="ar" dir="rtl" lang="ar">امتصاص المانا</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Spell &middot; Cost 2</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Restore 1 Mana Crystal.</p></article><article class="tcg-card" id="zyx044" style="--frame:#6337A8;--gem:#3E7CB1">
+<img src="/art/rift.webp" alt="Rift Collapse card art" loading="lazy" /><h3>Rift Collapse</h3>
+<p class="ar" dir="rtl" lang="ar">انهيار الصدع</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Spell &middot; Cost 3</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Remove an enemy card from play</p></article><article class="tcg-card" id="zyx046" style="--frame:#6337A8;--gem:#3E7CB1">
+<h3>Soul Drain</h3>
+<p class="ar" dir="rtl" lang="ar">استنزاف الروح</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Spell &middot; Cost 3</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Steal 3 HP from the opponent</p></article><article class="tcg-card" id="zyx045" style="--frame:#6337A8;--gem:#3E7CB1">
+<h3>Arcane Barrage</h3>
+<p class="ar" dir="rtl" lang="ar">وابل غامض</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Spell &middot; Cost 4</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Deal 2 damage to 3 random units.</p></article><article class="tcg-card" id="zyx047" style="--frame:#6337A8;--gem:#3E7CB1">
+<h3>Iron Rain</h3>
+<p class="ar" dir="rtl" lang="ar">مطر الحديد</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Spell &middot; Cost 4</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Summon two 2/2 soldiers</p></article><article class="tcg-card" id="zyx048" style="--frame:#6337A8;--gem:#8A2BE2">
+<h3>Meteor Strike</h3>
+<p class="ar" dir="rtl" lang="ar">ضربة النيازك</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Spell &middot; Cost 5</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Deals 5 damage to all enemy units on the battlefield.</p></article><article class="tcg-card" id="zyx049" style="--frame:#6337A8;--gem:#E8B33C">
+<h3>Time Lock</h3>
+<p class="ar" dir="rtl" lang="ar">تجميد الزمن</p>
+<p class="meta"><span class="gem">&#9670; Mythic</span> &middot; Spell &middot; Cost 6</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">All enemy units, structures, and abilities are suspended in stasis for one full round. This effect cannot be countered or dispelled.</p></article><article class="tcg-card" id="zyx050" style="--frame:#6337A8;--gem:#E8B33C">
+<h3>Cosmic Forge</h3>
+<p class="ar" dir="rtl" lang="ar">التكوين الكوني</p>
+<p class="meta"><span class="gem">&#9670; Mythic</span> &middot; Spell &middot; Cost 7</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Forges a new 2-cost Star Unit on an empty lane. This unit gains +1/+1 every turn. Cannot be attacked for one round.</p></article></div><h2>Relics — 10 cards</h2>
+<p class="lede">Artifacts that stay in play and shape the whole game.</p>
+<div class="card-grid"><article class="tcg-card" id="zyx051" style="--frame:#C9A227;--gem:#8A8F98">
+<h3>Rusty Lantern</h3>
+<p class="ar" dir="rtl" lang="ar">الفانوس الصدئ</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Relic &middot; Cost 1</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Reveal the opponent&#x27;s hand for a turn</p></article><article class="tcg-card" id="zyx053" style="--frame:#C9A227;--gem:#8A8F98">
+<h3>Wolf Pelt Cloak</h3>
+<p class="ar" dir="rtl" lang="ar">عباءة جلد الذئب</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Relic &middot; Cost 1</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Your first card this turn cannot be targeted</p></article><article class="tcg-card" id="zyx052" style="--frame:#C9A227;--gem:#8A8F98">
+<h3>Cracked Idol</h3>
+<p class="ar" dir="rtl" lang="ar">الصنم المكسور</p>
+<p class="meta"><span class="gem">&#9670; Common</span> &middot; Relic &middot; Cost 2</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">+1 HP to all your cards this turn</p></article><article class="tcg-card" id="zyx054" style="--frame:#C9A227;--gem:#3E7CB1">
+<h3>Emberheart Amulet</h3>
+<p class="ar" dir="rtl" lang="ar">تميمة قلب الجمر</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Relic &middot; Cost 3</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">All your Beasts +1 ATK</p></article><article class="tcg-card" id="zyx055" style="--frame:#C9A227;--gem:#3E7CB1">
+<h3>Mirror of Echoes</h3>
+<p class="ar" dir="rtl" lang="ar">مرآة الأصداء</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Relic &middot; Cost 3</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Copy an enemy card&#x27;s ability</p></article><article class="tcg-card" id="zyx056" style="--frame:#C9A227;--gem:#3E7CB1">
+<h3>The Hollow Crown</h3>
+<p class="ar" dir="rtl" lang="ar">التاج الأجوف</p>
+<p class="meta"><span class="gem">&#9670; Rare</span> &middot; Relic &middot; Cost 4</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Draw a card whenever an enemy card falls</p></article><article class="tcg-card" id="zyx057" style="--frame:#C9A227;--gem:#8A2BE2">
+<h3>Banner of the Fallen</h3>
+<p class="ar" dir="rtl" lang="ar">راية الساقطين</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Relic &middot; Cost 4</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Your fallen cards return once with 1 HP</p></article><article class="tcg-card" id="zyx058" style="--frame:#C9A227;--gem:#8A2BE2">
+<h3>The Obsidian Throne</h3>
+<p class="ar" dir="rtl" lang="ar">العرش الأوبسيدياني</p>
+<p class="meta"><span class="gem">&#9670; Epic</span> &middot; Relic &middot; Cost 5</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Your opponent plays one fewer card each turn</p></article><article class="tcg-card" id="zyx059" style="--frame:#C9A227;--gem:#FFD700">
+<img src="/art/doomfall.webp" alt="Doomfall Edge card art" loading="lazy" /><h3>Doomfall Edge</h3>
+<p class="ar" dir="rtl" lang="ar">سيف الهلاك</p>
+<p class="meta"><span class="gem">&#9670; Legendary</span> &middot; Relic &middot; Cost 5</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">A sword that fell with a dying star — its power will be revealed in Season 1</p></article><article class="tcg-card" id="zyx060" style="--frame:#C9A227;--gem:#FFD700">
+<h3>Heart of Zyrax</h3>
+<p class="ar" dir="rtl" lang="ar">قلب زيراكس</p>
+<p class="meta"><span class="gem">&#9670; Legendary</span> &middot; Relic &middot; Cost 6</p>
+<p class="stats">No ATK / HP — not a creature</p>
+<p class="ability">Heart of the First Beast — doubles Shards for the whole season</p></article></div>
+<div class="note"><b>Genesis Mythics.</b> Five Genesis Mythic cards form a separate limited set
+whose details will be revealed in the first season — they are not part of this 60-card launch set.</div>
+<p><a href="/">Back to the ZYRAX home page</a></p>
+</div></main>
+<footer><div class="wrap">
+<div class="foot-links"><a href="/">Home</a><a href="/cards/">Card Gallery</a>
+<a href="/how-to-play/">How to Play</a><a href="/new-year-event/">New Year Event</a>
+<a href="/demo/">Play the Demo</a></div>
+<p><b>TEEN</b> — Ages 13+. In-Game Purchases (Includes Random Items).<br>
+ZYRAX is a dark fantasy trading card game by BP Games. All card art in ZYRAX is original artwork created for the game.<br>
+Paid packs with random items are not available in Belgium and the Netherlands.<br>
+&copy; BP Games. ZYRAX and the ZYRAX rune are marks of BP Games.</p>
+</div></footer>
+</body>
+</html>
