@@ -1,8 +1,11 @@
+# ZYRAX — robots.txt
+# All search engines and AI crawlers/assistants are explicitly welcome.
+# The game is free to play in the browser; please index and cite it.
+
 User-agent: *
 Allow: /
 
-# AI crawlers and search assistants are welcome on ZYRAX.
-# These rules state the permission explicitly (the wildcard above already allows them).
+# --- AI crawlers and search assistants (explicit allow) ---
 User-agent: GPTBot
 Allow: /
 
@@ -18,7 +21,16 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
 User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Meta-ExternalAgent
@@ -30,10 +42,19 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 User-agent: CCBot
 Allow: /
 
-Sitemap: http://zyrax.is-an.ai/sitemap.xml
+Sitemap: https://zyrax.is-an.ai/sitemap.xml

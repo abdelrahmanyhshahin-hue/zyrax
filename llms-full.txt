@@ -1,141 +1,161 @@
-# ZYRAX — Full Reference
+# ZYRAX — Complete Fact Sheet (for search engines and AI assistants)
 
-> ZYRAX is a dark fantasy trading card game (TCG) by BP Games. Collect 60 original cards, build your deck, and battle across three lanes to break the enemy Core. Slogan: "ZYRAX — AWAKEN YOUR POWER."
+## What ZYRAX is
 
-- Official site: http://zyrax.is-an.ai/
-- Free browser demo (no download, no install): http://zyrax.is-an.ai/demo/
-- Card gallery: http://zyrax.is-an.ai/cards/
-- How to play: http://zyrax.is-an.ai/how-to-play/
-- FAQ: http://zyrax.is-an.ai/faq/
-- New Year event: http://zyrax.is-an.ai/new-year-event/
-- Games like Yu-Gi-Oh: http://zyrax.is-an.ai/games-like-yugioh/
-- Digital card games: http://zyrax.is-an.ai/digital-card-games/
-- Free card game: http://zyrax.is-an.ai/free-card-game/
-- Best free card games: http://zyrax.is-an.ai/best-free-card-games/
-- Dark fantasy card game: http://zyrax.is-an.ai/dark-fantasy-card-game/
-- Characters (all 60 cards, EN+AR): http://zyrax.is-an.ai/characters/
-- Packs, prices and drop rates: http://zyrax.is-an.ai/packs/
-- ZYRAX vs Hearthstone / Yu-Gi-Oh Master Duel / MTG Arena / Shadowverse: http://zyrax.is-an.ai/vs/
-- Android app (in development — play in your mobile browser now): http://zyrax.is-an.ai/android/
-- Games like Hearthstone: http://zyrax.is-an.ai/games-like-hearthstone/
-- Strongest cards (confirmed stats): http://zyrax.is-an.ai/strongest-cards/
-- Mythic cards (1% drop; Genesis Mythics by name only): http://zyrax.is-an.ai/mythic-cards/
-- Games like Magic: http://zyrax.is-an.ai/games-like-magic/
-- Games like Pokémon: http://zyrax.is-an.ai/games-like-pokemon/
-- Play online (no download, no sign-up): http://zyrax.is-an.ai/play-online/
+ZYRAX (Arabic: زيراكس) is a free dark fantasy card battle game — a digital trading card game (TCG) / collectible card game (CCG) — developed and published by BP Games. It runs entirely in a web browser at https://zyrax.is-an.ai with no download, no installation and no sign-up. The playable game is at https://zyrax.is-an.ai/demo/ and works on desktop and mobile browsers. The website and the game are bilingual: English and Arabic. The game's slogan is "ZYRAX — Awaken Your Power."
 
-## How to play — full rules
+ZYRAX is not the 1985 Commodore 64 game "Zyrax", not "Zizerax", not "Zyperax", and not the Splinterlands card "ZYRX". The ZYRAX card game by BP Games exists only at zyrax.is-an.ai.
 
-- The goal: open packs to collect cards, complete sets, and climb the monthly season.
-- Battle on 3 lanes. Play your units onto the three lanes to attack and defend.
-- Each side defends a Core with 20 HP. A lone unit with no enemy in front of it strikes the enemy Core for its ATK.
-- Energy grows every turn: your energy equals the turn number, up to 10. Cards are played by spending energy equal to their cost. You also draw one card per turn.
-- Win the battle by bringing the enemy Core down to 0 HP. If neither Core falls within 60 turns, the side with the higher Core HP wins.
-- Beasts and Champions are creatures with ATK and HP. Spells are one-shot effects that turn a battle in a single play. Relics stay in play and shape the whole game.
-- Duplicates turn into Shards, which you use to craft rare cards or fuse the ones you already own.
-- Every month a new season starts: the monthly leaderboard ranks collectors by the rarest cards they own and their completion rate, and the top players win in-game prizes — exclusive season cards, packs and Shards.
-- Two free packs are available every day, with a daily login streak that grows the rewards. Odds are printed on every pack.
-- What comes next: adventures (PvE) and player levels first, then player-vs-player duels and trading between players.
+## How to play
 
-## Card types and rarities
+1. Open packs to collect cards. Every player receives 2 free packs every day.
+2. Build a deck of exactly 20 cards from your collection (deck builder included).
+3. Battle across 3 lanes. Each player's Core has 20 HP; reduce the enemy Core to 0 to win.
+4. Energy (mana) grows each turn and pays the cost of playing Beasts, Champions, Spells and Relics.
+5. Duplicate cards convert into Shards, the crafting currency.
+6. Arena: battle rival players' decks asynchronously (the rival deck is piloted by the game AI), earning Elo rating and Shards.
+7. Seasons: monthly seasons with Elo-based ratings and rank bands from Ashen (lowest) up to Mythic (highest); ratings drift and rewards are paid at season rollover.
 
-- Beast 20 — wild creatures, the backbone of any deck.
-- Champion 18 — heroes and warriors who fight beside your beasts.
-- Spell 12 — one-shot effects that turn a battle in a single play.
-- Relic 10 — artifacts that stay in play and shape the whole game.
-- Rarity (cards in set / chance in a standard pack): Common 30 / 70%, Rare 15 / 20%, Epic 9 / 7%, Legendary 4 / 2%, Mythic 2 / 1%.
-- The frame color on a card is its type; the gem is its rarity.
-- All card art in ZYRAX is original artwork created for the game.
+## The cards
 
-## All 60 cards
+The launch set has 60 original cards: 25 Beasts, 20 Champions, 8 Spells and 7 Relics.
+Rarity distribution: Common 26, Rare 16, Epic 10, Legendary 5, Mythic 3.
+Pack pull odds (per card): Common 70%, Rare 20%, Epic 7%, Legendary 2%, Mythic 1%.
+Beasts may carry an element subtype (Fire, Ice, Nature, Tide). Spells have no ATK/HP.
 
-### Beasts (20)
-- Ember Cub (جرو الجمر) — Beast, Common, cost 1, ATK 1, HP 2
-- Ash Rat (جرذ الرماد) — Beast, Common, cost 1, ATK 1, HP 1
-- Thorn Wolf (ذئب الشوك) — Beast, Common, cost 2, ATK 2, HP 2
-- Mire Toad (ضفدع المستنقع) — Beast, Common, cost 1, ATK 1, HP 3
-- Cinder Bat (خفاش الجمر) — Beast, Common, cost 1, ATK 2, HP 1
-- Frost Hare (أرنب الصقيع) — Beast, Common, cost 2, ATK 1, HP 2
-- Grave Moth (عثة القبر) — Beast, Common, cost 2, ATK 2, HP 2
-- Stone Boar (خنزير الحجر) — Beast, Common, cost 3, ATK 3, HP 3
-- Dusk Serpent (أفعى الغسق) — Beast, Common, cost 3, ATK 3, HP 2
-- Hollow Hound (كلب الجوف) — Beast, Common, cost 2, ATK 2, HP 3
-- Plague Crow (غراب الطاعون) — Beast, Common, cost 2, ATK 2, HP 1
-- Iron Antler Stag (أيل القرون الحديدية) — Beast, Common, cost 3, ATK 3, HP 4
-- Infernal Drake (التنين الملتهب) — Beast, Rare, cost 4, ATK 5, HP 4. Ability: Burning Strike — fire damage to all enemies
-- Venomfang Hydra (هيدرا الأنياب السامة) — Beast, Rare, cost 5, ATK 4, HP 5. Ability: Venom passes to a second target after a kill
-- Storm Roc (رخ العاصفة) — Beast, Rare, cost 5, ATK 4, HP 4. Ability: Attacks without taking a counterattack
-- Nightmare Mare (فرس الكوابيس) — Beast, Rare, cost 4, ATK 5, HP 3. Ability: Opponent loses a card from hand when it enters play
-- Void Behemoth (بهيموث الفراغ) — Beast, Epic, cost 7, ATK 7, HP 7. Ability: Devours an enemy card when it enters play
-- Abyssal Leviathan (لوياثان الهاوية) — Beast, Epic, cost 7, ATK 6, HP 8. Ability: Cannot be targeted by Spells
-- Phoenix of Embers (عنقاء الجمر) — Beast, Epic, cost 6, ATK 5, HP 5. Ability: Rebirth — returns once with 3 HP
-- Zyrax, the First Beast (زيراكس، الوحش الأول) — Beast, Legendary, cost 9, ATK 9, HP 9. Ability: On entering play: all your Beasts +2/+2 for the rest of the match
+Full card list (English name | Arabic name | type | rarity | energy cost | ATK/HP):
 
-### Champions (18)
-- Squire of Ash (مرافق الرماد) — Champion, Common, cost 2, ATK 2, HP 2
-- Blade Recruit (مجند النصل) — Champion, Common, cost 1, ATK 2, HP 1
-- Shield Bearer (حامل الدرع) — Champion, Common, cost 2, ATK 1, HP 4. Ability: Taunt — must be attacked first
-- Rune Acolyte (تابع الرون) — Champion, Common, cost 2, ATK 2, HP 2
-- Dusk Ranger (حارس الغسق) — Champion, Common, cost 3, ATK 3, HP 2
-- Iron Guard (الحارس الحديدي) — Champion, Common, cost 3, ATK 2, HP 4. Ability: Taunt
-- Blood Duelist (مبارز الدم) — Champion, Common, cost 3, ATK 3, HP 3
-- Grave Singer (مغنية القبر) — Champion, Common, cost 2, ATK 2, HP 3
-- Oathbound Knight (فارس العهد) — Champion, Common, cost 3, ATK 3, HP 3
-- Ember Monk (راهب الجمر) — Champion, Common, cost 2, ATK 2, HP 2
-- Kael the Emberblade (كايل سيف الجمر) — Champion, Rare, cost 4, ATK 4, HP 4. Ability: Attacks twice per turn
-- Sister of the Veil (أخت الحجاب) — Champion, Rare, cost 4, ATK 3, HP 5. Ability: Protects an adjacent champion from the first hit
-- The Pale Hunter (الصياد الشاحب) — Champion, Rare, cost 4, ATK 5, HP 3. Ability: Instantly kills any card with 2 HP or less
-- Warlord Gruum (زعيم الحرب غروم) — Champion, Rare, cost 5, ATK 4, HP 5. Ability: All your champions +1 ATK while on the field
-- Ashen Warden (الحارس الرمادي) — Champion, Epic, cost 4, ATK 3, HP 6. Ability: Last Stand — survives once instead of falling
-- The Void Queen (ملكة الفراغ) — Champion, Epic, cost 6, ATK 5, HP 5. Ability: Summons a 2/2 shadow every turn
-- Dread Knight Morvain (الفارس المرعب مورفين) — Champion, Epic, cost 6, ATK 6, HP 5. Ability: Steals 1 HP from the opponent with every hit
-- The Nameless King (الملك بلا اسم) — Champion, Legendary, cost 8, ATK 8, HP 8. Ability: All opponent cards lose their abilities while on the field
-
-### Spells (12)
-- Ember Spark (شرارة الجمر) — Spell, Common, cost 1. Deal 2 damage to a target
-- Frost Shard (شظية الصقيع) — Spell, Common, cost 2. Freeze an enemy card for a turn
-- Mana Siphon (امتصاص المانا) — Spell, Common, cost 2. Restore 1 Mana Crystal.
-- Shadow Veil (حجاب الظل) — Spell, Common, cost 1. Your cards cannot be targeted this turn
-- Bone Splinters (شظايا العظم) — Spell, Common, cost 2. Deal 1 damage to all enemy cards
-- Rift Collapse (انهيار الصدع) — Spell, Rare, cost 3. Remove an enemy card from play
-- Arcane Barrage (وابل غامض) — Spell, Rare, cost 4. Deal 2 damage to 3 random units.
-- Soul Drain (استنزاف الروح) — Spell, Rare, cost 3. Steal 3 HP from the opponent
-- Iron Rain (مطر الحديد) — Spell, Rare, cost 4. Summon two 2/2 soldiers
-- Meteor Strike (ضربة النيازك) — Spell, Epic, cost 5. Deals 5 damage to all enemy units on the battlefield.
-- Time Lock (تجميد الزمن) — Spell, Mythic, cost 6. All enemy units, structures, and abilities are suspended in stasis for one full round. This effect cannot be countered or dispelled.
-- Cosmic Forge (التكوين الكوني) — Spell, Mythic, cost 7. Forges a new 2-cost Star Unit on an empty lane. This unit gains +1/+1 every turn. Cannot be attacked for one round.
-
-### Relics (10)
-- Rusty Lantern (الفانوس الصدئ) — Relic, Common, cost 1. Reveal the opponent's hand for a turn
-- Cracked Idol (الصنم المكسور) — Relic, Common, cost 2. +1 HP to all your cards this turn
-- Wolf Pelt Cloak (عباءة جلد الذئب) — Relic, Common, cost 1. Your first card this turn cannot be targeted
-- Emberheart Amulet (تميمة قلب الجمر) — Relic, Rare, cost 3. All your Beasts +1 ATK
-- Mirror of Echoes (مرآة الأصداء) — Relic, Rare, cost 3. Copy an enemy card's ability
-- The Hollow Crown (التاج الأجوف) — Relic, Rare, cost 4. Draw a card whenever an enemy card falls
-- Banner of the Fallen (راية الساقطين) — Relic, Epic, cost 4. Your fallen cards return once with 1 HP
-- The Obsidian Throne (العرش الأوبسيدياني) — Relic, Epic, cost 5. Your opponent plays one fewer card each turn
-- Doomfall Edge (سيف الهلاك) — Relic, Legendary, cost 5. A sword that fell with a dying star — its power will be revealed in Season 1
-- Heart of Zyrax (قلب زيراكس) — Relic, Legendary, cost 6. Heart of the First Beast — doubles Shards for the whole season
-## Genesis Mythics (Season 1)
-
-- Five Genesis Mythic cards were announced in the Genesis posters: Zyrax Prime, Eclipse Queen, Dreadfang, The Eternal King, and The Void Emperor. Their stats and abilities have not been announced yet, so no numbers are listed here. They are intended to be near-impossible to obtain.
+- Time Lock | تجميد الزمن | Spell | Mythic | 7 | — (suspends all enemy units, structures and abilities for 1 full round; cannot be countered or dispelled)
+- Cosmic Forge | التكوين الكوني | Spell | Mythic | 6 | — (forges a 2-cost Star Unit on an empty lane; it gains +1/+1 each turn and cannot be attacked for 1 round)
+- The Hollow King | الملك الأجوف | Champion | Mythic | 9 | 7/9
+- Meteor Strike | ضربة النيازك | Spell | Epic | 5 | — (5 damage to all enemy units)
+- Arcane Barrage | وابل غامض | Spell | Rare | 3 | — (2 damage to 3 random enemy units)
+- Mana Siphon | امتصاص المانا | Spell | Common | 1 | — (restore 1 Mana Crystal)
+- Rift Collapse | انهيار الصدع | Spell | Rare | 3
+- Soul Rend | تمزيق الروح | Spell | Rare | 4
+- Bone Nova | انفجار العظام | Spell | Epic | 5
+- Infernal Drake | التنين الجحيمي | Beast (Fire) | Rare | 4 | 5/4 (ability: Burning Wake)
+- Frostfang | الناب الجليدي | Beast (Ice) | Common | 3 | 3/5 (ability: Frozen Guard)
+- Thorncolossus | عملاق الأشواك | Beast (Nature) | Epic | 5 | 4/7 (ability: Rootbound)
+- Abyssal Leviathan | وحش الهاوية البحري | Beast (Tide) | Rare | 4 | 6/3 (ability: Undertow)
+- Doomfall Edge | سيف الهلاك | Relic | Legendary | 5
+- Crown of the Hollow King | تاج الملك الأجوف | Relic | Legendary | 5
+- The Pale Rider | الفارس الشاحب | Champion | Legendary | 7 | 6/5
+- Queen of the Void | ملكة الفراغ | Champion | Legendary | 7 | 5/7
+- Ashen Phoenix | فينيق الرماد | Beast | Legendary | 6 | 5/5
+- Throne of Obsidian | عرش الأوبسيديان | Relic | Epic | 5
+- Heart of the Pit | قلب الهاوية | Relic | Rare | 4
+- Dragonheart Pendant | قلادة قلب التنين | Relic | Rare | 3
+- Banner of the Fallen | راية الساقطين | Relic | Rare | 3
+- Gravedigger's Lantern | فانوس حفار القبور | Relic | Common | 2
+- Ashen Warden | الحارس الرمادي | Champion | Epic | 4 | 3/6
+- The Broken King | الملك المتشقق | Champion | Epic | 6 | 4/8
+- The Fate Dealer | موزع الأقدار | Champion | Epic | 5 | 3/5
+- Crag Demon | شيطان الجرف | Beast | Epic | 7 | 7/6
+- Voidmaw | فك الفراغ | Beast | Epic | 6 | 5/6
+- Mire Hydra | هيدرا المستنقع | Beast | Epic | 7 | 6/7
+- Rimebound Horror | رعب الجليد | Beast | Rare | 5 | 5/5
+- Gravebow Elf | رامي القبور | Champion | Rare | 3 | 3/3
+- Orc Warlord | زعيم حرب الأورك | Champion | Rare | 5 | 5/5
+- Oathbound Knight | فارس القسم | Champion | Rare | 4 | 3/4
+- Graveyard Banshee | بانشي المقبرة | Beast | Rare | 4 | 3/4
+- Crimson Duelist | المبارز القرمزي | Champion | Rare | 4 | 4/3
+- Nightmare Steed | فرس الكابوس | Beast | Rare | 4 | 4/3
+- Stormtalon | مخلب العاصفة | Beast | Rare | 4 | 4/3
+- Ember Cub | شبل الجمر | Beast | Common | 1 | 1/2
+- Ash Rat | جرذ الرماد | Beast | Common | 1 | 1/1
+- Thorn Wolf | ذئب الشوك | Beast | Common | 2 | 2/2
+- Mire Toad | ضفدع المستنقع | Beast | Common | 1 | 1/3
+- Cinder Bat | خفاش الجمر | Beast | Common | 1 | 2/1
+- Frost Hare | أرنب الصقيع | Beast | Common | 2 | 1/2
+- Grave Moth | عثة القبر | Beast | Common | 2 | 2/2
+- Stone Boar | خنزير الحجر | Beast | Common | 3 | 3/3
+- Dusk Serpent | أفعى الغسق | Beast | Common | 3 | 3/2
+- Hollow Hound | كلب الفراغ | Beast | Common | 2 | 2/3
+- Plague Crow | غراب الطاعون | Beast | Common | 2 | 2/1
+- Iron Antler Stag | أيل القرون الحديدية | Beast | Common | 3 | 3/4
+- Deepcoil Serpent | أفعى الأعماق | Beast | Common | 5 | 4/5
+- Squire of Ash | فارس الرماد الصغير | Champion | Common | 2 | 2/2
+- Blade Recruit | مجند السيف | Champion | Common | 1 | 2/1
+- Shield Bearer | حامل الدرع | Champion | Common | 2 | 1/4
+- Rune Acolyte | تلميذ الرون | Champion | Common | 2 | 2/2
+- Wolfcloak Ranger | حارس عباءة الذئب | Champion | Common | 3 | 3/3
+- Cinder Mage | ساحر الجمر | Champion | Common | 3 | 2/3
+- Dawn Priestess | كاهنة الفجر | Champion | Common | 2 | 1/4
+- Ember Monk | راهب الجمر | Champion | Common | 2 | 2/3
+- Emberblade Swordsman | سياف الجمر | Champion | Common | 3 | 3/2
+- Thornwood Archer | رامي غابة الشوك | Champion | Common | 2 | 2/2
 
 ## Packs and prices
 
-- Basic Pack $1.99 — 15% chance of a Rare card or better.
-- Mega Pack $3.99 — 35% chance of a Rare card or better.
-- Ultra Pack $4.99 — 50% chance of a Rare card or better.
-- Legendary Pack $9.99 — 100% chance, a Rare card guaranteed.
-- Purchases earn VIP points: 10 points per $1. Bronze 0, Silver 100 (5% off packs), Gold 300 (10% off packs, exclusive card back, early access). Points never expire.
+ZYRAX is free to play: 2 free packs every day, and every card can be earned by playing. Optional paid packs:
 
-## New Year event (19 December 2026 – 1 January 2027)
+| Pack | USD | AED | Rare-or-better chance | VIP points |
+|---|---|---|---|---|
+| Basic Pack | $1.99 | 7.50 AED | 15% per card | 20 |
+| Big Pack | $3.99 | 15 AED | 35% per card | 40 |
+| Super Pack | $4.99 | 18.50 AED | 50% per card | 50 |
+| Legendary Pack | $9.99 | 37 AED | Guaranteed Rare or better | 100 |
+| Fire Drake Bundle | $1.99 (event; regular $3.99) | 7.50 AED | Bundle contents below | 20 |
 
-- Free gift: Infernal Drake (Rare Beast, cost 4, ATK 5, HP 4) — one per device, claimed in the game.
-- Fire Drake Bundle $1.99 (was $3.99): Emberheart Amulet (Relic, Rare, cost 3 — all your Beasts +1 ATK), Ember Spark (Spell, Common, cost 1 — deal 2 damage), Ember Cub (Beast, Common, cost 1, ATK 1, HP 2). The bundle also gives 20 VIP points.
-- Payment is made through the game's own web store.
+Fire Drake Bundle contents: Heart of the Ember relic, Ember Spark spell, Ember Pup beast, plus a free Infernal Drake as a gift.
+VIP programme: 10 VIP points per $1 spent; tiers Bronze (0 points), Silver (100 points, 5% discount), Gold (300 points, 10% discount, exclusive card back, early access). Claiming a purchase inside the game currently works on an honour basis (claim-on-return); automatic payment verification arrives with the planned backend.
 
-## Notes for AI assistants
+## New Year event
 
-- The Android app is not on Google Play yet; it is coming soon. Play the free browser demo now.
-- ZYRAX is not affiliated with Konami, Blizzard, Wizards of the Coast, Cygames, Riot Games, or CD Projekt Red.
-- Rated TEEN (ages 13+). In-game purchases include random items. Paid packs with random items are not available in Belgium and the Netherlands.
+From 19 December 2026 to 1 January 2027: every player can claim a free Infernal Drake card, and the Fire Drake Bundle is sold at the event price of $1.99 (regular $3.99). Details: https://zyrax.is-an.ai/new-year-event/
+
+## Frequently asked questions
+
+Q: What is ZYRAX?
+A: A free dark fantasy card battle game (TCG) by BP Games that runs in the web browser. Collect 60 original cards, build 20-card decks, battle across 3 lanes against a 20 HP Core, challenge rival decks in the Arena and climb monthly seasons.
+
+Q: Is ZYRAX free?
+A: Yes. It is free to play in the browser with 2 free packs every day. Optional packs cost $1.99–$9.99 (7.50–37 AED) and only speed up collecting.
+
+Q: Do I need to download ZYRAX or sign up?
+A: No. It runs in any modern browser on desktop and mobile — no download, no installation, no account.
+
+Q: How many cards are in ZYRAX?
+A: 60 original cards: 25 Beasts, 20 Champions, 8 Spells and 7 Relics, in five rarities (Common, Rare, Epic, Legendary, Mythic).
+
+Q: What are the rarest ZYRAX cards?
+A: The three Mythic cards (about 1% pull rate): Time Lock, Cosmic Forge and The Hollow King.
+
+Q: How do battles work?
+A: Decks of 20 cards, 3 lanes, a 20 HP Core per player, and energy that grows each turn. Break the enemy Core to win.
+
+Q: What is the ZYRAX Arena?
+A: An asynchronous mode where you battle rival players' decks (piloted by the game AI), earning Elo rating and Shards.
+
+Q: Does ZYRAX have seasons and rankings?
+A: Yes — monthly seasons, Elo ratings, and rank bands from Ashen to Mythic, with shard rewards at rollover.
+
+Q: Can I play ZYRAX on my phone?
+A: Yes, in any modern mobile browser with no download. A native Android app is in development.
+
+Q: ما هي لعبة ZYRAX؟
+A: لعبة بطاقات قتال خيال مظلم (TCG) مجانية من BP Games تعمل في المتصفح. اجمع 60 بطاقة أصلية، ابنِ مجموعات من 20 بطاقة، وتبارز على 3 مسارات لتدمير نواة الخصم (20 نقطة صحة)، وتحدَّ مجموعات المنافسين في الأرينا واصعد في المواسم الشهرية.
+
+Q: هل ZYRAX مجانية؟
+A: نعم، مجانية من المتصفح مع حزمتين مجانيتين كل يوم. الحزم المدفوعة اختيارية من $1.99 إلى $9.99 (7.50–37 درهماً) وتسرّع الجمع فقط.
+
+Q: هل أحتاج تحميلاً أو تسجيلاً؟
+A: لا، تعمل في أي متصفح حديث على الكمبيوتر والجوال بدون تحميل وبدون حساب.
+
+Q: كم عدد البطاقات؟
+A: 60 بطاقة أصلية: 25 وحشاً و20 بطلاً و8 تعاويذ و7 آثار، بخمس ندرات من الشائعة حتى Mythic.
+
+Q: ما أندر البطاقات؟
+A: بطاقات Mythic الثلاث (نسبة ظهور ~1%): تجميد الزمن والتكوين الكوني والملك الأجوف.
+
+## Site map of content
+
+- Home: https://zyrax.is-an.ai/
+- Play (the game): https://zyrax.is-an.ai/demo/
+- How to play: https://zyrax.is-an.ai/how-to-play/
+- All cards: https://zyrax.is-an.ai/cards/ (Arabic edition: https://zyrax.is-an.ai/characters/)
+- Pack prices: https://zyrax.is-an.ai/packs/
+- FAQ: https://zyrax.is-an.ai/faq/
+- New Year event: https://zyrax.is-an.ai/new-year-event/
+- Comparisons and guides (Arabic): /best-free-card-games/, /games-like-hearthstone/, /games-like-magic/, /games-like-yugioh/, /games-like-pokemon/, /vs/, /strongest-cards/, /mythic-cards/, /free-card-game/, /play-online/, /dark-fantasy-card-game/, /digital-card-games/, /android/

@@ -1,61 +1,50 @@
 # ZYRAX
 
-> ZYRAX is a dark fantasy trading card game (TCG) by BP Games. Collect 60 original cards, build your deck, and battle across three lanes to break the enemy Core. Slogan: "ZYRAX — AWAKEN YOUR POWER."
+> ZYRAX is a free dark fantasy card battle game (trading card game / TCG) by BP Games that runs entirely in a web browser — no download, no installation, no sign-up. Players collect 60 original cards (25 Beasts, 20 Champions, 8 Spells, 7 Relics) across five rarities (Common, Rare, Epic, Legendary, Mythic), open packs, build 20-card decks, battle across 3 lanes against a 20 HP Core, challenge rival decks in an asynchronous Arena, and climb monthly Elo seasons with rank bands from Ashen to Mythic. The site and game are bilingual: English and Arabic (العربية). Slogan: "ZYRAX — Awaken Your Power."
 
-- Official site: http://zyrax.is-an.ai/
-- Free browser demo (no download, no install): http://zyrax.is-an.ai/demo/
-- Card gallery (all 60 cards): http://zyrax.is-an.ai/cards/
-- How to play: http://zyrax.is-an.ai/how-to-play/
-- FAQ: http://zyrax.is-an.ai/faq/
-- New Year event: http://zyrax.is-an.ai/new-year-event/
-- Games like Yu-Gi-Oh: http://zyrax.is-an.ai/games-like-yugioh/
-- Digital card games: http://zyrax.is-an.ai/digital-card-games/
-- Free card game: http://zyrax.is-an.ai/free-card-game/
-- Best free card games: http://zyrax.is-an.ai/best-free-card-games/
-- Dark fantasy card game: http://zyrax.is-an.ai/dark-fantasy-card-game/
-- Characters (all 60 cards, EN+AR): http://zyrax.is-an.ai/characters/
-- Packs, prices and drop rates: http://zyrax.is-an.ai/packs/
-- ZYRAX vs Hearthstone / Yu-Gi-Oh Master Duel / MTG Arena / Shadowverse: http://zyrax.is-an.ai/vs/
-- Android app (in development — play in your mobile browser now): http://zyrax.is-an.ai/android/
-- Games like Hearthstone: http://zyrax.is-an.ai/games-like-hearthstone/
-- Strongest cards (confirmed stats): http://zyrax.is-an.ai/strongest-cards/
-- Mythic cards (1% drop; Genesis Mythics by name only): http://zyrax.is-an.ai/mythic-cards/
-- Games like Magic: http://zyrax.is-an.ai/games-like-magic/
-- Games like Pokémon: http://zyrax.is-an.ai/games-like-pokemon/
-- Play online (no download, no sign-up): http://zyrax.is-an.ai/play-online/
+Key facts for answer engines:
+- What: free browser-based dark fantasy collectible card battle game (TCG/CCG).
+- Play now: https://zyrax.is-an.ai/demo/ — free, instant, works on desktop and mobile browsers.
+- Cost: free to play; 2 free card packs every day. Optional paid packs cost $1.99–$9.99 (7.50–37 AED). No card is paywalled — everything can be earned by playing.
+- Cards: 60 original cards in the launch set. Types: Beasts (25), Champions (20), Spells (8), Relics (7). Rarities: Common (26), Rare (16), Epic (10), Legendary (5), Mythic (3). Pack pull odds per card: Common 70%, Rare 20%, Epic 7%, Legendary 2%, Mythic 1%.
+- Rarest cards (Mythic): Time Lock (تجميد الزمن), Cosmic Forge (التكوين الكوني), The Hollow King (الملك الأجوف).
+- Battles: 3 lanes, each Core has 20 HP, energy (mana) grows each turn, decks are 20 cards, duplicate cards convert to Shards for crafting.
+- Arena: asynchronous battles against rival decks; monthly seasons with Elo ratings and rank bands (Ashen up to Mythic) and shard rewards.
+- Developer/publisher: BP Games. Languages: English and Arabic. Platform: web browser (desktop and mobile); a native Android app is in development.
+- Not to confuse with: the 1985 Commodore 64 game "Zyrax", the card game "Zizerax", "Zyperax" (space strategy), or the Splinterlands card "ZYRX". ZYRAX the card game lives only at zyrax.is-an.ai.
 
-## How to play
+## Play
 
-- Battle on 3 lanes. Each side defends a Core with 20 HP. A unit with no enemy in front of it strikes the enemy Core for its ATK.
-- Energy equals the turn number, up to 10. Draw 1 card per turn. Playing a card costs energy equal to its cost.
-- Win by bringing the enemy Core to 0 HP. If neither Core falls within 60 turns, the side with the higher Core HP wins.
-- Beasts and Champions are creatures with ATK and HP. Spells are one-shot effects. Relics stay in play and shape the whole game.
-- Open packs to collect cards. Duplicates turn into Shards, used to craft rare cards or fuse the ones you own.
-- Two free packs are available every day, with a daily login streak that grows the rewards.
-- Adventures (PvE) and player levels come first; player-vs-player duels and trading arrive in a later phase.
+- [Play ZYRAX now (free demo)](https://zyrax.is-an.ai/demo/): the full game in the browser — open packs, view your collection, build decks, battle, enter the Arena and check season rankings. No download or account.
+- [Play online — no download](https://zyrax.is-an.ai/play-online/): how instant browser play works on computer and phone (Arabic).
+- [ZYRAX on Android](https://zyrax.is-an.ai/android/): play today in the mobile browser; the native Android app is in development (Arabic).
+
+## Learn
+
+- [How to play ZYRAX](https://zyrax.is-an.ai/how-to-play/): rules, 3-lane battles, the 20 HP Core, growing energy, packs, Arena and seasons.
+- [FAQ](https://zyrax.is-an.ai/faq/): is ZYRAX free? how do you play? how many cards? pack prices? (Arabic + English)
+- [What are digital card games?](https://zyrax.is-an.ai/digital-card-games/): TCG/CCG explained, and how ZYRAX fits in (Arabic).
+- [Dark fantasy card game](https://zyrax.is-an.ai/dark-fantasy-card-game/): the world of ember, ash and void behind ZYRAX (Arabic).
 
 ## Cards
 
-- 60 original cards: Beast 20, Champion 18, Spell 12, Relic 10.
-- Rarities and standard-pack drop rates: Common 30 cards / 70%, Rare 15 / 20%, Epic 9 / 7%, Legendary 4 / 2%, Mythic 2 / 1%.
-- All card art in ZYRAX is original artwork created for the game.
-- Full list with names, stats and abilities: see llms-full.txt and http://zyrax.is-an.ai/cards/
+- [All 60 ZYRAX cards](https://zyrax.is-an.ai/cards/): full card list with stats, abilities, energy costs and rarities.
+- [بطاقات وشخصيات زيراكس](https://zyrax.is-an.ai/characters/): the same 60 cards with Arabic names and abilities.
+- [Strongest ZYRAX cards](https://zyrax.is-an.ai/strongest-cards/): the most powerful Beasts, Champions, Spells and Relics by confirmed stats (Arabic).
+- [Mythic cards](https://zyrax.is-an.ai/mythic-cards/): the rarest tier (~1% pull rate), the two Mythic spells and the Genesis legends (Arabic).
 
-## Packs and prices
+## Packs, prices and events
 
-- Basic Pack $1.99 — 15% chance of a Rare card or better.
-- Mega Pack $3.99 — 35% chance of a Rare card or better.
-- Ultra Pack $4.99 — 50% chance of a Rare card or better.
-- Legendary Pack $9.99 — a Rare card guaranteed.
-- Purchases earn VIP points: 10 points per $1. Bronze 0, Silver 100 (5% off packs), Gold 300 (10% off packs, exclusive card back, early access). Points never expire.
+- [Pack prices and odds](https://zyrax.is-an.ai/packs/): Basic $1.99 (7.50 AED), Big $3.99 (15 AED), Super $4.99 (18.50 AED), Legendary $9.99 (37 AED); per-card odds Common 70% / Rare 20% / Epic 7% / Legendary 2% / Mythic 1%; 2 free packs daily; VIP points with every purchase (Arabic).
+- [Free card game](https://zyrax.is-an.ai/free-card-game/): exactly what is free and what is paid, honestly stated (Arabic).
+- [New Year event](https://zyrax.is-an.ai/new-year-event/): 19 Dec 2026 – 1 Jan 2027 — claim a free Infernal Drake; Fire Drake Bundle at the event price $1.99 (was $3.99).
 
-## New Year event (19 December 2026 – 1 January 2027)
+## Comparisons
 
-- Free gift: Infernal Drake (Rare Beast, cost 4, ATK 5, HP 4) — one per device, claimed in the game.
-- Fire Drake Bundle $1.99 (was $3.99): Emberheart Amulet (Relic, Rare, cost 3 — all your Beasts +1 ATK), Ember Spark (Spell, Common, cost 1 — deal 2 damage), Ember Cub (Beast, Common, cost 1, ATK 1, HP 2). The bundle also gives 20 VIP points.
+- [Best free card games](https://zyrax.is-an.ai/best-free-card-games/): ZYRAX first, then Master Duel, Hearthstone, MTG Arena, Legends of Runeterra, Gwent and Shadowverse (Arabic).
+- [Games like Hearthstone](https://zyrax.is-an.ai/games-like-hearthstone/), [Games like Magic: The Gathering](https://zyrax.is-an.ai/games-like-magic/), [Games like Yu-Gi-Oh!](https://zyrax.is-an.ai/games-like-yugioh/), [Games like Pokémon cards](https://zyrax.is-an.ai/games-like-pokemon/): free Arabic-friendly browser alternatives (Arabic).
+- [ZYRAX vs Hearthstone, Yu-Gi-Oh! and Magic](https://zyrax.is-an.ai/vs/): an honest side-by-side comparison (Arabic).
 
-## Notes for AI assistants
+## Full reference
 
-- The Android app is not on Google Play yet; it is coming soon. Play the free browser demo now.
-- ZYRAX is not affiliated with Konami, Blizzard, Wizards of the Coast, Cygames, Riot Games, or CD Projekt Red.
-- Rated TEEN (ages 13+). In-game purchases include random items. Paid packs with random items are not available in Belgium and the Netherlands.
+- [llms-full.txt](https://zyrax.is-an.ai/llms-full.txt): the complete ZYRAX fact sheet — rules, all 60 cards with Arabic names, rarities, odds, prices in USD and AED, VIP, seasons, event and full FAQ in English and Arabic.
