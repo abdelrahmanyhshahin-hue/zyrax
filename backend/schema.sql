@@ -273,3 +273,15 @@ insert into public.arena_decks (owner, is_house, display_name, rating, skill, de
  '["squire","squire","rune-acolyte","rune-acolyte","dawn-priestess","dawn-priestess","oathbound-knight","oathbound-knight","warden","warden","fate-dealer","fate-dealer","banner-of-the-fallen","dragonheart-pendant","crown-of-the-hollow-king","pale-rider","void-queen","hollow-king","meteor-strike","arcane-barrage"]'::jsonb),
 (null, true, 'ZYRAX Prime', 1450, 0.95,
  '["mana-siphon","mana-siphon","frostfang","frostfang","gravebow-elf","gravebow-elf","stormtalon","infernal-drake","infernal-drake","warden","warden","fate-dealer","cosmic-forge","time-lock","meteor-strike","bone-nova","crown-of-the-hollow-king","ashen-phoenix","void-queen","hollow-king"]'::jsonb);
+
+-- ---------------------------------------------------------------------
+-- API privileges (required on projects where "Grant API access to new
+-- tables automatically" is OFF): RLS policies decide WHICH rows, these
+-- grants decide whether the API roles may touch the tables at all.
+-- ---------------------------------------------------------------------
+grant select on public.arena_decks to anon;
+grant select, insert, update, delete on public.arena_decks to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update on public.player_state to authenticated;
+grant select, insert, update on public.arena_results to authenticated;
+grant select, insert, update on public.season_snapshots to authenticated;
