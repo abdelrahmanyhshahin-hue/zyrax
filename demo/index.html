@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
 <title>ZYRAX — العب الآن | Play Now</title>
 <meta name="description" content="ZYRAX — اجمع ٦٠ كارت، ابنِ تشكيلتك، وحارب في الأرينا. Collect all 60 cards, build your deck, and battle in the Arena.">
 <style>
@@ -2926,6 +2928,15 @@ applyLang();
     document.getElementById("loadErr").style.display = "block";
   }
 })();
+</script>
+<script>
+try {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+} catch (e) {}
 </script>
 </body>
 </html>
