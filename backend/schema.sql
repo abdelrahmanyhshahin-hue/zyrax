@@ -27,7 +27,7 @@ create extension if not exists pgcrypto;
 -- ---------------------------------------------------------------------
 -- profiles
 -- ---------------------------------------------------------------------
-create table public.profiles (
+create table if not exists public.profiles (
   id           uuid primary key references auth.users (id) on delete cascade,
   display_name text not null default 'Wanderer',
   created_at   timestamptz not null default now()
@@ -38,12 +38,15 @@ alter table public.profiles enable row level security;
 -- A player can read and update only their own profile row. (Other
 -- players' names reach the Arena via the denormalized display_name on
 -- arena_decks, so profiles never need to be world-readable.)
+drop policy if exists "profiles: read own" on public.profiles;
 create policy "profiles: read own"
   on public.profiles for select
   using (auth.uid() = id);
+drop policy if exists "profiles: insert own" on public.profiles;
 create policy "profiles: insert own"
   on public.profiles for insert
   with check (auth.uid() = id);
+drop policy if exists "profiles: update own" on public.profiles;
 create policy "profiles: update own"
   on public.profiles for update
   using (auth.uid() = id)
@@ -61,7 +64,7 @@ create policy "profiles: update own"
 -- increments it; a client whose base rev is behind the server's keeps
 -- the server's copy instead of overwriting it.
 -- ---------------------------------------------------------------------
-create table public.player_state (
+create table if not exists public.player_state (
   user_id          uuid primary key references public.profiles (id) on delete cascade,
   collection       jsonb not null default '{}'::jsonb,
   decks            jsonb not null default '{}'::jsonb,
@@ -79,12 +82,13 @@ create table public.player_state (
 
 alter table public.player_state enable row level security;
 
+drop policy if exists "player_state: all own" on public.player_state;
 create policy "player_state: all own"
   on public.player_state for all
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
-create index player_state_updated_idx on public.player_state (updated_at);
+create index if not exists player_state_updated_idx on public.player_state (updated_at);
 
 -- ---------------------------------------------------------------------
 -- arena_decks — the async Arena feed. One active deck per player
@@ -98,7 +102,7 @@ create index player_state_updated_idx on public.player_state (updated_at);
 -- rating is the owner's own current season rating, mirrored by their
 -- client whenever it posts its deck / syncs.
 -- ---------------------------------------------------------------------
-create table public.arena_decks (
+create table if not exists public.arena_decks (
   id           uuid primary key default gen_random_uuid(),
   owner        uuid references public.profiles (id) on delete cascade,
   is_house     boolean not null default false,
@@ -115,23 +119,27 @@ alter table public.arena_decks enable row level security;
 
 -- The feed is the point of the Arena: anyone (even a not-yet-signed-in
 -- visitor holding only the anon key) may READ decks.
+drop policy if exists "arena_decks: public read" on public.arena_decks;
 create policy "arena_decks: public read"
   on public.arena_decks for select
   using (true);
 -- …but only the owner can write their own row.
+drop policy if exists "arena_decks: insert own" on public.arena_decks;
 create policy "arena_decks: insert own"
   on public.arena_decks for insert
   with check (auth.uid() = owner);
+drop policy if exists "arena_decks: update own" on public.arena_decks;
 create policy "arena_decks: update own"
   on public.arena_decks for update
   using (auth.uid() = owner)
   with check (auth.uid() = owner);
+drop policy if exists "arena_decks: delete own" on public.arena_decks;
 create policy "arena_decks: delete own"
   on public.arena_decks for delete
   using (auth.uid() = owner);
 
-create index arena_decks_rating_idx   on public.arena_decks (rating);
-create index arena_decks_updated_idx  on public.arena_decks (updated_at desc);
+create index if not exists arena_decks_rating_idx   on public.arena_decks (rating);
+create index if not exists arena_decks_updated_idx  on public.arena_decks (updated_at desc);
 
 -- ---------------------------------------------------------------------
 -- arena_results — one row per finished Arena game against a REAL
@@ -146,7 +154,7 @@ create index arena_decks_updated_idx  on public.arena_decks (updated_at desc);
 -- hardening is a SECURITY DEFINER RPC that validates + applies
 -- results server-side. See TRACK-D-REPORT.md.)
 -- ---------------------------------------------------------------------
-create table public.arena_results (
+create table if not exists public.arena_results (
   id              bigint generated always as identity primary key,
   attacker        uuid not null references public.profiles (id) on delete cascade,
   defender_owner  uuid not null references public.profiles (id) on delete cascade,
@@ -162,26 +170,29 @@ create table public.arena_results (
 
 alter table public.arena_results enable row level security;
 
+drop policy if exists "arena_results: insert as attacker" on public.arena_results;
 create policy "arena_results: insert as attacker"
   on public.arena_results for insert
   with check (auth.uid() = attacker);
+drop policy if exists "arena_results: read mine" on public.arena_results;
 create policy "arena_results: read mine"
   on public.arena_results for select
   using (auth.uid() = attacker or auth.uid() = defender_owner);
+drop policy if exists "arena_results: defender stamps applied" on public.arena_results;
 create policy "arena_results: defender stamps applied"
   on public.arena_results for update
   using (auth.uid() = defender_owner)
   with check (auth.uid() = defender_owner);
 
-create index arena_results_attacker_idx on public.arena_results (attacker, created_at desc);
-create index arena_results_defender_idx on public.arena_results (defender_owner, created_at desc)
+create index if not exists arena_results_attacker_idx on public.arena_results (attacker, created_at desc);
+create index if not exists arena_results_defender_idx on public.arena_results (defender_owner, created_at desc)
   where applied_at is null;
 
 -- ---------------------------------------------------------------------
 -- season_snapshots — end-of-season archive, one row per player per
 -- season, written by the player's own client at rollover.
 -- ---------------------------------------------------------------------
-create table public.season_snapshots (
+create table if not exists public.season_snapshots (
   season_id     text not null,
   user_id       uuid not null references public.profiles (id) on delete cascade,
   rating        integer not null,
@@ -196,6 +207,7 @@ create table public.season_snapshots (
 
 alter table public.season_snapshots enable row level security;
 
+drop policy if exists "season_snapshots: all own" on public.season_snapshots;
 create policy "season_snapshots: all own"
   on public.season_snapshots for all
   using (auth.uid() = user_id)
@@ -211,9 +223,11 @@ begin
   return new;
 end $$;
 
+drop trigger if exists arena_decks_touch on public.arena_decks;
 create trigger arena_decks_touch
   before update on public.arena_decks
   for each row execute function public.touch_updated_at();
+drop trigger if exists player_state_touch on public.player_state;
 create trigger player_state_touch
   before update on public.player_state
   for each row execute function public.touch_updated_at();
@@ -230,6 +244,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
@@ -240,6 +255,7 @@ create trigger on_auth_user_created
 -- full privileges, bypassing RLS); clients can read but never modify
 -- them (their policies require auth.uid() = owner).
 -- =====================================================================
+delete from public.arena_decks where is_house;
 insert into public.arena_decks (owner, is_house, display_name, rating, skill, deck) values
 (null, true, 'Sera Ashblade', 1000, 0.55,
  '["ember-cub","ember-cub","cinder-bat","cinder-bat","ash-rat","ash-rat","blade-recruit","blade-recruit","ember-monk","ember-monk","emberblade","emberblade","cinder-mage","cinder-mage","infernal-drake","infernal-drake","nightmare-steed","nightmare-steed","arcane-barrage","arcane-barrage"]'::jsonb),
