@@ -1532,6 +1532,207 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
 }
 
 </style>
+<!-- build32: viewport shell — discrete screens, quick-jump menu,
+     prev/next jump buttons, viewport-fitted battle (navshell.js) -->
+<style>
+/* navshell.css — inlined for the single-file bundle */
+/* =====================================================================
+   ZYRAX build32 — VIEWPORT SHELL (owner spec 2026-12-05 12:50)
+   ---------------------------------------------------------------------
+   The page is no longer one very long scroll. The app shell is exactly
+   100dvh tall and the PAGE never scrolls:
+
+   - Chrome (topbar / header / nav pills / stats) stays pinned on top.
+   - Exactly ONE view (a group of .section elements) is visible at a
+     time; a view scrolls INTERNALLY only when its content genuinely
+     exceeds the screen.
+   - A persistent menu button in the physical TOP-RIGHT corner (both
+     LTR and RTL) opens a quick-jump menu of all views.
+   - Floating ▲ / ▼ buttons step to the previous / next view.
+   - During a battle (body.in-battle.view-battle) the chrome collapses
+     away and the battle view is fitted to the viewport: the board
+     flexes (internal scroll only if a very short screen forces it)
+     and the battle log becomes a short internal-scroll strip.
+
+   All rules are scoped so the pre-shell page is untouched until
+   navshell.js adds body.shell-on at init.
+   ===================================================================== */
+
+/* ---- shell frame: body is exactly the viewport, page never scrolls */
+html, body { height: 100%; }
+body {
+  height: 100vh; height: 100dvh;
+  min-height: 100vh; min-height: 100dvh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.wrap {
+  flex: 1 1 auto; min-height: 0; width: 100%;
+  display: flex; flex-direction: column;
+}
+.wrap > .topbar, .wrap > header, .wrap > nav.mainnav,
+.wrap > .stats, .wrap > .questhint, .wrap > #adBannerTop { flex: 0 0 auto; }
+
+/* room for the fixed menu button in the physical top-right corner */
+.topbar { padding-right: 60px; }
+
+/* Block-era children sized with max-width + auto margins would shrink
+   to fit-content as flex items — restore their block sizing. */
+body.shell-on .wrap > .ad-slot,
+body.shell-on .wrap > .questhint { align-self: center; width: 100%; }
+
+/* ---- compact chrome: the brand header, pill nav and stats were
+   designed for a scrolling page; as one-row swipeable strips they
+   leave the viewport to the current view. */
+body.shell-on .topbar { flex-wrap: nowrap; font-size: 12.5px; }
+body.shell-on .topbar > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+body.shell-on header { padding: 10px 0 4px; }
+body.shell-on header .rune { width: 40px; height: 40px; margin-bottom: 4px; }
+body.shell-on header h1 { font-size: 30px; letter-spacing: 4px; }
+body.shell-on header .tagline { font-size: 13px; margin-top: 2px; }
+body.shell-on .ad-slot { height: 56px; margin: 8px auto; }
+body.shell-on nav.mainnav {
+  flex-wrap: nowrap; justify-content: flex-start;
+  overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none;
+  margin: 8px 0 2px; padding-bottom: 4px;
+}
+body.shell-on nav.mainnav::-webkit-scrollbar { display: none; }
+body.shell-on nav.mainnav a { flex: 0 0 auto; }
+body.shell-on .stats {
+  flex-wrap: nowrap; justify-content: flex-start;
+  overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none;
+  margin: 8px 0 2px; padding-bottom: 4px;
+}
+body.shell-on .stats::-webkit-scrollbar { display: none; }
+body.shell-on .stat { flex: 0 0 auto; min-width: 96px; padding: 6px 10px; }
+body.shell-on .stat b { font-size: 17px; }
+body.shell-on .wrap > .questhint { max-height: 92px; overflow-y: auto; margin-top: 8px; }
+
+/* ---- discrete views: one screen at a time, internal scroll only */
+body.shell-on .section { display: none; margin: 0; }
+body.shell-on .section.view-on {
+  display: block;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px 2px 26px;
+  scrollbar-width: thin;
+}
+/* Home is a view GROUP (Daily Challenge + Packs in one scroller) */
+body.shell-on .viewgroup { display: none; margin: 0; }
+body.shell-on .viewgroup.view-on {
+  display: block;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px 2px 26px;
+  scrollbar-width: thin;
+}
+body.shell-on .viewgroup .section { display: block; margin: 0 0 28px; }
+body.shell-on .viewgroup .section:last-child { margin-bottom: 0; }
+
+/* footer + bottom ad belong to Home only */
+body.shell-on .wrap > footer,
+body.shell-on #adBannerBottom { display: none; flex: 0 0 auto; }
+body.shell-on.view-home .wrap > footer { display: block; margin-top: 8px; padding: 14px 0 10px; }
+body.shell-on.view-home #adBannerBottom { display: block; }
+
+/* active nav pill */
+nav.mainnav a.nav-active { border-color: var(--gold); color: #fff; background: rgba(201,162,39,.13); }
+
+/* ---- battle fit: only the game on screen, fitted to 100dvh ------- */
+body.in-battle.view-battle header,
+body.in-battle.view-battle nav.mainnav,
+body.in-battle.view-battle .stats,
+body.in-battle.view-battle #adBannerTop,
+body.in-battle.view-battle .questhint { display: none; }
+body.in-battle.view-battle #battleSection.view-on {
+  display: flex; flex-direction: column;
+  overflow: hidden; padding-bottom: 6px;
+}
+body.in-battle.view-battle #battleSection > h2,
+body.in-battle.view-battle #battleSection > .sub { display: none; }
+body.in-battle #battleArea {
+  display: flex; flex-direction: column;
+  flex: 1 1 auto; min-height: 0;
+}
+body.in-battle .board {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  width: 100%; overscroll-behavior: contain; scrollbar-width: thin;
+}
+body.in-battle .blog {
+  flex: 0 0 auto; width: 100%;
+  height: clamp(58px, 12dvh, 108px);
+  margin-top: 10px;
+}
+/* short screens: compress the board so it fits without any scroll */
+@media (max-height: 840px) {
+  body.in-battle .board { padding: 10px; }
+  body.in-battle .lane { min-height: 96px; }
+  body.in-battle .hand { min-height: 100px; margin-top: 8px; }
+  body.in-battle .turnbanner { padding: 6px 8px; margin-bottom: 8px; }
+  body.in-battle .hintbar { min-height: 38px; margin-top: 8px; }
+  body.in-battle .turnbar { margin-top: 8px; }
+  body.in-battle #battle3dMount { height: min(40dvh, 440px); }
+}
+
+/* ---- quick-jump menu: persistent button, physical top-right ------ */
+.navmenu-btn {
+  position: fixed; top: 10px; right: 12px; z-index: 90;
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--obsidian2); border: 1px solid var(--gold);
+  color: var(--gold); font-size: 20px; line-height: 1; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.5); font-family: inherit;
+}
+.navmenu-btn:hover { color: #fff; border-color: #fff; }
+.navmenu {
+  position: fixed; top: 62px; right: 12px; z-index: 95;
+  width: min(268px, 86vw);
+  max-height: calc(100dvh - 140px); overflow-y: auto;
+  background: var(--obsidian2); border: 1px solid var(--gold);
+  border-radius: 14px; padding: 8px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.65);
+  display: none; scrollbar-width: thin;
+}
+.navmenu.open { display: block; }
+.navmenu .nm-title {
+  font-size: 12px; font-weight: 800; letter-spacing: 1px;
+  color: var(--muted); text-align: center; padding: 4px 0 8px;
+}
+.navmenu button.nm-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: transparent; border: 1px solid transparent; border-radius: 10px;
+  color: var(--silver); font-family: inherit; font-size: 15px; font-weight: 800;
+  padding: 10px 12px; cursor: pointer; text-align: start; min-height: 44px;
+}
+.navmenu button.nm-item:hover { border-color: #555; color: #fff; }
+.navmenu button.nm-item.active {
+  border-color: var(--gold); color: #fff; background: rgba(201,162,39,.13);
+}
+.navmenu button.nm-item .nm-dot {
+  flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%;
+  background: #444;
+}
+.navmenu button.nm-item.active .nm-dot { background: var(--gold); box-shadow: 0 0 8px rgba(201,162,39,.8); }
+.navmenu .nm-sep { border-top: 1px solid #333; margin: 6px 4px; }
+
+/* ---- prev / next view jump buttons: floating, bottom-right ------- */
+.jumpbtns {
+  position: fixed; right: 12px; bottom: 14px; z-index: 90;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.jumpbtns button {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--obsidian2); border: 1px solid var(--gold);
+  color: var(--gold); font-size: 17px; line-height: 1; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.5); font-family: inherit;
+}
+.jumpbtns button:hover { color: #fff; border-color: #fff; }
+.jumpbtns button:disabled { opacity: .28; pointer-events: none; }
+/* never overlap the game itself while a battle is running */
+body.in-battle.view-battle .jumpbtns { display: none; }
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1590,6 +1791,9 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
        until dismissed; display:flex is set inline when visible) -->
   <div class="questhint" id="questHint"></div>
 
+  <!-- build32: the Home view groups the Daily Challenge + Packs into
+       ONE internally-scrolling screen (navshell.js toggles the group) -->
+  <div class="viewgroup" id="homeGroup">
   <!-- build29: Daily Challenge — one date-seeded rival a day; all
        content rendered by daily.js from its own EN/AR dictionary -->
   <section class="section" id="dailySection">
@@ -1620,6 +1824,7 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
     <div class="summary" id="summary"></div>
     <p class="odds" data-i18n="odds">الندرة حظ بحت — <b>العادي</b> بيطلع على طول، و<b>الكروت النادرة</b> بتخليك تدوّر عليها، و<b>الباكات الأكبر حظها أوفر</b></p>
   </section>
+  </div><!-- /homeGroup -->
 
   <!-- build15: friends + card trading (social.js renders the body) -->
   <section class="section" id="socialSection">
@@ -3726,7 +3931,7 @@ var I18N = {
     pageTitle: "ZYRAX — العب الآن",
     phaseTag: "الإصدار الكامل — ٦٠ كارت + معارك وأرينا",
     tagline: "لعبة الورق الخيالية المظلمة — <b>اجمع، ابنِ، وحارب</b>",
-    navPacks: "الباكات", navCollection: "المجموعة", navDecks: "التشكيلات",
+    navHome: "الرئيسية", navPacks: "الباكات", navCollection: "المجموعة", navDecks: "التشكيلات",
     navBattle: "المعركة", navArena: "الأرينا", navLeader: "الترتيب", navQuests: "المهام", navGauntlet: "التحدي", navVault: "الخزنة", navStory: "القصة", navProfile: "الملف", navSocial: "الأصدقاء والتبادل",
     gauntletTitle: "التحدي", gauntletSub: "اسحب تشكيلة من كل الكروت الستين، وبعدين اهزم خمسة حراس ورا بعض. خسارة واحدة بتنهي المحاولة.",
     gauntletContinue: "متابعة التحدي",
@@ -3860,7 +4065,7 @@ var I18N = {
     pageTitle: "ZYRAX — Play Now",
     phaseTag: "Full release — 60 cards + battles & arena",
     tagline: "The dark fantasy card game — <b>collect, build, battle</b>",
-    navPacks: "Packs", navCollection: "Collection", navDecks: "Decks",
+    navHome: "Home", navPacks: "Packs", navCollection: "Collection", navDecks: "Decks",
     navBattle: "Battle", navArena: "Arena", navLeader: "Rankings", navQuests: "Quests", navGauntlet: "Gauntlet", navVault: "Vault", navStory: "Story", navProfile: "Profile", navSocial: "Friends & Trades",
     gauntletTitle: "The Gauntlet", gauntletSub: "Draft a deck from all 60 cards, then defeat five guardians in a row. One loss ends the run.",
     gauntletContinue: "Continue to the Gauntlet",
@@ -4227,7 +4432,7 @@ function openPack(){
   var packEl = document.getElementById("pack");
   var btn = document.getElementById("openBtn");
   var reveal = document.getElementById("reveal");
-  if (reveal && reveal.scrollIntoView) reveal.scrollIntoView({behavior: "smooth", block: "center"});
+  if (reveal && reveal.scrollIntoView) { if (window.ZYRAX_NAV) ZYRAX_NAV.showFor(reveal); reveal.scrollIntoView({behavior: "smooth", block: "center"}); }
   btn.disabled = true;
   packEl.classList.add("shaking");
   /* Phase 6: a daily pack rolls the "free" row; a bonus pack rolls
@@ -4414,7 +4619,7 @@ function claimPurchase(){
   shopNotice = fill(t("shopClaimed"), {name: esc(productName(product)), n: product.vip});
   claiming = false;
   renderAll();
-  document.getElementById("packSection").scrollIntoView({behavior: "smooth"});
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("packSection"); else document.getElementById("packSection").scrollIntoView({behavior: "smooth"});
 }
 
 /* ================= collection ================= */
@@ -4572,11 +4777,11 @@ function startBattle(mode, rival, opts){
     SFX.play("error");
     if (mode === "arena") {
       renderRivals(); /* shows the plain-language arena notice */
-      document.getElementById("arenaSection").scrollIntoView({behavior: "smooth"});
+      if (window.ZYRAX_NAV) ZYRAX_NAV.go("arenaSection"); else document.getElementById("arenaSection").scrollIntoView({behavior: "smooth"});
     } else if (mode === "gauntlet") {
-      document.getElementById("gauntletSection").scrollIntoView({behavior: "smooth"});
+      if (window.ZYRAX_NAV) ZYRAX_NAV.go("gauntletSection"); else document.getElementById("gauntletSection").scrollIntoView({behavior: "smooth"});
     } else {
-      document.getElementById("deckSection").scrollIntoView({behavior: "smooth"});
+      if (window.ZYRAX_NAV) ZYRAX_NAV.go("deckSection"); else document.getElementById("deckSection").scrollIntoView({behavior: "smooth"});
     }
     return;
   }
@@ -4623,7 +4828,7 @@ function startBattle(mode, rival, opts){
   renderBattle();
   SFX.play("turn_start");
   SFX.play("draw_card", 0.1);
-  document.getElementById("battleSection").scrollIntoView({behavior: "smooth"});
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("battleSection"); else document.getElementById("battleSection").scrollIntoView({behavior: "smooth"});
 }
 function unitBadges(st, u){
   var out = [];
@@ -5331,6 +5536,8 @@ function applyLang(){
   if (window.ZYRAX_GUIDE && ZYRAX_GUIDE.onLangChange) ZYRAX_GUIDE.onLangChange();
   /* build29 hook: re-render the Daily Challenge card in the new language. */
   if (window.ZYRAX_DAILY && ZYRAX_DAILY.onLangChange) ZYRAX_DAILY.onLangChange();
+  /* build32 hook: re-sync the quick-jump menu labels in the new language. */
+  if (window.ZYRAX_NAVSHELL && ZYRAX_NAVSHELL.onLangChange) ZYRAX_NAVSHELL.onLangChange();
 }
 function setLang(l){
   LANG = l;
@@ -5523,7 +5730,7 @@ document.getElementById("trainBtn").addEventListener("click", function(){
   startBattle("training", trainingRival);
 });
 document.getElementById("trainDeckBtn").addEventListener("click", function(){
-  document.getElementById("deckSection").scrollIntoView({behavior: "smooth"});
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("deckSection"); else document.getElementById("deckSection").scrollIntoView({behavior: "smooth"});
 });
 document.getElementById("endTurnBtn").addEventListener("click", onEndTurn);
 document.getElementById("concedeBtn").addEventListener("click", function(){
@@ -5560,6 +5767,7 @@ document.getElementById("rivals").addEventListener("click", function(e){
   if (!deckValidation(activeDeck()).ok) {
     SFX.play("error");
     renderRivals();
+    if (window.ZYRAX_NAV) ZYRAX_NAV.showFor(document.getElementById("arenaMsg"));
     document.getElementById("arenaMsg").scrollIntoView({behavior: "smooth", block: "center"});
     return;
   }
@@ -5567,7 +5775,7 @@ document.getElementById("rivals").addEventListener("click", function(e){
   if (rival) { SFX.play("arena_challenge"); startBattle("arena", rival); }
 });
 document.getElementById("arenaFixBtn").addEventListener("click", function(){
-  document.getElementById("deckSection").scrollIntoView({behavior: "smooth"});
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("deckSection"); else document.getElementById("deckSection").scrollIntoView({behavior: "smooth"});
 });
 document.getElementById("arenaBackBtn").addEventListener("click", function(){
   B = null;
@@ -5576,7 +5784,7 @@ document.getElementById("arenaBackBtn").addEventListener("click", function(){
   document.getElementById("battleSetup").style.display = "block";
   renderBattleSetup();
   renderRivals();
-  document.getElementById("arenaSection").scrollIntoView({behavior: "smooth"});
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("arenaSection"); else document.getElementById("arenaSection").scrollIntoView({behavior: "smooth"});
 });
 /* Track B: result-panel button that returns to the Adventure map. */
 document.getElementById("mapBackBtn").addEventListener("click", function(){
@@ -5586,7 +5794,7 @@ document.getElementById("mapBackBtn").addEventListener("click", function(){
   document.getElementById("battleSetup").style.display = "block";
   renderBattleSetup();
   if (window.ZYRAX_CAMPAIGN && ZYRAX_CAMPAIGN.render) ZYRAX_CAMPAIGN.render();
-  document.getElementById("adventureSection").scrollIntoView({behavior: "smooth"});
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("adventureSection"); else document.getElementById("adventureSection").scrollIntoView({behavior: "smooth"});
 });
 /* ================= Phase 4: sound wiring =================
    Global UI click: one soft blip for primary buttons, via delegation.
@@ -7614,7 +7822,7 @@ function startRun(){
   saveRun(run);
   SFX.play("arena_challenge");
   renderGauntlet();
-  document.getElementById("gauntletSection").scrollIntoView({ behavior: "smooth" });
+  if (window.ZYRAX_NAV) ZYRAX_NAV.go("gauntletSection"); else document.getElementById("gauntletSection").scrollIntoView({ behavior: "smooth" });
 }
 
 function pickCard(id){
@@ -7946,7 +8154,7 @@ if (gNext) {
     document.getElementById("battleSetup").style.display = "block";
     renderBattleSetup();
     renderGauntlet();
-    document.getElementById("gauntletSection").scrollIntoView({ behavior: "smooth" });
+    if (window.ZYRAX_NAV) ZYRAX_NAV.go("gauntletSection"); else document.getElementById("gauntletSection").scrollIntoView({ behavior: "smooth" });
   });
 }
 
@@ -12379,6 +12587,9 @@ function scrollToTarget() {
   if (!G.targetFn) return;
   var t = null;
   try { t = G.targetFn(); } catch (e) { t = null; }
+  /* build32: the shell shows one view at a time — bring the target's
+     view to the front first, then centre the target inside it */
+  if (t && window.ZYRAX_NAV) { try { ZYRAX_NAV.showFor(t); } catch (e) {} }
   if (t && t.scrollIntoView) {
     try { t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
   }
@@ -16761,6 +16972,286 @@ if (typeof module !== "undefined" && module.exports) {
     rowToRival: rowToRival
   };
 }
+
+</script>
+<!-- build32: viewport shell router — discrete views, quick-jump menu,
+     prev/next jump buttons, battle fit (window.ZYRAX_NAV) -->
+<script>
+"use strict";
+/* =====================================================================
+   ZYRAX build32 — VIEWPORT SHELL router (owner spec 2026-12-05 12:50)
+   ---------------------------------------------------------------------
+   Turns the one long scrolling page into discrete screens:
+
+   - VIEWS: ordered list of views; each view owns one or more existing
+     .section elements (Home = Daily Challenge + Packs). Exactly one
+     view is visible at a time (body.view-<id> + .view-on classes);
+     the visible sections scroll internally, the page never scrolls.
+   - window.ZYRAX_NAV = { go(sectionId), showView(viewId),
+     showFor(el), current() } — the one navigation entry point. The
+     old scrollIntoView call sites in app.js / gauntlet.js and the
+     guide's scrollToTarget route through here (with their original
+     scrollIntoView kept as a no-shell fallback).
+   - Anchor links (nav pills, in-content href="#section" buttons) are
+     intercepted and turned into view switches.
+   - A persistent menu button (physical top-right, both LTR and RTL)
+     opens a quick-jump menu listing every view + the Guide.
+   - Floating ▲ / ▼ buttons step to the previous / next view; they
+     hide while a battle is running on the battle view.
+   - Battle fit: a MutationObserver watches #battleArea's inline
+     display — when a battle starts, body gains .in-battle (chrome
+     collapses on the battle view, the board fits 100dvh) and the
+     area's inline display is rewritten block -> flex so the board +
+     log lay out as a fitted column; when the battle UI closes, the
+     class is removed. No game logic is touched.
+   ===================================================================== */
+(function () {
+  var VIEWS = [
+    { id: "home",       sections: ["dailySection", "packSection"],   key: "navHome", targets: ["homeGroup"] },
+    { id: "shop",       sections: ["shopSection"],                   key: "navShop" },
+    { id: "collection", sections: ["collectionSection"],             key: "navCollection" },
+    { id: "decks",      sections: ["deckSection"],                   key: "navDecks" },
+    { id: "adventure",  sections: ["adventureSection"],               key: "navAdventure" },
+    { id: "battle",     sections: ["battleSection"],                 key: "navBattle" },
+    { id: "gauntlet",   sections: ["gauntletSection"],                key: "navGauntlet" },
+    { id: "arena",      sections: ["arenaSection"],                   key: "navArena" },
+    { id: "leader",     sections: ["leaderSection"],                 key: "navLeader" },
+    { id: "quests",     sections: ["questSection"],                   key: "navQuests" },
+    { id: "vault",      sections: ["vaultSection"],                   key: "navVault" },
+    { id: "story",      sections: ["storySection"],                   key: "navStory" },
+    { id: "profile",    sections: ["profileSection"],                 key: "navProfile" },
+    { id: "social",     sections: ["socialSection"],                 key: "navSocial" }
+  ];
+  var VIEW_OF_SECTION = {};
+  VIEWS.forEach(function (v) {
+    v.sections.forEach(function (sid) { VIEW_OF_SECTION[sid] = v.id; });
+  });
+  var current = "home";
+  var menuEl = null, menuBtn = null, upBtn = null, downBtn = null;
+
+  function gel(id) { return document.getElementById(id); }
+  function viewById(id) {
+    for (var i = 0; i < VIEWS.length; i++) if (VIEWS[i].id === id) return VIEWS[i];
+    return null;
+  }
+  function lang() {
+    return (document.documentElement.lang || "ar").indexOf("en") === 0 ? "en" : "ar";
+  }
+  function label(key, fallback) {
+    try { if (typeof window.t === "function") { var s = window.t(key); if (s && s !== key) return s; } } catch (e) {}
+    return fallback;
+  }
+  /* menu labels ride on the existing mainnav pills (already translated
+     by app.js applyLang); Home has no pill, so it uses the navHome key */
+  function pillLabel(view) {
+    if (view.id === "home") return label("navHome", lang() === "en" ? "Home" : "الرئيسية");
+    var a = document.querySelector('nav.mainnav a[href="#' + view.sections[0] + '"]');
+    return a ? a.textContent.trim() : view.id;
+  }
+
+  function showView(id) {
+    var v = viewById(id);
+    if (!v) return;
+    current = id;
+    var body = document.body;
+    VIEWS.forEach(function (vv) { body.classList.remove("view-" + vv.id); });
+    body.classList.add("view-" + id);
+    VIEWS.forEach(function (vv) {
+      var on = vv.id === id;
+      /* a view toggles its target element(s): the sections themselves,
+         or a wrapping .viewgroup (Home) that scrolls as one screen */
+      (vv.targets || vv.sections).forEach(function (tid) {
+        var el = gel(tid);
+        if (el) { el.classList.toggle("view-on", on); if (on) el.scrollTop = 0; }
+      });
+    });
+    /* footer + bottom ad slot belong to Home only — navshell.css
+       shows them under body.view-home; no inline styles needed here */
+    /* nav pills: highlight every pill that points into this view */
+    document.querySelectorAll("nav.mainnav a[href^='#']").forEach(function (a) {
+      var sid = a.getAttribute("href").slice(1);
+      a.classList.toggle("nav-active", VIEW_OF_SECTION[sid] === id);
+    });
+    /* menu items */
+    if (menuEl) {
+      menuEl.querySelectorAll("[data-view]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-view") === id);
+      });
+    }
+    syncJump();
+  }
+
+  function go(sectionId) {
+    var v = VIEW_OF_SECTION[sectionId];
+    if (v) showView(v);
+  }
+
+  /* activate the view that contains el (no-op for overlay elements
+     that do not live inside any section) */
+  function showFor(el) {
+    if (!el || !el.closest) return false;
+    var sec = el.closest(".section");
+    if (!sec || !sec.id) return false;
+    go(sec.id);
+    return true;
+  }
+
+  function syncJump() {
+    var idx = 0;
+    for (var i = 0; i < VIEWS.length; i++) if (VIEWS[i].id === current) idx = i;
+    if (upBtn) upBtn.disabled = idx <= 0;
+    if (downBtn) downBtn.disabled = idx >= VIEWS.length - 1;
+  }
+  function step(dir) {
+    var idx = 0;
+    for (var i = 0; i < VIEWS.length; i++) if (VIEWS[i].id === current) idx = i;
+    var n = idx + dir;
+    if (n < 0 || n >= VIEWS.length) return;
+    closeMenu();
+    showView(VIEWS[n].id);
+  }
+
+  function openMenu() { if (menuEl) { syncLabels(); menuEl.classList.add("open"); } }
+  function closeMenu() { if (menuEl) menuEl.classList.remove("open"); }
+  function toggleMenu() { if (menuEl) { menuEl.classList.contains("open") ? closeMenu() : openMenu(); } }
+
+  function syncLabels() {
+    if (!menuEl) return;
+    menuEl.querySelectorAll("[data-view]").forEach(function (b) {
+      var v = viewById(b.getAttribute("data-view"));
+      var lbl = b.querySelector(".nm-label");
+      if (v && lbl) lbl.textContent = pillLabel(v);
+    });
+    var title = menuEl.querySelector(".nm-title");
+    if (title) title.textContent = lang() === "en" ? "GO TO · اذهب إلى" : "اذهب إلى · GO TO";
+  }
+
+  function buildChrome() {
+    /* --- quick-jump menu button (physical top-right) + panel --- */
+    menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "navmenu-btn";
+    menuBtn.id = "navMenuBtn";
+    menuBtn.setAttribute("aria-label", "Menu / القائمة");
+    menuBtn.setAttribute("aria-haspopup", "true");
+    menuBtn.textContent = "☰";
+    menuBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleMenu(); });
+    document.body.appendChild(menuBtn);
+
+    menuEl = document.createElement("div");
+    menuEl.className = "navmenu";
+    menuEl.id = "navMenu";
+    var html = '<div class="nm-title"></div>';
+    VIEWS.forEach(function (v) {
+      html += '<button type="button" class="nm-item" data-view="' + v.id + '">'
+            + '<span class="nm-dot"></span><span class="nm-label"></span></button>';
+    });
+    html += '<div class="nm-sep"></div>'
+          + '<button type="button" class="nm-item" data-guide="1">'
+          + '<span class="nm-dot"></span><span class="nm-label" id="navMenuGuideLbl">Guide · الدليل</span></button>';
+    menuEl.innerHTML = html;
+    menuEl.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-view],[data-guide]") : null;
+      if (!b) return;
+      closeMenu();
+      if (b.hasAttribute("data-guide")) {
+        var g = gel("navGuide");
+        if (g) g.click();
+        return;
+      }
+      showView(b.getAttribute("data-view"));
+    });
+    document.body.appendChild(menuEl);
+    document.addEventListener("click", function (e) {
+      if (!menuEl.classList.contains("open")) return;
+      if (e.target === menuBtn || menuEl.contains(e.target)) return;
+      closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    /* --- prev / next view jump buttons (floating, bottom-right) --- */
+    var jb = document.createElement("div");
+    jb.className = "jumpbtns";
+    jb.id = "jumpBtns";
+    jb.innerHTML =
+      '<button type="button" id="jumpUp" aria-label="Previous section / القسم السابق">▲</button>' +
+      '<button type="button" id="jumpDown" aria-label="Next section / القسم التالي">▼</button>';
+    document.body.appendChild(jb);
+    upBtn = gel("jumpUp");
+    downBtn = gel("jumpDown");
+    upBtn.addEventListener("click", function () { step(-1); });
+    downBtn.addEventListener("click", function () { step(1); });
+    syncLabels();
+  }
+
+  /* --- battle fit: watch #battleArea's inline display ------------- */
+  function syncBattle() {
+    var area = gel("battleArea");
+    if (!area) return;
+    var shown = area.style.display !== "none" && area.style.display !== "";
+    if (shown && area.style.display !== "flex") {
+      /* app.js just set display:block — the shell lays the battle out
+         as a fitted flex column instead (see navshell.css) */
+      area.style.display = "flex";
+      shown = true;
+    }
+    document.body.classList.toggle("in-battle", shown);
+  }
+  function watchBattle() {
+    var area = gel("battleArea");
+    if (!area || !window.MutationObserver) { syncBattle(); return; }
+    var obs = new MutationObserver(function () { syncBattle(); });
+    obs.observe(area, { attributes: true, attributeFilter: ["style"] });
+    syncBattle();
+  }
+
+  /* --- anchor links become view switches --------------------------- */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href === "#") return; /* #navGuide is the guide's own */
+    var el = gel(href.slice(1));
+    if (!el) return;
+    if (showFor(el)) {
+      e.preventDefault();
+      if (!el.classList.contains("section")) {
+        try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {}
+      }
+    }
+  });
+  window.addEventListener("hashchange", function () {
+    var id = (location.hash || "").slice(1);
+    if (id && VIEW_OF_SECTION[id]) go(id);
+  });
+
+  function init() {
+    if (!gel("battleSection")) return;
+    buildChrome();
+    document.body.classList.add("shell-on");
+    var start = "home";
+    var h = (location.hash || "").slice(1);
+    if (h && VIEW_OF_SECTION[h]) start = VIEW_OF_SECTION[h];
+    showView(start);
+    watchBattle();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.ZYRAX_NAV = {
+    go: go,
+    showView: showView,
+    showFor: showFor,
+    current: function () { return current; },
+    views: VIEWS.map(function (v) { return v.id; })
+  };
+  /* app.js applyLang hook (same pattern as the other modules) */
+  window.ZYRAX_NAVSHELL = {
+    onLangChange: function () { syncLabels(); }
+  };
+})();
 
 </script>
 <script>
