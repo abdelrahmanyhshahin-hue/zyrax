@@ -1398,6 +1398,129 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
 #guideWhyLine b { color: var(--gold, #c9a227); }
 
 </style>
+<!-- build29: Daily Challenge habit mode -->
+<style>
+/* daily.css — inlined for the single-file bundle */
+/* =====================================================================
+   ZYRAX build29 — Daily Challenge styling.
+   Loaded after the main <style> block (same pattern as quests.css).
+   Uses the shared palette variables from index.html.
+   ===================================================================== */
+
+.dailycard{max-width:720px; margin:0 auto; background:var(--obsidian2);
+  border:1px solid var(--gold); border-radius:14px; padding:18px 16px;
+  text-align:center; box-shadow:0 0 18px rgba(201,162,39,.16);
+  display:flex; flex-direction:column; gap:8px; align-items:center;}
+.dailycard.done{border-color:var(--green); box-shadow:0 0 18px rgba(63,158,77,.16);}
+.dailycard .dhead{display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;}
+.dailycard .dday{font-size:13px; font-weight:800; color:var(--muted); letter-spacing:.02em;}
+.dailycard .dboss{font-size:12.5px; font-weight:900; color:#0d0d0f; background:var(--gold);
+  border-radius:999px; padding:2px 10px;}
+.dailycard .drival{font-size:24px; font-weight:900; line-height:1.25;}
+.dailycard .dtheme{font-size:14px; color:var(--silver); font-weight:700;}
+.dailycard .delem{color:var(--gold);}
+.dailycard .ddiff{color:var(--muted); font-weight:700;}
+.dailycard .dstatus{font-size:14px; color:var(--silver); margin:2px 0 0;}
+.dailycard .dstatus.done{color:#a9e5b4; font-weight:700;}
+.dailycard .dreward{font-size:14.5px; font-weight:800; color:var(--gold); margin:0;}
+.dailycard .dbest{font-size:13.5px; color:var(--muted); margin:0;}
+.dailycard .btn{min-height:48px; margin-top:4px;}
+.dailycard .dnote{font-size:13px; color:var(--muted); margin:0;}
+
+/* ---- your week ---- */
+.dailycard .dweek{width:100%; margin-top:10px; border-top:1px solid #333; padding-top:10px;}
+.dailycard .dweek-title{font-size:13px; font-weight:900; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;}
+.dweek-row{display:flex; gap:8px; align-items:center; justify-content:space-between;
+  background:var(--obsidian3); border:1px solid #3a3a3a; border-radius:10px;
+  padding:7px 10px; margin-bottom:6px; font-size:12.5px; flex-wrap:wrap;}
+.dweek-row.won{border-color:rgba(63,158,77,.55);}
+.dweek-row .dweek-date{color:var(--muted); font-weight:700;}
+.dweek-row .dweek-rival{font-weight:800; flex:1; text-align:start;}
+.dweek-row .dweek-tag{font-weight:900;}
+.dweek-row.won .dweek-tag{color:#a9e5b4;}
+.dweek-row.lost .dweek-tag{color:#e5a9a9;}
+.dweek-row .dweek-detail{color:var(--muted); font-weight:700;}
+
+@media (max-width:520px){
+  .dailycard .drival{font-size:21px;}
+  .dweek-row{font-size:11.5px; gap:6px; padding:6px 8px;}
+}
+
+</style>
+<!-- build28: share-your-win cards (victory + big-pull share buttons) -->
+<style>
+/* share.css — inlined for the single-file bundle */
+/* ZYRAX build28 — "Share your win" share cards (share.js).
+   The victory button joins the result panel's button row; the pull
+   button sits under the pack reveal summary; the preview modal is a
+   fixed overlay in the game's dark/gold theme. No layout state is
+   persisted — everything here is presentation only. */
+
+.share-win-btn {
+  white-space: nowrap;
+}
+
+.share-pull-row {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 4px;
+}
+
+.share-pull-btn {
+  white-space: nowrap;
+  box-shadow: 0 0 18px rgba(216, 178, 92, 0.35);
+}
+
+.share-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(4, 4, 12, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.share-modal {
+  background: #12122a;
+  border: 1px solid #d8b25c;
+  border-radius: 14px;
+  padding: 16px;
+  width: 430px;
+  max-width: calc(100vw - 32px);
+  max-height: 92vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.share-modal-title {
+  color: #ffd968;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.share-preview {
+  width: 380px;
+  max-width: calc(100vw - 84px);
+  border-radius: 10px;
+  border: 1px solid rgba(216, 178, 92, 0.5);
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.share-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1455,6 +1578,14 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
   <!-- Track A: first-time tutorial nudge (filled + shown by quests.js
        until dismissed; display:flex is set inline when visible) -->
   <div class="questhint" id="questHint"></div>
+
+  <!-- build29: Daily Challenge — one date-seeded rival a day; all
+       content rendered by daily.js from its own EN/AR dictionary -->
+  <section class="section" id="dailySection">
+    <h2 id="dailyTitle"></h2>
+    <p class="sub" id="dailySub"></p>
+    <div id="dailyBody"></div>
+  </section>
 
   <div class="err" id="loadErr">
     <p data-i18n="loadErrA">تعذر تحميل بيانات الكروت. لو فتحت الصفحة كملف مباشرة، شغّل خادمًا محليًا أولًا:</p>
@@ -2968,6 +3099,14 @@ if (typeof module !== "undefined" && module.exports) {
          set + saved BEFORE the +25-shard welcome gift lands in the
          collection (clear-then-grant), so the gift can never be paid
          twice, even across reloads or guide replays.)
+     Backend.getDailyChallengeState() / saveDailyChallengeState(s)
+        (build29: Daily Challenge habit mode {days: {"Y-M-D":
+         {rivalId, attempts, completed, rewarded, result}}, bests:
+         {rivalId: {turns, coreLeft, date}}} — see daily.js. A day's
+         rewarded flag is set + saved BEFORE its +15-shard / reroll
+         reward is granted (clear-then-grant), so the daily reward
+         can never be paid twice. days doubles as the "your week"
+         history; daily.js prunes entries older than 14 days.)
 
    Season state shape (mirrors the future Supabase tables 1:1):
      {
@@ -3030,7 +3169,8 @@ var KEYS = {
   payments: "zyrax_p10_payments_v1",
   social: "zyrax_p10_social_v1",
   battleView: "zyrax_p10_battleview_v1",
-  guide: "zyrax_p11_guide_v1"
+  guide: "zyrax_p11_guide_v1",
+  dailyChallenge: "zyrax_p29_daily_v1"
 };
 
 var LocalBackend = {
@@ -3287,7 +3427,23 @@ var LocalBackend = {
     var s = lsRead(KEYS.guide, null);
     return (s && typeof s === "object") ? s : null;
   },
-  saveGuideState: function (s) { lsWrite(KEYS.guide, s); }
+  saveGuideState: function (s) { lsWrite(KEYS.guide, s); },
+  /* build29: Daily Challenge state (see daily.js). Shape:
+     { days: { "Y-M-D": { rivalId, attempts, completed, rewarded,
+         result: {won, turns, coreLeft} | null } },
+       bests: { rivalId: { turns, coreLeft, date } } }
+     Read defensively: a corrupt value reads back as a fresh state
+     so the mode can never wedge. */
+  getDailyChallengeState: function () {
+    var s = lsRead(KEYS.dailyChallenge, null);
+    if (s && typeof s === "object") {
+      if (!s.days || typeof s.days !== "object") s.days = {};
+      if (!s.bests || typeof s.bests !== "object") s.bests = {};
+      return s;
+    }
+    return { days: {}, bests: {} };
+  },
+  saveDailyChallengeState: function (s) { lsWrite(KEYS.dailyChallenge, s); }
 };
 
 /* Placeholder for the cloud backend — same interface, filled in after the
@@ -4093,6 +4249,7 @@ function openPack(){
       var best = pulled.slice().sort(function(a, b){ return RARITY_RANK[b.rarity] - RARITY_RANK[a.rarity]; })[0];
       var news = pulled.filter(function(c){ return col.counts[c.id] === 1; }).length;
       lastSummary = {best: best.id, news: news};
+      if (window.ZYRAX_SHARE) ZYRAX_SHARE.notePull(pulled); /* build28: big-pull share button */
       if (PACK_SIZE - news > 0) SFX.play("coin_shard", 0.15); /* duplicates became shards */
       opening = false;
       renderAll();
@@ -4159,6 +4316,7 @@ function grantPulledCards(pulled){
   var best = pulled.slice().sort(function (a, b) { return RARITY_RANK[b.rarity] - RARITY_RANK[a.rarity]; })[0];
   var news = pulled.filter(function (c) { return col.counts[c.id] === 1; }).length;
   lastSummary = {best: best.id, news: news};
+  if (window.ZYRAX_SHARE) ZYRAX_SHARE.notePull(pulled); /* build28: big-pull share button */
   saveCol();
 }
 function renderShop(){
@@ -4733,12 +4891,22 @@ function applyBattleRewards(){
        for this panel. No training shards for story battles. */
     var sParts = ZYRAX_STORY.onBattleEnd(won) || [];
     sParts.forEach(function (p) { parts.push(p); });
+  } else if (B.mode === "daily" && window.ZYRAX_DAILY) {
+    /* build29: Daily Challenge settlement (first-win-of-the-day
+       reward exactly once, day history + personal bests) lives in
+       daily.js; it returns the reward lines for this panel. No
+       training shards and no Arena rating for this mode. */
+    var dcParts = ZYRAX_DAILY.onBattleEnd(won) || [];
+    dcParts.forEach(function (p) { parts.push(p); });
   } else if (won) {
     col.shards += GAME_CONFIG.rewards.trainingWinShards;
     shardsWon += GAME_CONFIG.rewards.trainingWinShards;
     parts.push(fill(t("rewardShards"), {n: GAME_CONFIG.rewards.trainingWinShards}));
   }
-  if (B.mode !== "gauntlet" && won && decksData.lastWinDate !== todayStr()) {
+  /* build29: a Daily Challenge win neither grants nor consumes this
+     bonus pack — daily rewards are shards/tokens/XP only, and the
+     first-win funnel stays with Training/Arena as before. */
+  if (B.mode !== "gauntlet" && B.mode !== "daily" && won && decksData.lastWinDate !== todayStr()) {
     decksData.lastWinDate = todayStr(); saveDecks();
     for (var bpi = 0; bpi < GAME_CONFIG.rewards.firstWinBonusPack; bpi++) Backend.grantBonusPack("free");
     parts.push(t("rewardBonus"));
@@ -5098,6 +5266,8 @@ function renderAll(){
   if (window.ZYRAX_STORY && ZYRAX_STORY.render) ZYRAX_STORY.render();
   /* build23 hook: first-run guide (one-shot auto-start / resume check). */
   if (window.ZYRAX_GUIDE && ZYRAX_GUIDE.onRenderAll) ZYRAX_GUIDE.onRenderAll();
+  /* build29 hook: Daily Challenge home card. */
+  if (window.ZYRAX_DAILY && ZYRAX_DAILY.render) ZYRAX_DAILY.render();
   if (B) renderBattle();
 }
 function applyLang(){
@@ -5123,6 +5293,8 @@ function applyLang(){
   if (window.ZYRAX_BATTLE3D && ZYRAX_BATTLE3D.onLangChange) ZYRAX_BATTLE3D.onLangChange();
   /* build23 hook: re-render the guide's coach card in the new language. */
   if (window.ZYRAX_GUIDE && ZYRAX_GUIDE.onLangChange) ZYRAX_GUIDE.onLangChange();
+  /* build29 hook: re-render the Daily Challenge card in the new language. */
+  if (window.ZYRAX_DAILY && ZYRAX_DAILY.onLangChange) ZYRAX_DAILY.onLangChange();
 }
 function setLang(l){
   LANG = l;
@@ -12602,6 +12774,862 @@ if (typeof window !== "undefined") window.ZYRAX_GUIDE = ZYRAX_GUIDE;
       startGuide({ fromNav: true });
     });
   }
+})();
+
+</script>
+<!-- build29: Daily Challenge habit mode — one seeded rival a day,
+     settled through ZYRAX_DAILY.onBattleEnd from applyBattleRewards. -->
+<script>
+"use strict";
+/* =====================================================================
+   ZYRAX build29 — Daily Challenge (habit mode)
+   ---------------------------------------------------------------------
+   One challenge per calendar day (player-local): a DETERMINISTIC,
+   date-seeded house rival — the same rival, deck and difficulty for
+   every player that day — fought with the player's own battle deck
+   through the existing engine (startBattle mode "daily"). Difficulty
+   ramps Monday→Sunday (seeded AI-skill bonus per weekday); Sunday is
+   boss day against the strongest house rival.
+
+   The delta is deliberately isolated in this module (+ daily.css):
+   app.js reaches it through exactly two guarded hooks —
+     ZYRAX_DAILY.render()      — from renderAll() (+ onLangChange).
+     ZYRAX_DAILY.onBattleEnd(won) — from applyBattleRewards' mode
+        chain; returns the reward lines for the result panel.
+   …and this module calls back into exactly one app.js entry point,
+   startBattle("daily", rival), from its own Play button.
+
+   Rewards obey the owner's economy rules (identity/progress only —
+   NEVER packs): the first win of the day pays +15 shards + 1 Reroll
+   token; battle XP comes from app.js' generic per-battle grant, like
+   any normal win. Repeat plays the same day are for fun and grant
+   nothing. The reward flag is persisted BEFORE the grant
+   (clear-then-grant), so no reload/click sequence can pay twice.
+   A daily win also does NOT trigger or consume app.js' first-win
+   bonus pack (the "daily" mode is excluded there) — that funnel
+   stays with Training/Arena exactly as before.
+
+   Persistence: Backend key zyrax_p29_daily_v1 ONLY (store.js
+   getDailyChallengeState/saveDailyChallengeState). No existing key is
+   read or written by this module except through the established
+   reward surfaces (collection shards via the app.js `col` global,
+   tokens via ZYRAX_COSMETICS.addToken).
+
+   CLOUD LEADERBOARD HOOK: syncDailyResult() below is the clearly
+   marked stub where a finished day's result row would be pushed
+   through the Supabase mirror (a future daily_results table) once
+   that lands. It is intentionally a no-op in build29 — no backend or
+   schema change — and local state remains the only truth.
+   ===================================================================== */
+
+/* ================= i18n (own dictionary; element names reuse
+   app.js t()/EL_KEY so vocabulary stays consistent) =============== */
+var DI18N = {
+  ar: {
+    title: "تحدي اليوم",
+    sub: "منافس واحد كل يوم — نفس المنافس والتشكيلة لكل اللاعبين، وبيتصعّب من الاتنين للحد. الحد يوم الرئيس.",
+    play: "العب تحدي اليوم",
+    playAgain: "العب تاني",
+    rewardLine: "مكافأة أول فوز النهاردة: +{s} شظية • +١ توكن إعادة اختيار • +خبرة",
+    claimedLine: "✅ كسبت تحدي النهاردة والمكافأة اتستلمت — العب تاني للمتعة بس.",
+    pendingLine: "لسه ما كسبتش تحدي النهاردة — المكافأة مستنياك.",
+    bestLine: "أحسن نتيجة ليك ضد {name}: فوز في {turns} دور وقلبك فاضل فيه {core}",
+    weekTitle: "أسبوعك",
+    weekEmpty: "ما لعبتش أي تحدي لسه — ابدأ النهاردة!",
+    wonTag: "فوز ✓", lostTag: "خسارة",
+    turnsLbl: "{n} دور", coreLbl: "قلب {n}",
+    bossTag: "👑 رئيس الأحد",
+    diffLbl: "الصعوبة",
+    rewardReroll: "+١ توكن إعادة اختيار",
+    alreadyClaimed: "مكافأة النهاردة اتستلمت قبل كده — دي للمتعة بس",
+    lossLine: "تحدي النهاردة لسه مفتوح — جرّب تاني!",
+    dayNames: ["الأحد", "الاتنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+    diffNames: ["هادية", "متوسطة", "صعبة", "وحشية"]
+  },
+  en: {
+    title: "Daily Challenge",
+    sub: "One rival a day — the same rival and deck for every player, growing tougher from Monday to Sunday. Sunday is boss day.",
+    play: "Play today's challenge",
+    playAgain: "Play again",
+    rewardLine: "First win today pays: +{s} shards • +1 Reroll token • +XP",
+    claimedLine: "✅ Today's challenge beaten and the reward claimed — replay for fun.",
+    pendingLine: "Today's challenge is still unbeaten — the reward is waiting.",
+    bestLine: "Your best vs {name}: won in {turns} turns with {core} Core left",
+    weekTitle: "Your week",
+    weekEmpty: "No challenges played yet — start today!",
+    wonTag: "Won ✓", lostTag: "Lost",
+    turnsLbl: "{n} turns", coreLbl: "Core {n}",
+    bossTag: "👑 Sunday Boss",
+    diffLbl: "Difficulty",
+    rewardReroll: "+1 Reroll token",
+    alreadyClaimed: "Today's reward was already claimed — this one's for fun",
+    lossLine: "Today's challenge is still open — try again!",
+    dayNames: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    diffNames: ["Calm", "Steady", "Hard", "Brutal"]
+  }
+};
+function dt(key) {
+  var lang = (typeof LANG !== "undefined" && DI18N[LANG]) ? LANG : "en";
+  var d = DI18N[lang][key];
+  return d !== undefined ? d : (DI18N.en[key] !== undefined ? DI18N.en[key] : key);
+}
+function dfill(str, map) {
+  return String(str).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+}
+function desc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function dElName(el) {
+  if (typeof t !== "undefined" && typeof EL_KEY !== "undefined" && EL_KEY[el]) return t(EL_KEY[el]);
+  return el;
+}
+
+/* ================= dates (same "Y-M-D" shape as app.js) ========== */
+function dDateStr(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function dTodayStr() { return dDateStr(new Date()); }
+function dParseDate(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+/* Monday = 0 … Sunday = 6 (the ramp axis). */
+function dDow(dateStr) { return (dParseDate(dateStr).getDay() + 6) % 7; }
+
+/* ================= deterministic generation (same FNV-1a +
+   mulberry32 recipe as quests.js, own seed namespace) ============ */
+function dHashStr(s) {
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function dMulberry32(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var x = a;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ================= the challenge schedule (PURE) ==================
+   challengeForDate(dateStr, rivals) -> { date, rivalId, skill, dow,
+   boss }. Pure in (dateStr, rivals): every player, every device,
+   every reload derives the identical challenge for a date.
+   Difficulty: the rival's own AI skill + 0.035 per weekday step
+   (Mon +0 … Sun +0.21), capped at 0.97. Sunday ignores the draw and
+   fields the strongest house rival as the weekly boss. */
+var DAILY_SKILL_STEP = 0.035;
+var DAILY_SKILL_CAP = 0.97;
+var DAILY_REWARD = { shards: 15, token: "reroll", tokenN: 1 }; /* never packs */
+function dailySkill(baseSkill, dow) {
+  var s = baseSkill + DAILY_SKILL_STEP * dow;
+  return Math.min(DAILY_SKILL_CAP, Math.round(s * 100) / 100);
+}
+function challengeForDate(dateStr, rivals) {
+  var dow = dDow(dateStr);
+  var rival = null;
+  if (dow === 6) {
+    rival = rivals[0];
+    for (var i = 1; i < rivals.length; i++) if (rivals[i].skill > rival.skill) rival = rivals[i];
+  } else {
+    var rng = dMulberry32(dHashStr("zyrax-daily-v1|" + dateStr));
+    rival = rivals[Math.floor(rng() * rivals.length)];
+  }
+  return { date: dateStr, rivalId: rival.id, skill: dailySkill(rival.skill, dow), dow: dow, boss: dow === 6 };
+}
+/* The rival deck's dominant element (mode; ties keep the deck's own
+   first-seen order). Pure given (deckIds, byId). null when the deck
+   carries no elemented cards. */
+function dominantElement(deckIds, byId) {
+  var counts = {}, order = [];
+  (deckIds || []).forEach(function (id) {
+    var c = byId && byId[id];
+    if (!c || !c.element) return;
+    if (!counts[c.element]) { counts[c.element] = 0; order.push(c.element); }
+    counts[c.element]++;
+  });
+  var best = null;
+  order.forEach(function (el) { if (best === null || counts[el] > counts[best]) best = el; });
+  return best;
+}
+function rivalById(id) {
+  if (typeof RIVALS === "undefined") return null;
+  return RIVALS.filter(function (r) { return r.id === id; })[0] || null;
+}
+function rivalName(r) { return (typeof LANG !== "undefined" && LANG === "ar") ? r.name_ar : r.name_en; }
+function rivalTheme(r) { return (typeof LANG !== "undefined" && LANG === "ar") ? r.title_ar : r.title_en; }
+function difficultyName(skill) {
+  var names = dt("diffNames");
+  var idx = skill < 0.62 ? 0 : skill < 0.75 ? 1 : skill < 0.88 ? 2 : 3;
+  return names[idx];
+}
+
+/* ================= state (Backend key zyrax_p29_daily_v1) ========
+   { days:  { "Y-M-D": { rivalId, attempts, completed, rewarded,
+                         result: {won, turns, coreLeft} | null } },
+     bests: { rivalId: { turns, coreLeft, date } } }
+   days[date].result is the day's BEST finished result (a win beats a
+   loss; then fewer turns; then more Core left). days doubles as the
+   "your week" history — entries older than 14 days are pruned on
+   write so the key stays tiny. */
+function loadState() { return Backend.getDailyChallengeState(); }
+function saveState(st) {
+  var cutoff = dDateStr(new Date(Date.now() - 14 * 86400000));
+  Object.keys(st.days).forEach(function (d) { if (d < cutoff && d !== dTodayStr()) delete st.days[d]; });
+  Backend.saveDailyChallengeState(st);
+}
+function dayEntry(st, date, rivalId) {
+  if (!st.days[date]) st.days[date] = { rivalId: rivalId, attempts: 0, completed: false, rewarded: false, result: null };
+  return st.days[date];
+}
+function betterResult(a, b) { /* is a strictly better than b? */
+  if (!b) return true;
+  if (a.won !== b.won) return a.won;
+  if (a.turns !== b.turns) return a.turns < b.turns;
+  return a.coreLeft > b.coreLeft;
+}
+
+/* ================= CLOUD LEADERBOARD HOOK (stub) ==================
+   When the Supabase mirror grows a daily_results table, this is the
+   single place a finished day's row
+     { date, rival_id, won, turns, core_left }
+   gets pushed through ZYRAX_CLOUD (upsert on date) so the shared
+   leaderboard can rank every player on the SAME daily challenge.
+   Build29 deliberately changes no backend and no schema: the hook
+   is a no-op and the local history above is the only truth. */
+function syncDailyResult(record) {
+  void record;
+  /* TODO(cloud): ZYRAX_CLOUD.syncDailyResult(record) — daily_results upsert. */
+}
+
+/* ================= starting a challenge ===========================
+   activeCtx pins the battle to the date it was STARTED on, so a
+   battle that crosses midnight still settles against its own day. */
+var activeCtx = null;
+function start() {
+  var today = dTodayStr();
+  var ch = challengeForDate(today, RIVALS);
+  var base = rivalById(ch.rivalId);
+  if (!base) return;
+  activeCtx = { date: today, rivalId: ch.rivalId };
+  if (typeof SFX !== "undefined" && SFX.play) SFX.play("arena_challenge");
+  startBattle("daily", {
+    id: base.id, name_en: base.name_en, name_ar: base.name_ar,
+    deck: base.deck.slice(), skill: ch.skill
+  });
+  /* If startBattle refused (illegal battle deck) it created no
+     battle state — drop the context so nothing settles later. */
+  if (typeof B === "undefined" || !B || B.mode !== "daily") activeCtx = null;
+}
+
+/* ================= settlement (called once per finished daily
+   battle from applyBattleRewards, guarded there by B.rewarded) ==== */
+function onBattleEnd(won) {
+  var parts = [];
+  if (typeof B === "undefined" || !B || !B.st) return parts;
+  var ctx = activeCtx || { date: dTodayStr(), rivalId: challengeForDate(dTodayStr(), RIVALS).rivalId };
+  activeCtx = null;
+  var st = loadState();
+  var day = dayEntry(st, ctx.date, ctx.rivalId);
+  day.attempts += 1;
+  var result = {
+    won: !!won,
+    turns: Math.max(1, Math.ceil(B.st.turnSeq / 2)), /* player turns taken */
+    coreLeft: Math.max(0, B.st.players[0].core)
+  };
+  if (betterResult(result, day.result)) day.result = result;
+  if (won) {
+    day.completed = true;
+    var prevBest = st.bests[ctx.rivalId];
+    if (!prevBest || result.turns < prevBest.turns ||
+        (result.turns === prevBest.turns && result.coreLeft > prevBest.coreLeft)) {
+      st.bests[ctx.rivalId] = { turns: result.turns, coreLeft: result.coreLeft, date: ctx.date };
+    }
+  }
+  var firstWin = won && !day.rewarded;
+  if (firstWin) day.rewarded = true;      /* cleared first: never twice */
+  saveState(st);
+  syncDailyResult({ date: ctx.date, rivalId: ctx.rivalId, won: result.won, turns: result.turns, coreLeft: result.coreLeft });
+  if (firstWin) {
+    col.shards += DAILY_REWARD.shards;    /* app.js globals: collection + saver */
+    saveCol();
+    if (window.ZYRAX_COSMETICS) ZYRAX_COSMETICS.addToken(DAILY_REWARD.token, DAILY_REWARD.tokenN);
+    if (typeof fill !== "undefined" && typeof t !== "undefined") parts.push(fill(t("rewardShards"), { n: DAILY_REWARD.shards }));
+    else parts.push("+" + DAILY_REWARD.shards + " shards");
+    parts.push(dt("rewardReroll"));
+    /* XP is granted by app.js' generic per-battle line (win 12 /
+       loss 5), exactly like a normal win — nothing extra here. */
+    if (typeof SFX !== "undefined" && SFX.play) SFX.play("coin_shard");
+  } else if (won) {
+    parts.push(dt("alreadyClaimed"));
+  } else {
+    parts.push(dt("lossLine"));
+  }
+  render();
+  return parts;
+}
+
+/* ================= rendering (the home card) ====================== */
+function render() {
+  var body = document.getElementById("dailyBody");
+  if (!body || typeof RIVALS === "undefined" || !RIVALS.length) return;
+  var title = document.getElementById("dailyTitle");
+  if (title) title.textContent = "🗓️ Daily Challenge · تحدي اليوم";
+  var sub = document.getElementById("dailySub");
+  if (sub) sub.textContent = dt("sub");
+  var today = dTodayStr();
+  var ch = challengeForDate(today, RIVALS);
+  var rival = rivalById(ch.rivalId);
+  if (!rival) return;
+  var st = loadState();
+  var day = st.days[today] || null;
+  var completed = !!(day && day.completed);
+  var el = (typeof BY_ID !== "undefined") ? dominantElement(rival.deck, BY_ID) : null;
+  var dayName = dt("dayNames")[dParseDate(today).getDay()];
+  var best = st.bests[ch.rivalId];
+  var weekDates = Object.keys(st.days).sort().reverse().slice(0, 7);
+  var weekHtml = "";
+  if (!weekDates.length) {
+    weekHtml = '<p class="dnote">' + desc(dt("weekEmpty")) + "</p>";
+  } else {
+    weekHtml = weekDates.map(function (dstr) {
+      var e = st.days[dstr];
+      var r = rivalById(e.rivalId);
+      var res = e.result;
+      var cls = res && res.won ? " won" : " lost";
+      var tag = res ? (res.won ? dt("wonTag") : dt("lostTag")) : "—";
+      var detail = res
+        ? dfill(dt("turnsLbl"), { n: res.turns }) + " • " + dfill(dt("coreLbl"), { n: res.coreLeft })
+        : "";
+      return '<div class="dweek-row' + cls + '"><span class="dweek-date">' + desc(dstr) + "</span>"
+        + '<span class="dweek-rival">' + desc(r ? rivalName(r) : e.rivalId) + "</span>"
+        + '<span class="dweek-tag">' + desc(tag) + "</span>"
+        + '<span class="dweek-detail">' + desc(detail) + "</span></div>";
+    }).join("");
+  }
+  body.innerHTML =
+    '<div class="dailycard' + (completed ? " done" : "") + '">'
+    + '<div class="dhead"><span class="dday">' + desc(dayName) + " • " + desc(today) + "</span>"
+    + (ch.boss ? '<span class="dboss">' + desc(dt("bossTag")) + "</span>" : "")
+    + "</div>"
+    + '<div class="drival">' + desc(rivalName(rival)) + "</div>"
+    + '<div class="dtheme">' + desc(rivalTheme(rival))
+    + (el ? ' • <span class="delem">' + desc(dElName(el)) + "</span>" : "")
+    + ' • <span class="ddiff">' + desc(dt("diffLbl")) + ": " + desc(difficultyName(ch.skill)) + "</span></div>"
+    + (completed
+        ? '<p class="dstatus done">' + desc(dt("claimedLine")) + "</p>"
+        : '<p class="dstatus">' + desc(dt("pendingLine")) + "</p>"
+          + '<p class="dreward">' + desc(dfill(dt("rewardLine"), { s: DAILY_REWARD.shards })) + "</p>")
+    + (best ? '<p class="dbest">🏆 ' + desc(dfill(dt("bestLine"), { name: rivalName(rival), turns: best.turns, core: best.coreLeft })) + "</p>" : "")
+    + '<button class="btn gold" data-daily-play>' + desc(completed ? dt("playAgain") : dt("play")) + "</button>"
+    + '<div class="dweek"><div class="dweek-title">' + desc(dt("weekTitle")) + "</div>" + weekHtml + "</div>"
+    + "</div>";
+}
+function onLangChange() { render(); }
+
+/* ================= wiring (delegated; survives re-renders) ======== */
+if (typeof document !== "undefined") {
+  document.addEventListener("click", function (e) {
+    var tg = e.target;
+    if (!tg || !tg.closest) return;
+    if (tg.closest("[data-daily-play]")) start();
+  });
+}
+
+var ZYRAX_DAILY = {
+  render: render,
+  onLangChange: onLangChange,
+  onBattleEnd: onBattleEnd,
+  start: start,
+  /* exposed for validate.js / smoke tests */
+  _challengeForDate: challengeForDate,
+  _dailySkill: dailySkill,
+  _dominantElement: dominantElement,
+  _reward: DAILY_REWARD,
+  _dict: DI18N
+};
+if (typeof window !== "undefined") window.ZYRAX_DAILY = ZYRAX_DAILY;
+
+/* Self-render on load: app.js may finish booting (fetch + renderAll)
+   before this script executes, in which case its renderAll hook found
+   no ZYRAX_DAILY yet. The render path needs only the DOM plus app.js
+   globals, which are guaranteed parsed before us — so render right
+   away; renderAll re-renders on every later change anyway. */
+if (typeof document !== "undefined") render();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { challengeForDate: challengeForDate, dailySkill: dailySkill,
+                     dominantElement: dominantElement, DI18N: DI18N, DAILY_REWARD: DAILY_REWARD };
+}
+
+</script>
+<!-- build28: share-your-win cards — victory/pull share buttons +
+     canvas share images (client-only). ZYRAX_SHARE. -->
+<script>
+"use strict";
+/* =====================================================================
+   ZYRAX build28 — "Share your win" viral share cards (client-only).
+
+   Two moments get a share button:
+   1. VICTORY: when the battle result panel shows a WIN, a
+      "Share this win · شارك فوزك" button appears in the result box.
+      It renders a 1080x1080 card: the player's name + level, the
+      rival they beat, and the MVP card (strongest of the player's
+      units still standing; falls back to the strongest card in the
+      battle deck, then the collection's best card).
+   2. BIG PULL: when a pack reveal (openPack / grantPulledCards via
+      the ZYRAX_SHARE.notePull glue in app.js) contains a Legendary
+      or Mythic card, a share button appears under the reveal and
+      renders an "I pulled <card>!" card with that card's art.
+
+   The image is drawn on a canvas in the browser: Download PNG, or
+   the system share sheet (navigator.share with the PNG file) where
+   supported, falling back to a download. No backend, no storage
+   keys, no new persisted state. Share copy NEVER carries pull
+   chances or percentages — it is a picture of a moment, not odds.
+
+   Isolation: everything lives in this file plus share.css. The only
+   outside hooks are two one-line notePull calls in app.js and a
+   MutationObserver on the result box (app.js itself is otherwise
+   untouched by this build).
+   ===================================================================== */
+(function () {
+  var RANK = { common: 0, rare: 1, epic: 2, legendary: 3, mythic: 4 };
+  var RARITY_COLORS = {
+    common: "#9aa3b2", rare: "#3a8fe8", epic: "#a35cff",
+    legendary: "#ffb52e", mythic: "#ff5ca8"
+  };
+  var GOLD = "#d8b25c";
+
+  /* ---------- tiny helpers (defensive reads of game globals) ------- */
+  function lang() {
+    try { if (typeof LANG !== "undefined" && LANG) return LANG; } catch (e) {}
+    return "ar";
+  }
+  function L(en, ar) { return lang() === "ar" ? ar : en; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function cardById(id) {
+    try { if (typeof BY_ID !== "undefined" && BY_ID && BY_ID[id]) return BY_ID[id]; } catch (e) {}
+    return null;
+  }
+  function cardDisplayName(c) {
+    if (!c) return "";
+    try { if (typeof cardName === "function") return cardName(c); } catch (e) {}
+    return lang() === "ar" ? (c.name_ar || c.name_en || "") : (c.name_en || c.name_ar || "");
+  }
+  function rarityDisplay(rarity) {
+    try { if (typeof rarityName === "function") return rarityName(rarity); } catch (e) {}
+    return rarity ? rarity.charAt(0).toUpperCase() + rarity.slice(1) : "";
+  }
+  function playerInfo() {
+    var name = "", level = 1;
+    try {
+      if (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.myPublicProfile) {
+        var p = ZYRAX_IDENTITY.myPublicProfile();
+        if (p) { name = p.name || ""; level = p.level || 1; }
+      }
+    } catch (e) {}
+    if (!name) {
+      try {
+        if (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.displayName) name = ZYRAX_IDENTITY.displayName();
+      } catch (e) {}
+    }
+    return { name: name || L("Player", "لاعب"), level: level };
+  }
+  function rivalName() {
+    try {
+      var b = (typeof B !== "undefined") ? B : null;
+      if (b && b.rival) return lang() === "ar" ? (b.rival.name_ar || b.rival.name_en || "") : (b.rival.name_en || b.rival.name_ar || "");
+    } catch (e) {}
+    return L("Rival", "الخصم");
+  }
+  function cardScore(c) {
+    if (!c) return -1;
+    return (RANK[c.rarity] || 0) * 1000 + (c.atk || 0) * 12 + (c.hp || 0) * 10 + (c.cost || 0) * 4;
+  }
+  /* MVP: the engine keeps no per-card damage ledger, so the MVP is
+     the strongest of the player's units still on the board when the
+     battle ended; if the board is empty it is the strongest card in
+     the deck that was played, then the collection's best card. */
+  function pickMvp() {
+    var b = null;
+    try { b = (typeof B !== "undefined") ? B : null; } catch (e) {}
+    var best = null;
+    function consider(c) { if (c && cardScore(c) > cardScore(best)) best = c; }
+    if (b && b.st && b.st.players && b.st.players[0] && b.st.players[0].lanes) {
+      b.st.players[0].lanes.forEach(function (u) { if (u) consider(cardById(u.cardId)); });
+    }
+    if (!best && b && b.playerDeck) b.playerDeck.forEach(function (id) { consider(cardById(id)); });
+    if (!best) {
+      try { if (typeof col !== "undefined" && col && col.best) consider(cardById(col.best)); } catch (e) {}
+    }
+    return best;
+  }
+  function artSrc(card) {
+    var a = (card && (card.full_art || card.art)) || "";
+    if (!a) return "";
+    if (a.indexOf("data:") === 0 || a.indexOf("http:") === 0 || a.indexOf("https:") === 0 || a.charAt(0) === "/") return a;
+    return a;
+  }
+
+  /* ---------- canvas rendering ------------------------------------- */
+  function loadArt(card) {
+    return new Promise(function (resolve) {
+      var src = artSrc(card);
+      if (!src) { resolve(null); return; }
+      var img = new Image();
+      var done = false;
+      function fin(v) { if (!done) { done = true; resolve(v); } }
+      img.onload = function () { fin(img); };
+      img.onerror = function () { fin(null); };
+      img.src = src;
+      setTimeout(function () { fin(null); }, 5000);
+    });
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function fitFont(ctx, text, maxWidth, startPx, weight, family) {
+    var px = startPx;
+    while (px > 16) {
+      ctx.font = weight + " " + px + "px " + family;
+      if (ctx.measureText(text).width <= maxWidth) break;
+      px -= 4;
+    }
+    return px;
+  }
+  function drawCover(ctx, img, x, y, w, h) {
+    var ir = img.width / img.height, r = w / h, sw, sh, sx, sy;
+    if (ir > r) { sh = img.height; sw = sh * r; sx = (img.width - sw) / 2; sy = 0; }
+    else { sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+  /* spec: { kind: "victory" | "pull", card, playerName, level,
+             rivalName } — returns a Promise of the canvas. */
+  function renderShareImage(spec) {
+    return loadArt(spec.card).then(function (img) {
+      var S = 1080;
+      var canvas = document.createElement("canvas");
+      canvas.width = S; canvas.height = S;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return canvas;
+      var FAM = "'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif";
+
+      /* background: deep night gradient + a gold glow behind the art */
+      var g = ctx.createLinearGradient(0, 0, 0, S);
+      g.addColorStop(0, "#0a0d1d");
+      g.addColorStop(0.55, "#141033");
+      g.addColorStop(1, "#07060f");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, S, S);
+      var glow = ctx.createRadialGradient(S / 2, 590, 60, S / 2, 590, 520);
+      glow.addColorStop(0, "rgba(216,178,92,0.28)");
+      glow.addColorStop(1, "rgba(216,178,92,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, S, S);
+      /* deterministic starfield speckle */
+      ctx.fillStyle = "rgba(255,255,255,0.20)";
+      var seed = 7;
+      for (var i = 0; i < 90; i++) {
+        seed = (seed * 16807) & 0x7fffffff;
+        var sx = (seed >> 7) & 1023;
+        seed = (seed * 48271) & 0x7fffffff;
+        var sy = (seed >> 7) & 1023;
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+      /* double gold frame */
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 3;
+      ctx.strokeRect(26, 26, S - 52, S - 52);
+      ctx.strokeStyle = "rgba(216,178,92,0.45)"; ctx.lineWidth = 1;
+      ctx.strokeRect(38, 38, S - 76, S - 76);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      /* brand */
+      ctx.fillStyle = GOLD;
+      try { ctx.letterSpacing = "14px"; } catch (e) {}
+      ctx.font = "700 46px " + FAM;
+      ctx.fillText("ZYRAX", S / 2, 96);
+      try { ctx.letterSpacing = "0px"; } catch (e) {}
+
+      /* headline */
+      var headline = spec.kind === "victory" ? "VICTORY · انتصار" : "I PULLED · سحبت";
+      ctx.fillStyle = spec.kind === "victory" ? "#ffd968" : (RARITY_COLORS[spec.card && spec.card.rarity] || "#ffd968");
+      fitFont(ctx, headline, S - 160, 88, "800", FAM);
+      ctx.fillText(headline, S / 2, 196);
+
+      /* player line */
+      var pl = spec.playerName + "  ·  " + L("Level", "المستوى") + " " + spec.level;
+      ctx.fillStyle = "#e8e4d8";
+      fitFont(ctx, pl, S - 200, 38, "600", FAM);
+      ctx.fillText(pl, S / 2, 262);
+
+      /* card art in a rarity-toned frame */
+      var ax = 310, ay = 300, aw = 460, ah = 540;
+      var tone = RARITY_COLORS[spec.card && spec.card.rarity] || GOLD;
+      ctx.save();
+      rr(ctx, ax, ay, aw, ah, 22);
+      ctx.clip();
+      if (img) {
+        drawCover(ctx, img, ax, ay, aw, ah);
+      } else {
+        var pg = ctx.createLinearGradient(ax, ay, ax, ay + ah);
+        pg.addColorStop(0, "#241d4d");
+        pg.addColorStop(1, "#0d0a1f");
+        ctx.fillStyle = pg;
+        ctx.fillRect(ax, ay, aw, ah);
+        ctx.fillStyle = tone;
+        ctx.font = "800 150px " + FAM;
+        ctx.fillText((cardDisplayName(spec.card) || "Z").charAt(0), S / 2, ay + ah / 2);
+      }
+      ctx.restore();
+      ctx.strokeStyle = tone; ctx.lineWidth = 5;
+      rr(ctx, ax, ay, aw, ah, 22);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.lineWidth = 1;
+      rr(ctx, ax + 7, ay + 7, aw - 14, ah - 14, 17);
+      ctx.stroke();
+
+      /* card line */
+      var cname = cardDisplayName(spec.card);
+      var cardLine = spec.kind === "victory"
+        ? (L("MVP", "نجم المعركة") + " — " + cname)
+        : (cname + "  ·  " + rarityDisplay(spec.card && spec.card.rarity));
+      ctx.fillStyle = "#ffffff";
+      fitFont(ctx, cardLine, S - 160, 46, "700", FAM);
+      ctx.fillText(cardLine, S / 2, 896);
+
+      /* context line */
+      var ctxLine = spec.kind === "victory"
+        ? (L("Defeated", "هزم") + " " + spec.rivalName)
+        : (L("A pull to remember", "سحبة للتاريخ"));
+      ctx.fillStyle = "#b9b3a4";
+      fitFont(ctx, ctxLine, S - 200, 34, "500", FAM);
+      ctx.fillText(ctxLine, S / 2, 952);
+
+      /* footer */
+      ctx.fillStyle = GOLD;
+      fitFont(ctx, "Play free · العب مجانًا — zyrax.is-an.ai", S - 160, 36, "700", FAM);
+      ctx.fillText("Play free · العب مجانًا — zyrax.is-an.ai", S / 2, 1014);
+
+      return canvas;
+    });
+  }
+
+  /* ---------- share / download actions ------------------------------ */
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 800);
+  }
+  function canvasBlob(canvas) {
+    return new Promise(function (resolve) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (b) { resolve(b); }, "image/png");
+      } else {
+        try {
+          var bin = atob(canvas.toDataURL("image/png").split(",")[1]);
+          var arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          resolve(new Blob([arr], { type: "image/png" }));
+        } catch (e) { resolve(null); }
+      }
+    });
+  }
+  function closeModal() {
+    var ov = document.getElementById("shareOverlay");
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+  }
+  function openShareModal(canvas, filename, shareText) {
+    closeModal();
+    var ov = document.createElement("div");
+    ov.className = "share-overlay";
+    ov.id = "shareOverlay";
+    var preview = "";
+    try { preview = canvas.toDataURL("image/png"); } catch (e) {}
+    ov.innerHTML =
+      '<div class="share-modal" role="dialog" aria-modal="true">' +
+        '<div class="share-modal-title">' + esc(L("Your share card", "بطاقة المشاركة")) + "</div>" +
+        (preview ? '<img class="share-preview" alt="" src="' + preview + '">' : "") +
+        '<div class="share-actions">' +
+          '<button type="button" class="btn gold" data-share-act="share">' + esc(L("Share", "مشاركة")) + "</button>" +
+          '<button type="button" class="btn" data-share-act="download">' + esc(L("Download PNG", "تنزيل PNG")) + "</button>" +
+          '<button type="button" class="btn ghost" data-share-act="close">' + esc(L("Close", "إغلاق")) + "</button>" +
+        "</div>" +
+      "</div>";
+    ov.addEventListener("click", function (e) { if (e.target === ov) closeModal(); });
+    ov.querySelector('[data-share-act="close"]').addEventListener("click", closeModal);
+    ov.querySelector('[data-share-act="download"]').addEventListener("click", function () {
+      canvasBlob(canvas).then(function (blob) { if (blob) downloadBlob(blob, filename); });
+    });
+    ov.querySelector('[data-share-act="share"]').addEventListener("click", function () {
+      canvasBlob(canvas).then(function (blob) {
+        if (!blob) return;
+        var file = null;
+        try { file = new File([blob], filename, { type: "image/png" }); } catch (e) {}
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: "ZYRAX", text: shareText }).catch(function () {});
+        } else if (navigator.share) {
+          navigator.share({ title: "ZYRAX", text: shareText, url: "https://zyrax.is-an.ai" }).catch(function () {
+            downloadBlob(blob, filename);
+          });
+        } else {
+          downloadBlob(blob, filename);
+        }
+      });
+    });
+    document.body.appendChild(ov);
+  }
+
+  /* ---------- victory button (result panel observer) ---------------- */
+  var victorySnap = null;
+  function clearVictoryBtn() {
+    var old = document.getElementById("shareWinBtn");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    victorySnap = null;
+  }
+  function mountVictoryBtn() {
+    var box = document.getElementById("resultBox");
+    if (!box) return;
+    var b = null;
+    try { b = (typeof B !== "undefined") ? B : null; } catch (e) {}
+    clearVictoryBtn();
+    if (!b || !b.st || !b.st.over || b.st.winner !== 0) return;
+    var info = playerInfo();
+    victorySnap = {
+      kind: "victory",
+      card: pickMvp(),
+      playerName: info.name,
+      level: info.level,
+      rivalName: rivalName()
+    };
+    if (!victorySnap.card) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn gold share-win-btn";
+    btn.id = "shareWinBtn";
+    btn.textContent = "Share this win · شارك فوزك";
+    btn.addEventListener("click", function () {
+      if (!victorySnap) return;
+      var snap = victorySnap;
+      renderShareImage(snap).then(function (canvas) {
+        openShareModal(canvas, "zyrax-victory.png",
+          L("I just won a ZYRAX battle! Play free:", "لسه كاسب معركة في زيراكس! العب مجانًا:") + " https://zyrax.is-an.ai");
+      });
+    });
+    var bar = box.querySelector(".turnbar") || box;
+    bar.appendChild(btn);
+  }
+  function watchResultBox() {
+    var box = document.getElementById("resultBox");
+    if (!box) return;
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        if (box.classList.contains("show")) mountVictoryBtn();
+        else clearVictoryBtn();
+      });
+      mo.observe(box, { attributes: true, attributeFilter: ["class"] });
+    }
+    if (box.classList.contains("show")) mountVictoryBtn();
+  }
+
+  /* ---------- big-pull button (pack reveals) ------------------------- */
+  function clearPull() {
+    var old = document.getElementById("sharePullRow");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+  function notePull(pulled) {
+    clearPull();
+    if (!pulled || !pulled.length) return;
+    var star = null;
+    pulled.forEach(function (c) {
+      if (c && (c.rarity === "legendary" || c.rarity === "mythic")) {
+        if (!star || cardScore(c) > cardScore(star)) star = c;
+      }
+    });
+    if (!star) return;
+    var summary = document.getElementById("summary");
+    if (!summary || !summary.parentNode) return;
+    var info = playerInfo();
+    var snap = {
+      kind: "pull",
+      card: star,
+      playerName: info.name,
+      level: info.level,
+      rivalName: ""
+    };
+    var row = document.createElement("div");
+    row.className = "share-pull-row";
+    row.id = "sharePullRow";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn gold share-pull-btn";
+    btn.id = "sharePullBtn";
+    btn.textContent = "Share this pull · شارك السحبة";
+    btn.addEventListener("click", function () {
+      renderShareImage(snap).then(function (canvas) {
+        openShareModal(canvas, "zyrax-pull.png",
+          L("I pulled " + cardDisplayName(star) + " in ZYRAX! Play free:", "سحبت " + cardDisplayName(star) + " في زيراكس! العب مجانًا:") + " https://zyrax.is-an.ai");
+      });
+    });
+    row.appendChild(btn);
+    summary.parentNode.insertBefore(row, summary.nextSibling);
+  }
+
+  /* ---------- boot ---------------------------------------------------- */
+  function init() {
+    watchResultBox();
+    ["openBtn", "pack"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", clearPull);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.ZYRAX_SHARE = {
+    notePull: notePull,
+    _debug: {
+      renderShareImage: renderShareImage,
+      renderVictory: function () {
+        var info = playerInfo();
+        return renderShareImage({
+          kind: "victory", card: pickMvp(), playerName: info.name,
+          level: info.level, rivalName: rivalName()
+        });
+      },
+      renderPull: function (card) {
+        var info = playerInfo();
+        return renderShareImage({
+          kind: "pull", card: card, playerName: info.name,
+          level: info.level, rivalName: ""
+        });
+      },
+      pickMvp: pickMvp,
+      mountVictoryBtn: mountVictoryBtn,
+      clearPull: clearPull
+    }
+  };
 })();
 
 </script>
