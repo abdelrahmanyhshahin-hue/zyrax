@@ -57,6 +57,10 @@
   .account-panel .ap-provider .ap-picon{font-weight:900; font-size:16px; line-height:1;}
   .account-panel .ap-provider.ap-google{background:#fff; color:#1f1f1f; border:1px solid #dadce0;}
   .account-panel .ap-provider.ap-facebook{background:#1877f2; color:#fff; border:1px solid #1877f2;}
+  .account-panel .ap-provider.ap-linkedchip{cursor:default; box-shadow:none;}
+  .account-panel .ap-provider.ap-google.ap-linkedchip{background:#eef6ee; color:#1e7a34; border:1px solid #3f9e4d;}
+  .account-panel .ap-provider.ap-facebook.ap-linkedchip{background:#eaf1fd; color:#144a8a; border:1px solid #1877f2;}
+  .account-panel .ap-provider.ap-linkedchip .ap-picon{color:#2e9e44;}
   .rival .rreal{font-size:13px;}
   nav.mainnav{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px;}
   nav.mainnav a{background:var(--obsidian2); border:1px solid #333; color:var(--silver); text-decoration:none; font-weight:800; font-size:14px; padding:7px 16px; border-radius:20px;}
@@ -1064,6 +1068,8 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
 .id-block{background:var(--obsidian2); border:1px solid #333; border-radius:12px; padding:14px; margin-bottom:14px;}
 .id-lbl{display:block; font-weight:800; color:var(--gold); margin-bottom:8px; font-size:15px;}
 .id-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+/* build27: already-linked provider chip in the Profile link block */
+.id-linkedchip{border:1px solid #3f9e4d !important; color:#7fd98a !important; background:rgba(46,158,68,.12) !important; cursor:default; box-shadow:none !important;}
 .id-row input[type="text"], .id-block select{padding:8px 10px; border-radius:8px; border:1px solid #555; background:var(--obsidian); color:var(--text); font-family:inherit; font-size:14px;}
 .id-hint{font-size:12.5px; color:var(--muted); line-height:1.5; margin-top:8px;}
 .id-avatars{display:flex; flex-wrap:wrap; gap:10px;}
@@ -8438,6 +8444,11 @@ renderCosmetics();
    - Google / Facebook linking buttons render only when the cloud is
      configured and call the adapter's linkProvider; a provider the
      owner hasn't enabled yet answers with a friendly toast.
+     build27: an already-linked provider renders as a visible
+     "Linked ✓" chip on BOTH this section and the account panel,
+     driven by the adapter's one shared detection
+     (window.ZYRAX_LINKED); tapping the chip only toasts
+     "already linked" and never restarts the flow.
 
    Persistence (store.js): Backend.getProfile()/saveProfile() only.
    ===================================================================== */
@@ -8564,6 +8575,8 @@ var ID_STR = {
     statsLbl: "أرقامك", statGames: "معارك", statWins: "فوز", statRating: "التصنيف", statBest: "أعلى تصنيف",
     viewCard: "شوف بطاقتك", close: "إغلاق",
     linkLbl: "اربط حسابك", linkGoogle: "اربط بجوجل", linkFacebook: "اربط بفيسبوك",
+    linkedGoogle: "جوجل · مربوط ✓", linkedFacebook: "فيسبوك · مربوط ✓",
+    alreadyGoogle: "حسابك مربوط بجوجل بالفعل", alreadyFacebook: "حسابك مربوط بفيسبوك بالفعل",
     linkNote: "الربط بيخلي حسابك وتقدمك يفضلوا معاك على أي جهاز.",
     linkSoon: "الربط لسه ما اتفعّلش — هيتفتح قريب.", linkDone: "تمام — كمّل الخطوة في النافذة اللي اتفتحت.",
     linkFail: "ما نفعش الربط دلوقتي — جرب تاني بعد شوية.",
@@ -8592,6 +8605,8 @@ var ID_STR = {
     statsLbl: "Your numbers", statGames: "Battles", statWins: "Wins", statRating: "Rating", statBest: "Best rating",
     viewCard: "View your card", close: "Close",
     linkLbl: "Link your account", linkGoogle: "Link Google", linkFacebook: "Link Facebook",
+    linkedGoogle: "Google · Linked ✓", linkedFacebook: "Facebook · Linked ✓",
+    alreadyGoogle: "Already linked to Google", alreadyFacebook: "Already linked to Facebook",
     linkNote: "Linking keeps your account and progress with you on any device.",
     linkSoon: "Linking isn't enabled yet — it opens soon.", linkDone: "Okay — finish the step in the window that opened.",
     linkFail: "Linking didn't work just now — try again in a bit.",
@@ -9009,6 +9024,34 @@ function renderFrameShopExtras(grid) {
   });
 }
 
+/* ---------- build27: shared linked-provider detection ----------
+   ONE detection for both surfaces: the adapter computes it from
+   the SDK user (identities / app_metadata.providers) and publishes
+   it as window.ZYRAX_LINKED (and ZYRAX_CLOUD.linkedProviders).
+   Returns the provider array, or null when unknown — unknown keeps
+   the plain link buttons rather than inventing state. */
+function linkedProvidersShared() {
+  try {
+    if (window.ZYRAX_LINKED && typeof window.ZYRAX_LINKED.providers === "function") {
+      return window.ZYRAX_LINKED.providers();
+    }
+    if (window.ZYRAX_CLOUD && typeof window.ZYRAX_CLOUD.linkedProviders === "function") {
+      return window.ZYRAX_CLOUD.linkedProviders();
+    }
+  } catch (e) {}
+  return null;
+}
+function idProviderControl(provider) {
+  var isG = provider === "google";
+  var lp = linkedProvidersShared();
+  if (lp && lp.indexOf(provider) >= 0) {
+    return '<button type="button" class="btn small id-linkedchip" data-id-linked="' + provider + '">'
+      + (isG ? "G " : "f ") + esc(idT(isG ? "linkedGoogle" : "linkedFacebook")) + '</button>';
+  }
+  return '<button type="button" class="btn small" data-id-link="' + provider + '">'
+    + (isG ? "G " : "f ") + esc(idT(isG ? "linkGoogle" : "linkFacebook")) + '</button>';
+}
+
 /* ---------- the Profile section ---------- */
 function renderIdentity() {
   refreshFrameUnlocks();
@@ -9106,12 +9149,18 @@ function renderIdentity() {
         return '<option value="' + esc(c.id) + '"' + (p.showcaseCardId === c.id ? " selected" : "") + '>' + esc(typeof cardName === "function" ? cardName(c) : c.id) + '</option>';
       }).join("") + '</select></div>';
 
-  /* account linking (cloud-configured only) */
+  /* account linking (cloud-configured only). build27: a provider
+     that is already linked renders as a visible "Linked ✓" chip
+     (data-id-linked) instead of the fresh link button — build26's
+     panel hid its button and this block kept re-offering the link
+     (owner report). Linked state comes from the ONE shared
+     detection the adapter publishes (window.ZYRAX_LINKED /
+     ZYRAX_CLOUD.linkedProviders); unknown (null) keeps the plain
+     buttons, exactly as before. */
   var cloudOn = !!(window.ZYRAX_BACKEND && window.ZYRAX_BACKEND.url && window.ZYRAX_BACKEND.anonKey);
   if (cloudOn) {
     h += '<div class="id-block"><div class="id-lbl">' + esc(idT("linkLbl")) + '</div>'
-      + '<div class="id-row"><button type="button" class="btn small" data-id-link="google">G ' + esc(idT("linkGoogle")) + '</button>'
-      + '<button type="button" class="btn small" data-id-link="facebook">f ' + esc(idT("linkFacebook")) + '</button></div>'
+      + '<div class="id-row">' + idProviderControl("google") + idProviderControl("facebook") + '</div>'
       + '<p class="id-hint">' + esc(idT("linkNote")) + '</p></div>';
   }
 
@@ -9188,6 +9237,13 @@ if (profileBody) {
     }
     if (tg.closest("[data-id-removephoto]")) { setPhoto(null); return; }
     if (tg.closest("[data-id-mycard]")) { openMyCard(); return; }
+    /* build27: a linked chip NEVER restarts the OAuth flow — the
+       tap only confirms the already-linked state. */
+    var lc = tg.closest("[data-id-linked]");
+    if (lc) {
+      idToast(idT(lc.getAttribute("data-id-linked") === "facebook" ? "alreadyFacebook" : "alreadyGoogle"));
+      return;
+    }
     var lk = tg.closest("[data-id-link]");
     if (lk) { linkProvider(lk.getAttribute("data-id-link")); return; }
   });
@@ -15215,12 +15271,16 @@ if (typeof window !== "undefined" && window.document) {
        Owner report: the build14 Link buttons lived only inside the
        Profile section, where players never found them. The panel now
        renders them too — guest (below the email form, under an
-       "or link an account" divider), pending, and signed-in (per
-       provider, hidden once that provider is positively linked).
+       "or link an account" divider), pending, and signed-in.
        Mechanics are UNCHANGED: clicks delegate to identity.js's
        linkProvider (build14), which calls ZYRAX_CLOUD.linkProvider
        and owns the friendly toasts. Same cloud-configured gate as
-       identity.js's Profile-section block. */
+       identity.js's Profile-section block.
+       build27: build26 HID a provider's button once it was linked;
+       the owner read that as the link vanishing, so a linked
+       provider now renders as a visible "Linked ✓" chip instead
+       (apProviderControl below), on BOTH surfaces, driven by the
+       one shared detection (zyraxLinkedProviders). */
     function apCloudOn() {
       return !!(window.ZYRAX_BACKEND && window.ZYRAX_BACKEND.url && window.ZYRAX_BACKEND.anonKey);
     }
@@ -15242,17 +15302,43 @@ if (typeof window !== "undefined" && window.document) {
       } catch (e) {}
       return null;
     }
+    /* ---- build27: ONE shared linked-provider detection ------------
+       The account panel and identity.js's Profile section both read
+       linked state through this single helper (published as
+       window.ZYRAX_LINKED and on ZYRAX_CLOUD at boot) so the two
+       surfaces can never disagree about whether a provider is
+       linked. Returns the provider array, or null for "unknown". */
+    function zyraxLinkedProviders() { return apLinkedProviders(cloud.getUser()); }
+    window.ZYRAX_LINKED = {
+      providers: zyraxLinkedProviders,
+      isLinked: function (p) {
+        var l = zyraxLinkedProviders();
+        return !!l && l.indexOf(p) >= 0;
+      }
+    };
+    /* build27: a LINKED provider renders as a compact chip (mark +
+       ✓ + "Linked") that stays VISIBLE. Build26 hid the button,
+       which read as "the link vanished" (owner report), while the
+       Profile section kept offering a fresh link. The chip never
+       starts the OAuth flow — tapping it only reports the
+       already-linked state (see wireProviderButtons). */
+    function apProviderControl(provider, linked) {
+      var isG = provider === "google";
+      if (linked && linked.indexOf(provider) >= 0) {
+        return isG
+          ? '<button type="button" class="btn ap-provider ap-linkedchip ap-google" data-ap-linked="google"><span class="ap-picon">G</span>Google · Linked ✓ · جوجل · مربوط ✓</button>'
+          : '<button type="button" class="btn ap-provider ap-linkedchip ap-facebook" data-ap-linked="facebook"><span class="ap-picon">f</span>Facebook · Linked ✓ · فيسبوك · مربوط ✓</button>';
+      }
+      return isG
+        ? '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>Link Google · اربط بجوجل</button>'
+        : '<button type="button" class="btn ap-provider ap-facebook" data-ap-link="facebook"><span class="ap-picon">f</span>Link Facebook · اربط بفيسبوك</button>';
+    }
     function apProvidersHTML(state) {
       if (!apCloudOn()) return "";
-      var linked = state === "signedin" ? apLinkedProviders(cloud.getUser()) : null;
-      var btns = "";
-      if (!linked || linked.indexOf("google") < 0) {
-        btns += '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>Link Google · اربط بجوجل</button>';
-      }
-      if (!linked || linked.indexOf("facebook") < 0) {
-        btns += '<button type="button" class="btn ap-provider ap-facebook" data-ap-link="facebook"><span class="ap-picon">f</span>Link Facebook · اربط بفيسبوك</button>';
-      }
-      if (!btns) return "";
+      /* build27: detection now runs in EVERY state (was signed-in
+         only) — a pending user who linked Google sees the chip too. */
+      var linked = apLinkedProviders(cloud.getUser());
+      var btns = apProviderControl("google", linked) + apProviderControl("facebook", linked);
       var divider = state === "signedin" ? "" :
         '<div class="ap-divider">or link an account · أو اربط حسابك</div>';
       return divider + '<div class="ap-providers">' + btns + '</div>';
@@ -15270,6 +15356,17 @@ if (typeof window !== "undefined" && window.document) {
               if (r && r.error) panelStatus("⚠ Linking isn't enabled yet — it opens soon. · الربط لسه ما اتفعّلش — هيتفتح قريب.");
             });
           }
+        });
+      });
+      /* build27: linked chips NEVER start the flow — a tap only
+         confirms the already-linked state in the status line. */
+      var chips = panel.querySelectorAll("[data-ap-linked]");
+      Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener("click", function () {
+          var provider = chip.getAttribute("data-ap-linked");
+          panelStatus(provider === "facebook"
+            ? "✓ Already linked to Facebook · حسابك مربوط بفيسبوك بالفعل"
+            : "✓ Already linked to Google · حسابك مربوط بجوجل بالفعل");
         });
       });
     }
@@ -15301,13 +15398,13 @@ if (typeof window !== "undefined" && window.document) {
         key += "|" + (usr && usr.id ? usr.id : "") +
                "|" + (usr && usr.email ? usr.email : "") +
                "|" + (prof && prof.display_name ? prof.display_name : "");
-        /* build26: the signed-in view hides a provider button once
-           that provider is linked — an identities change must
-           re-render even when id/email/name are unchanged. */
-        if (state === "signedin") {
-          var lp = apLinkedProviders(usr);
-          key += "|" + (lp ? lp.slice().sort().join(",") : "?");
-        }
+        /* build26/27: the account views render a provider as a
+           linked chip once that provider is linked — an identities
+           change must re-render even when id/email/name are
+           unchanged. (build26 keyed signed-in only; build27's
+           chips also render in the pending view.) */
+        var lp = apLinkedProviders(usr);
+        key += "|" + (lp ? lp.slice().sort().join(",") : "?");
       }
       if (!force && key === panelRenderKey) return;
       panelRenderKey = key;
@@ -15490,12 +15587,31 @@ if (typeof window !== "undefined" && window.document) {
     /* build24: keep the chip, the published cloud globals and the
        (possibly open) panel in step with every auth change — a
        confirmation landing in another tab flips an open panel from
-       the pending view to the profile view live, no reload. */
+       the pending view to the profile view live, no reload.
+       build27: the Profile section's link block follows the same
+       shared detection — re-render it when the user or their linked
+       providers actually change (a completed provider link returns
+       via a full-page redirect + fresh boot, but an in-page auth
+       event lands here too). Signature-keyed so unrelated auth
+       events (token refreshes) don't churn the section. */
     if (typeof cloud.onAuthChange === "function") {
+      var idRenderSig = null;
       cloud.onAuthChange(function () {
         renderIdentity();
         syncCloudGlobals();
         if (panel) renderPanel(false);
+        var usrNow = cloud.getUser();
+        var lpNow = apLinkedProviders(usrNow);
+        var sig = (usrNow && usrNow.id ? usrNow.id : "") + "|" +
+          (lpNow ? lpNow.slice().sort().join(",") : "?");
+        if (sig !== idRenderSig) {
+          idRenderSig = sig;
+          try {
+            if (window.ZYRAX_IDENTITY && typeof window.ZYRAX_IDENTITY.render === "function") {
+              window.ZYRAX_IDENTITY.render();
+            }
+          } catch (e) {}
+        }
       });
     }
 
@@ -15517,6 +15633,9 @@ if (typeof window !== "undefined" && window.document) {
           });
         },
         linkProvider: function (provider) { return cloud.linkProvider(provider); },
+        /* build27: the shared linked-provider detection, for
+           identity.js (also published as window.ZYRAX_LINKED). */
+        linkedProviders: zyraxLinkedProviders,
         /* build15: payments + social pass-throughs for payments.js /
            social.js (the adapter instance is also on .cloud). */
         getAccessToken: function () { return cloud.getAccessToken(); },
