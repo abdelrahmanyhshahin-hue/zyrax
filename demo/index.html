@@ -1271,7 +1271,7 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
   border: 1px solid #3a2f1c; border-radius: 12px; overflow: hidden;
   background: radial-gradient(ellipse at 50% 40%, #171008, #070503 75%);
 }
-#battle3dMount canvas { display: block; width: 100%; height: 100%; }
+#battle3dMount canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 #battle3dMount .b3dloading {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   color: #c9a227; font-size: 14.5px; letter-spacing: 2px; text-align: center; padding: 0 16px;
@@ -1506,7 +1506,7 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
         </div>
         <div id="battle3d" style="display:none;">
           <div id="battle3dMount"></div>
-          <div class="b3dhint" data-i18n="b3dHint">مشهد ثلاثي الأبعاد — وحداتك هي رسومات الكروت نفسها. اللعب نفسه من إيدك والأزرار تحت.</div>
+          <div class="b3dhint" data-i18n="b3dHint">معركة ثلاثية الأبعاد كاملة — اختر كارتًا ثم اضغط على مسار مضيء في المشهد لإنزاله. التعويذات والقتال يحدثان هنا.</div>
         </div>
         <div class="sideinfo">
           <div class="corebox"><div class="corehp" id="foeCore">20</div>
@@ -3497,7 +3497,7 @@ var I18N = {
     trainNote: "التدريب ضد خصم ذكاء اصطناعي بتشكيلة منافس عشوائية. الفوز: +١٠ شظايا. أول فوز في اليوم يديك باك إضافي.",
     manaLbl: "مانا", endTurn: "إنهاء الدور والهجوم", concede: "انسحاب",
     viewLbl: "العرض",
-    b3dHint: "مشهد ثلاثي الأبعاد — وحداتك هي رسومات الكروت نفسها. اللعب نفسه من إيدك والأزرار تحت.",
+    b3dHint: "معركة ثلاثية الأبعاد كاملة — اختر كارتًا ثم اضغط على مسار مضيء في المشهد لإنزاله. التعويذات والقتال يحدثان هنا.",
     b3dLoading: "بنجهّز ساحة الـ3D…",
     b3dFailed: "الـ3D مش متاح على الجهاز ده — كمّلنا بالعرض العادي.",
     rematch: "مباراة أخرى", closeBattle: "إغلاق", vsLabel: "ساحة المعركة",
@@ -3628,7 +3628,7 @@ var I18N = {
     trainNote: "Training pits you against an AI piloting a random rival deck. Win: +10 shards. Your first win each day earns a bonus pack.",
     manaLbl: "Mana", endTurn: "End Turn & Attack", concede: "Concede",
     viewLbl: "View",
-    b3dHint: "3D scene — your units are the cards' own art. You still play from your hand and the buttons below.",
+    b3dHint: "Full 3D battle — select a card, then tap a glowing lane in the scene to place it. Spells and combat play out here.",
     b3dLoading: "Preparing the 3D arena…",
     b3dFailed: "3D isn't available on this device — staying with the classic board.",
     rematch: "Play Again", closeBattle: "Close", vsLabel: "The Battlefield",
@@ -4669,21 +4669,57 @@ function onHandClick(e){
     renderBattle(); finishIfOver();
   }
 }
-function onMyLaneClick(e){
-  if (!B || B.busy || B.st.over || B.st.turn !== 0 || B.selected < 0) return;
-  var el = e.target.closest ? e.target.closest("[data-lane]") : null;
-  if (!el) return;
-  var lane = parseInt(el.getAttribute("data-lane"), 10);
+/* build22: the lane-play body lives in ONE place so the 2D board and
+   the 3D view's lane taps run the IDENTICAL play path (same guards,
+   same engine call, same SFX + quest tracking). */
+function playSelectedToLane(lane){
+  if (!B || B.busy || B.st.over || B.st.turn !== 0 || B.selected < 0) return false;
   var idx = B.selected;
   B.selected = -1;
   var playedCard = B.st.byId[B.st.players[0].hand[idx]]; /* Track A: capture before the play */
+  var ok = false;
   if (playCard(B.st, 0, idx, {lane: lane})) {
+    ok = true;
     B.played++; SFX.play("card_play");
     if (window.ZYRAX_QUESTS) ZYRAX_QUESTS.track("play_card", { card: playedCard }); /* Track A */
   }
   else SFX.play("error");
   renderBattle(); finishIfOver();
+  return ok;
 }
+function onMyLaneClick(e){
+  var el = e.target.closest ? e.target.closest("[data-lane]") : null;
+  if (!el) return;
+  playSelectedToLane(parseInt(el.getAttribute("data-lane"), 10));
+}
+/* build22: input bridge for the 3D battle view. The 3D module NEVER
+   calls engine functions itself — a lane tap in the scene routes
+   through playSelectedToLane above, exactly like a 2D lane click.
+   selection() mirrors what renderBattle() computes for its lane
+   highlighting (needsLane + empty lanes), so the 3D glow and the 2D
+   board always agree on what is legal. */
+window.ZYRAX_BATTLE_INPUT = {
+  selection: function(){
+    var out = { active: false, needsLane: false, cardId: null, legal: [false, false, false] };
+    if (!B || B.busy || B.st.over || B.st.turn !== 0 || B.selected < 0) return out;
+    var me = B.st.players[0];
+    var sc = B.st.byId[me.hand[B.selected]];
+    if (!sc) return out;
+    out.active = true;
+    out.cardId = sc.id;
+    out.needsLane = sc.type === "beast" || sc.type === "champion" || sc.id === "cosmic-forge";
+    if (out.needsLane) {
+      for (var lane = 0; lane < 3; lane++) out.legal[lane] = !me.lanes[lane];
+    }
+    return out;
+  },
+  playLane: function(lane){ return playSelectedToLane(lane); },
+  cancelSelection: function(){
+    if (!B || B.selected < 0) return;
+    B.selected = -1;
+    renderBattle();
+  }
+};
 
 /* ================= arena ================= */
 function renderRivals(){
@@ -11285,15 +11321,27 @@ window.ZYRAX_SOCIAL = {
    drift inside the art — and the signature DESCENT: a ring + pillar
    of element light ignites and the portrait drops from the sky.
 
-   SCOPING (deliberate): this module replaces ONLY the board. The
-   hand, mana, End Turn / Concede buttons, hint bar, result box and
-   battle log stay exactly as they are and keep driving the battle —
-   the player plays the real game through the classic controls while
-   the 3D scene renders the same battle. This module is a pure
-   OBSERVER: app.js calls ZYRAX_BATTLE3D.sync(B) at the end of every
-   renderBattle() (the same state change that drives the 2D flashes
-   and the SFX diff), and the module diffs unit/core snapshots + the
-   battle log into animations. It never writes game state.
+   SCOPING: this module replaces ONLY the board. The hand, mana,
+   End Turn / Concede buttons, hint bar, result box and battle log
+   stay exactly as they are. OBSERVER: app.js calls
+   ZYRAX_BATTLE3D.sync(B) at the end of every renderBattle() (the
+   same state change that drives the 2D flashes and the SFX diff),
+   and the module diffs unit/core snapshots + the battle log into
+   animations. It never writes game state.
+
+   build22 — FULL 3D PLAY (owner spec): the board is now INPUT too.
+   With a card selected in the hand, tapping a glowing lane in the
+   scene plays the card there. The module contains no game logic of
+   its own: lane taps route through app.js's ZYRAX_BATTLE_INPUT
+   bridge, which runs the IDENTICAL play path a 2D lane click uses
+   (same guards, same engine call, same sounds/quests). Legality
+   comes from the bridge's selection() snapshot — the same data
+   renderBattle() uses to mark 2D lanes targetable — so the 3D glow
+   and the 2D board can never disagree. The two Cores are now
+   CASTLES (blue = player, red = enemy) with always-visible HP bars
+   and progressive damage (smoke, then fire + scorch), spells fire
+   element projectiles with impact bursts, and floating damage
+   numbers make the whole battle readable without the 2D log.
 
    LOADING: Three.js is NOT in the game bundle. It ships as a separate
    repo file (demo/vendor/three.module.js in the published layout;
@@ -11422,6 +11470,7 @@ window.ZYRAX_BATTLE3D = (function () {
   var mirror = null;            /* our diff mirror of the battle state */
   var animQueue = [];           /* queued lunge / spell animations */
   var queueBusy = false;
+  var spellFxCount = 0;         /* build22: casts that fired the spell-FX hook */
 
   /* ================= DOM ================= */
   var areaEl = document.getElementById("battleArea");
@@ -11574,7 +11623,11 @@ window.ZYRAX_BATTLE3D = (function () {
     S = { renderer: renderer, scene: scene, camera: camera,
           tweens: [], fx: [], units: {}, shake: 0, time: 0,
           cores: {}, camPos: new T.Vector3(0, 10.6, 16.4),
-          camLook: new T.Vector3(0, 0.7, -0.6), clock: null };
+          camLook: new T.Vector3(0, 0.7, -0.6), clock: null,
+          /* build22: lane picking + spell FX bookkeeping */
+          raycaster: new T.Raycaster(), pickMeshes: [], laneGlow: [],
+          hoverLane: -1, glowLegal: [false, false, false], glowActive: false,
+          glowErrLane: -1, glowErrUntil: 0, floaters: [] };
     camera.position.copy(S.camPos);
 
     scene.add(new T.HemisphereLight(0x8a7a5f, 0x1a120a, 1.0));
@@ -11601,7 +11654,19 @@ window.ZYRAX_BATTLE3D = (function () {
       plinth: new T.CylinderGeometry(1.02, 1.18, 0.14, 24),
       ring: new T.RingGeometry(0.99, 1.14, 32),
       shadow: new T.PlaneGeometry(2.3, 2.3),
-      spellPlane: new T.PlaneGeometry(1.7, 2.55)
+      spellPlane: new T.PlaneGeometry(1.7, 2.55),
+      /* build22: castles + lane picking (all shared, never disposed) */
+      castleBase: new T.CylinderGeometry(2.7, 3.1, 0.55, 8),
+      keep: new T.BoxGeometry(2.3, 2.7, 1.9),
+      tower: new T.CylinderGeometry(0.58, 0.7, 3.1, 8),
+      roof: new T.ConeGeometry(0.92, 1.15, 8),
+      wall: new T.BoxGeometry(1.5, 1.5, 0.55),
+      merlon: new T.BoxGeometry(0.42, 0.42, 0.3),
+      gate: new T.BoxGeometry(1.05, 1.5, 0.14),
+      banner: new T.PlaneGeometry(0.62, 1.25),
+      pickBox: new T.BoxGeometry(3.05, 0.5, 7.2),
+      glowPlane: new T.PlaneGeometry(3.05, 7.2),
+      projBall: new T.SphereGeometry(0.21, 10, 8)
     };
     /* soft radial sprite (shadow blob + aura glow share the texture) */
     var rc = document.createElement("canvas"); rc.width = rc.height = 128;
@@ -11615,8 +11680,9 @@ window.ZYRAX_BATTLE3D = (function () {
 
     buildArena();
     buildEmbers();
-    S.cores[0] = makeCore(0);
-    S.cores[1] = makeCore(1);
+    S.cores[0] = makeCastle(0);
+    S.cores[1] = makeCastle(1);
+    buildPicking();
 
     mountEl.appendChild(renderer.domElement);
     S.clock = new T.Clock();
@@ -11714,23 +11780,165 @@ window.ZYRAX_BATTLE3D = (function () {
     }));
     S.scene.add(S.embers);
   }
-  function makeCore(side) {
+  /* ================= castles (build22) ============================
+     Each Core is a small castle built from shared primitives in the
+     game's dark-fantasy palette: a stone base, a keep with
+     battlements, two roofed towers, walls, a gate and hanging
+     banners — BLUE for the player, RED for the enemy — with the
+     build16 Core crystal still floating above the keep (its
+     surge/ring animation contract is unchanged). Above the castle
+     floats an always-visible HP bar (canvas sprite: fill + "n / m")
+     whose colour shifts green → amber → red as HP falls, and the
+     castle itself shows progressive damage: smoke at ≤66% HP, then
+     fire + scorched banners/roofs at ≤33%. */
+  var CASTLE_ACCENT = [0x3a8fe8, 0xe8483a];   /* blue = player, red = enemy */
+  function makeCastle(side) {
     var grp = new T.Group();
-    var col = side === 0 ? 0x37b6ff : 0xff5147;
-    var ped = new T.Mesh(new T.CylinderGeometry(1.15, 1.5, 0.9, 8), S.stoneMat);
-    ped.position.y = 0.45; ped.castShadow = true; grp.add(ped);
+    var col = CASTLE_ACCENT[side];
+    var accentMat = new T.MeshStandardMaterial({ color: col, roughness: .55,
+      metalness: .15, emissive: col, emissiveIntensity: .22 });
+    var bannerMat = new T.MeshStandardMaterial({ color: col, roughness: .8,
+      metalness: 0, side: T.DoubleSide, emissive: col, emissiveIntensity: .12 });
+    var banners = [];
+
+    var base = new T.Mesh(S.geo.castleBase, S.stoneMat);
+    base.position.y = 0.27; base.castShadow = true; base.receiveShadow = true; grp.add(base);
+
+    /* keep at the back, gate facing the board (built facing -z;
+       the enemy group is rotated PI so its gate faces +z) */
+    var keep = new T.Mesh(S.geo.keep, S.stoneMat);
+    keep.position.set(0, 1.85, 0.75); keep.castShadow = true; grp.add(keep);
+    for (var mi = 0; mi < 5; mi++) {
+      var mer = new T.Mesh(S.geo.merlon, S.stoneDark);
+      mer.position.set(-1.05 + mi * 0.52, 3.4, 0.05); grp.add(mer);
+    }
+    /* side walls from the keep toward the gate line */
+    [-1, 1].forEach(function (s) {
+      var wall = new T.Mesh(S.geo.wall, S.stoneMat);
+      wall.position.set(s * 1.62, 1.05, -0.35); wall.castShadow = true; grp.add(wall);
+      var wmer = new T.Mesh(S.geo.merlon, S.stoneDark);
+      wmer.position.set(s * 1.62, 2.0, -0.35); grp.add(wmer);
+    });
+    /* twin towers with side-coloured roofs + banners */
+    [-1, 1].forEach(function (s) {
+      var tw = new T.Mesh(S.geo.tower, S.stoneMat);
+      tw.position.set(s * 1.62, 1.85, -1.05); tw.castShadow = true; grp.add(tw);
+      var roof = new T.Mesh(S.geo.roof, accentMat);
+      roof.position.set(s * 1.62, 3.95, -1.05); roof.castShadow = true; grp.add(roof);
+      var pole = new T.Mesh(S.geo.merlon, S.goldMat);
+      pole.scale.set(0.35, 1.6, 0.35); pole.position.set(s * 1.62, 4.75, -1.05); grp.add(pole);
+      var ban = new T.Mesh(S.geo.banner, bannerMat);
+      ban.position.set(s * 1.62, 2.85, -0.32);
+      grp.add(ban); banners.push(ban);
+    });
+    /* gate: a dark arch with gold trim, facing the board */
+    var gate = new T.Mesh(S.geo.gate, S.stoneDark);
+    gate.position.set(0, 0.95, -0.22); grp.add(gate);
+    var trim = new T.Mesh(new T.BoxGeometry(1.3, 1.75, 0.06), S.goldMat);
+    trim.position.set(0, 1.0, -0.27); grp.add(trim);
+    gate.position.z = -0.31;
+
+    /* the Core crystal still crowns the keep */
     var cryMat = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.5,
       roughness: .15, metalness: .1, flatShading: true });
-    var cry = new T.Mesh(new T.OctahedronGeometry(0.95, 0), cryMat);
-    cry.position.y = 2.15; cry.castShadow = true; grp.add(cry);
-    var light = new T.PointLight(col, 60, 17, 1.9);
-    light.position.y = 2.3; grp.add(light);
-    var ringM = new T.Mesh(new T.TorusGeometry(1.35, .06, 8, 40), S.goldMat);
-    ringM.rotation.x = Math.PI / 2; ringM.position.y = 2.15; grp.add(ringM);
+    var cry = new T.Mesh(new T.OctahedronGeometry(0.8, 0), cryMat);
+    cry.position.set(0, 4.35, 0.75); cry.castShadow = true; grp.add(cry);
+    var ringM = new T.Mesh(new T.TorusGeometry(1.1, .05, 8, 40), S.goldMat);
+    ringM.rotation.x = Math.PI / 2; ringM.position.set(0, 4.35, 0.75); grp.add(ringM);
+    var light = new T.PointLight(col, 60, 18, 1.9);
+    light.position.set(0, 3.4, 0); grp.add(light);
+
+    /* damage columns: smoke (grey, slow) + fire (orange, additive),
+       created hidden and toggled by setCastleDamage */
+    var smoke = makePuffColumn(26, 0x8a8378, .34, false);
+    smoke.points.position.set(1.62, 3.6, -1.05); smoke.points.visible = false; grp.add(smoke.points);
+    var fire = makePuffColumn(18, 0xff7a26, .3, true);
+    fire.points.position.set(0, 3.35, 0.75); fire.points.visible = false; grp.add(fire.points);
+
+    /* the HP bar sprite floats above everything */
+    var bar = makeCoreBar();
+    bar.spr.position.set(0, 6.0, 0.4); grp.add(bar.spr);
+
+    grp.scale.setScalar(0.82);   /* fits the arena without crowding the lanes */
     grp.position.set(0, 0, CORE_Z[side]);
-    grp.userData = { cry: cry, cryMat: cryMat, light: light, ring: ringM, hp: 20, side: side };
+    if (side === 1) grp.rotation.y = Math.PI;
+    grp.userData = { cry: cry, cryMat: cryMat, light: light, ring: ringM,
+      hp: 20, maxHp: 20, side: side, accent: col,
+      bar: bar, banners: banners, smoke: smoke, fire: fire,
+      accentMat: accentMat, bannerMat: bannerMat, dmgLevel: 0 };
     S.scene.add(grp);
+    drawCoreBar(grp.userData);
     return grp;
+  }
+  /* A tiny rising-particle column (smoke or fire) with per-particle
+     seeds; stepped in the main loop only while visible. */
+  function makePuffColumn(n, color, size, additive) {
+    var pos = new Float32Array(n * 3), seed = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      pos[i * 3] = ((i * 37) % 10 - 5) * 0.09;
+      pos[i * 3 + 1] = (i % 7) * 0.42;
+      pos[i * 3 + 2] = ((i * 53) % 10 - 5) * 0.09;
+      seed[i] = (i * 29.7) % 10;
+    }
+    var geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+    var pts = new T.Points(geo, new T.PointsMaterial({ color: color, size: size,
+      transparent: true, opacity: additive ? .85 : .5, depthWrite: false,
+      blending: additive ? T.AdditiveBlending : T.NormalBlending }));
+    return { points: pts, seed: seed, base: pos.slice() };
+  }
+  function stepPuff(col, t, rise) {
+    var arr = col.points.geometry.attributes.position.array;
+    for (var i = 0; i < col.seed.length; i++) {
+      var ph = (t * rise + col.seed[i]) % 3;
+      arr[i * 3 + 1] = col.base[i * 3 + 1] * 0.3 + ph;
+      arr[i * 3] = col.base[i * 3] + Math.sin(t * 1.3 + col.seed[i] * 2) * 0.14 * (0.4 + ph * 0.3);
+    }
+    col.points.geometry.attributes.position.needsUpdate = true;
+  }
+  function makeCoreBar() {
+    var cv = document.createElement("canvas"); cv.width = 512; cv.height = 128;
+    var tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace;
+    var spr = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+    spr.scale.set(3.1, 0.78, 1);
+    return { spr: spr, cv: cv, tex: tex };
+  }
+  function coreFrac(ud) { return Math.max(0, Math.min(1, ud.hp / Math.max(ud.maxHp, 1))); }
+  function drawCoreBar(ud) {
+    var c = ud.bar.cv.getContext("2d");
+    var frac = coreFrac(ud);
+    c.clearRect(0, 0, 512, 128);
+    c.fillStyle = "rgba(8,6,4,.8)";
+    c.beginPath(); c.roundRect(4, 4, 504, 120, 22); c.fill();
+    c.lineWidth = 5;
+    c.strokeStyle = "#" + new T.Color(ud.accent).getHexString();
+    c.beginPath(); c.roundRect(4, 4, 504, 120, 22); c.stroke();
+    /* fill */
+    var colr = frac > 0.5 ? "#58c472" : (frac > 0.25 ? "#ffb02e" : "#ff5147");
+    c.fillStyle = "rgba(255,255,255,.14)"; c.fillRect(26, 66, 460, 34);
+    c.fillStyle = colr;
+    if (frac > 0) c.fillRect(26, 66, 460 * frac, 34);
+    /* numbers */
+    c.textAlign = "center";
+    c.fillStyle = "#f6efdd";
+    c.font = "800 44px 'Segoe UI', sans-serif";
+    c.fillText("♥ " + Math.max(0, Math.ceil(ud.hp)) + " / " + ud.maxHp, 256, 52);
+    ud.bar.tex.needsUpdate = true;
+  }
+  /* Progressive castle damage from the HP fraction:
+     level 0 intact (>66%) · 1 smoke (≤66%) · 2 smoke + fire +
+     scorched colours (≤33%). Called whenever a Core's HP changes. */
+  function setCastleDamage(ud) {
+    var frac = coreFrac(ud);
+    var lvl = frac > 0.66 ? 0 : (frac > 0.33 ? 1 : 2);
+    if (lvl === ud.dmgLevel && ud._dmgInit) return;
+    ud._dmgInit = true;
+    ud.dmgLevel = lvl;
+    ud.smoke.points.visible = lvl >= 1;
+    ud.fire.points.visible = lvl >= 2;
+    var dark = lvl === 0 ? 1 : (lvl === 1 ? 0.72 : 0.45);
+    ud.accentMat.color.setHex(ud.accent).multiplyScalar(dark);
+    ud.bannerMat.color.setHex(ud.accent).multiplyScalar(dark);
   }
 
   /* ================= particle FX (from the prototype) ============ */
@@ -12122,6 +12330,96 @@ window.ZYRAX_BATTLE3D = (function () {
     }});
   }
 
+  /* ================= floating damage numbers (build22) ==========
+     A canvas sprite with "-N" / "+N" that rises and fades — the
+     battle phase is readable in the scene alone, no 2D log needed. */
+  function floatText(pos, text, colorCss, big) {
+    if (S.floaters.length > 14) return;
+    var cv = document.createElement("canvas"); cv.width = 256; cv.height = 128;
+    var c = cv.getContext("2d");
+    c.textAlign = "center";
+    c.font = "800 " + (big ? 74 : 62) + "px 'Segoe UI', sans-serif";
+    c.lineWidth = 10; c.strokeStyle = "rgba(5,3,2,.85)";
+    c.strokeText(text, 128, 84);
+    c.fillStyle = colorCss; c.fillText(text, 128, 84);
+    var tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace;
+    var spr = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+    var sc = big ? 2.5 : 1.7;
+    spr.scale.set(sc, sc / 2, 1);
+    spr.position.set(pos.x + (Math.random() - .5) * .5, pos.y, pos.z);
+    S.scene.add(spr);
+    S.floaters.push({ spr: spr, tex: tex, life: 0, y0: pos.y });
+  }
+
+  /* ================= spell projectiles (build22) ==================
+     A cast spell fires an element-coloured bolt from the caster's
+     castle crystal to its target, arcing over the board, and bursts
+     on impact. Board-wide spells strike EVERY enemy unit; targeted
+     spells strike the first living enemy unit (or the enemy castle
+     when the board is empty). The apparition still rises as well. */
+  function projectile(fromPos, toPos, colorHex, done) {
+    var col = new T.Color(colorHex);
+    var ball = new T.Mesh(S.geo.projBall, new T.MeshBasicMaterial({
+      color: col, transparent: true, opacity: .95,
+      blending: T.AdditiveBlending, depthWrite: false }));
+    var halo = new T.Mesh(S.geo.auraPlane, new T.MeshBasicMaterial({
+      map: S.radialTex, color: col, transparent: true, opacity: .6,
+      blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
+    halo.scale.setScalar(.55);
+    ball.add(halo);
+    ball.position.copy(fromPos);
+    S.scene.add(ball);
+    var peak = 2.4 + Math.random() * .8;
+    tween(.48, function (k) {
+      ball.position.lerpVectors(fromPos, toPos, k);
+      ball.position.y += Math.sin(k * Math.PI) * peak;
+    }, { ease: "inout", done: function () {
+      S.scene.remove(ball);
+      ball.material.dispose(); halo.material.dispose();
+      burst(new T.Vector3(toPos.x, toPos.y + .4, toPos.z),
+        { color: colorHex, n: 22, speed: 3, up: 2.4, size: .16, ttl: .55 });
+      if (done) done();
+    }});
+  }
+  function livingUnitsOf(side) {
+    return Object.keys(S.units).map(function (k) { return S.units[k]; })
+      .filter(function (r) { return r.side === side && r.alive && r.state !== "dead"; });
+  }
+  /* Board-wide spells by id (their engine text hits every unit on a
+     side — or both sides for Bone Nova). */
+  var BOARD_WIDE = { "meteor-strike": "foe", "arcane-barrage": "foe",
+                     "time-lock": "foe", "bone-nova": "all" };
+  function spellCastFx(card, casterSide) {
+    spellFxCount++;
+    if (!S) return;
+    var accent = accentOf(card);
+    /* bolts leave from the caster's own castle crystal */
+    var from = new T.Vector3();
+    S.cores[casterSide].userData.cry.getWorldPosition(from);
+    var foeSide = 1 - casterSide;
+    var scope = BOARD_WIDE[card.id];
+    var targets = [];
+    if (scope === "all") {
+      targets = livingUnitsOf(0).concat(livingUnitsOf(1));
+    } else if (scope === "foe") {
+      targets = livingUnitsOf(foeSide);
+    }
+    if (targets.length) {
+      /* the apparition rises over the enemy board centre, as before */
+      spellFx(card, new T.Vector3(0, 0, SLOT_Z[foeSide]));
+      targets.slice(0, 4).forEach(function (rec, i) {
+        var tp = rec.group.position.clone(); tp.y = 1.4;
+        setTimeout(function () { if (S) projectile(from, tp, accent, null); }, i * 110);
+      });
+    } else {
+      /* no unit target: the bolt strikes the enemy castle and the
+         apparition rises over it */
+      var cp = S.cores[foeSide].position.clone(); cp.y = 2.6;
+      spellFx(card, new T.Vector3(0, 0, CORE_Z[foeSide] + (foeSide === 0 ? -2.8 : 2.8)));
+      projectile(from, cp, accent, null);
+    }
+  }
+
   /* ================= animation queue ============================== */
   function enqueue(fn) {
     if (animQueue.length > 10) animQueue.length = 0;   /* stale lunges are dropped, never the state */
@@ -12150,6 +12448,8 @@ window.ZYRAX_BATTLE3D = (function () {
       });
     });
     return { units: units, core: [st.players[0].core, st.players[1].core],
+             coreMax: [st.players[0].maxCore || st.players[0].core,
+                       st.players[1].maxCore || st.players[1].core],
              over: !!st.over, winner: st.winner };
   }
   function clearSceneUnits() {
@@ -12170,8 +12470,14 @@ window.ZYRAX_BATTLE3D = (function () {
       makeUnit(uid, su.side, su.lane, st.byId[su.cardId], su);
       mirror.units[uid] = su;
     });
-    S.cores[0].userData.hp = snap.core[0];
-    S.cores[1].userData.hp = snap.core[1];
+    [0, 1].forEach(function (side) {
+      var ud = S.cores[side].userData;
+      ud.hp = snap.core[side];
+      ud.maxHp = snap.coreMax[side];
+      drawCoreBar(ud);
+      setCastleDamage(ud);
+    });
+    updatePickState();
   }
   function nameToRec(name, preferSide) {
     var best = null;
@@ -12206,21 +12512,19 @@ window.ZYRAX_BATTLE3D = (function () {
         var card = cardByName(st, m[2]);
         if (!card) continue;
         var side = (m[1] === st.players[0].name_en) ? 0 : 1;
-        if (card.type === "spell" || card.type === "relic") {
+        if (card.type === "spell") {
+          /* build22: a cast fires element projectiles + impact bursts
+             (spellCastFx), with the apparition rising as before */
           (function (cd, sd) {
             enqueue(function (done) {
-              var foe = 1 - sd;
-              var target;
-              if (cd.type === "relic") {
-                target = new T.Vector3(0, 0, CORE_Z[sd] + (sd === 0 ? -2.8 : 2.8));
-              } else {
-                var foeUnits = Object.keys(S.units).map(function (k) { return S.units[k]; })
-                  .filter(function (r) { return r.side === foe && r.alive && r.state !== "dead"; });
-                target = foeUnits.length
-                  ? new T.Vector3(0, 0, SLOT_Z[foe])
-                  : new T.Vector3(0, 0, CORE_Z[foe] + (foe === 0 ? -2.8 : 2.8));
-              }
-              spellFx(cd, target);
+              spellCastFx(cd, sd);
+              setTimeout(done, 550);
+            });
+          })(card, side);
+        } else if (card.type === "relic") {
+          (function (cd, sd) {
+            enqueue(function (done) {
+              spellFx(cd, new T.Vector3(0, 0, CORE_Z[sd] + (sd === 0 ? -2.8 : 2.8)));
               setTimeout(done, 500);
             });
           })(card, side);
@@ -12308,8 +12612,13 @@ window.ZYRAX_BATTLE3D = (function () {
           knockback(rec);
           burst(new T.Vector3(rec.group.position.x, rec.group.position.y + 1.3, rec.group.position.z),
             { color: accentOf(rec.card), n: 10, speed: 1.8, up: 1.2, size: .11, ttl: .4 });
+          /* build22: floating damage number at the unit */
+          floatText(new T.Vector3(rec.group.position.x, rec.group.position.y + 3.6, rec.group.position.z),
+            "-" + (old.hp - su.hp), "#ff7a5e", false);
         } else if (su.hp > old.hp) {
           flashUnit(rec, 0x7dff8a);
+          floatText(new T.Vector3(rec.group.position.x, rec.group.position.y + 3.6, rec.group.position.z),
+            "+" + (su.hp - old.hp), "#7ee787", false);
         }
         if (su.hp !== old.hp || su.atk !== old.atk || su.maxHp !== old.maxHp) {
           rec.hp = su.hp; rec.maxHp = su.maxHp; rec.atk = su.atk;
@@ -12318,13 +12627,29 @@ window.ZYRAX_BATTLE3D = (function () {
       }
       mu[uid] = su;
     });
-    /* cores */
+    /* cores: FX + HP bar + castle damage state + big damage number */
     [0, 1].forEach(function (side) {
-      if (snap.core[side] < mirror.core[side]) coreHitFx(side, false);
-      else if (snap.core[side] > mirror.core[side]) coreHitFx(side, true);
-      S.cores[side].userData.hp = snap.core[side];
+      var ud = S.cores[side].userData;
+      var changed = snap.core[side] !== mirror.core[side] || snap.coreMax[side] !== ud.maxHp;
+      if (snap.core[side] < mirror.core[side]) {
+        coreHitFx(side, false);
+        floatText(new T.Vector3(0, 5.9, CORE_Z[side]),
+          "-" + (mirror.core[side] - snap.core[side]), "#ff6a5e", true);
+      } else if (snap.core[side] > mirror.core[side]) {
+        coreHitFx(side, true);
+        floatText(new T.Vector3(0, 5.9, CORE_Z[side]),
+          "+" + (snap.core[side] - mirror.core[side]), "#7ee787", true);
+      }
+      if (changed) {
+        ud.hp = snap.core[side];
+        ud.maxHp = snap.coreMax[side];
+        drawCoreBar(ud);
+        setCastleDamage(ud);
+      }
     });
     mirror.core = snap.core;
+    /* build22: keep the lane glow in step with the hand selection */
+    updatePickState();
     if (snap.over && !mirror.over) {
       mirror.over = true;
       victoryFx(snap.winner === 0 ? 0 : 1);
@@ -12402,9 +12727,44 @@ window.ZYRAX_BATTLE3D = (function () {
     [0, 1].forEach(function (side) {
       var ud = S.cores[side].userData;
       ud.cry.rotation.y += dt * .8;
-      ud.cry.position.y = 2.15 + Math.sin(t * 1.6 + (side ? 2 : 0)) * .12;
+      ud.cry.position.y = 4.35 + Math.sin(t * 1.6 + (side ? 2 : 0)) * .12;
       ud.ring.rotation.z += dt * .5;
+      /* build22: banners sway; damage columns rise while visible */
+      ud.banners.forEach(function (b, bi) {
+        b.rotation.x = Math.sin(t * 1.7 + bi * 1.9 + side) * .13;
+      });
+      if (ud.smoke.points.visible) stepPuff(ud.smoke, t + side * 3, .55);
+      if (ud.fire.points.visible) stepPuff(ud.fire, t * 1.4 + side * 5, .8);
     });
+    /* build22: lane glow pulse while a card is selected */
+    if (S.laneGlow.length) {
+      for (var gl2 = 0; gl2 < 3; gl2++) {
+        var gm = S.laneGlow[gl2].material;
+        if (S.time < S.glowErrUntil && S.glowErrLane === gl2) {
+          gm.opacity = .5; gm.color.setHex(0xff4040);
+        } else if (S.glowActive && S.glowLegal[gl2]) {
+          gm.opacity = .26 + Math.sin(t * 5) * .1 + (S.hoverLane === gl2 ? .18 : 0);
+          gm.color.setHex(0xffc95e);
+        } else if (S.hoverLane === gl2 && S.glowActive) {
+          gm.opacity = .12; gm.color.setHex(0xffc95e);
+        } else {
+          gm.opacity = 0;
+        }
+      }
+    }
+    /* build22: floating damage numbers drift up + fade */
+    for (var fi = S.floaters.length - 1; fi >= 0; fi--) {
+      var fl = S.floaters[fi];
+      fl.life += dt;
+      var fk = fl.life / 1.15;
+      fl.spr.position.y = fl.y0 + fk * 1.5;
+      fl.spr.material.opacity = fk < .15 ? fk / .15 : 1 - Math.max(0, (fk - .55) / .45);
+      if (fk >= 1) {
+        S.scene.remove(fl.spr);
+        fl.tex.dispose(); fl.spr.material.dispose();
+        S.floaters.splice(fi, 1);
+      }
+    }
     /* gentle cinematic sway over the player's shoulder + impact shake */
     var swayX = Math.sin(t * .07) * 1.1;
     var desX = S.camPos.x + swayX, desY = S.camPos.y + Math.cos(t * .045) * .35;
@@ -12419,6 +12779,93 @@ window.ZYRAX_BATTLE3D = (function () {
     }
     S.camera.lookAt(S.camLook);
     S.renderer.render(S.scene, S.camera);
+  }
+
+  /* ================= lane picking (build22) =======================
+     Invisible pick boxes cover the player's three lanes; a gold glow
+     plane marks the legal ones while a card is selected. Taps route
+     through app.js's ZYRAX_BATTLE_INPUT bridge — the identical play
+     path a 2D lane click uses. This module holds NO legality logic
+     of its own: the bridge's selection() snapshot (the same data
+     renderBattle uses for 2D highlighting) decides what is legal. */
+  function inputBridge() {
+    return (typeof window !== "undefined" && window.ZYRAX_BATTLE_INPUT) || null;
+  }
+  function buildPicking() {
+    var pickMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+    for (var lane = 0; lane < 3; lane++) {
+      var pm = new T.Mesh(S.geo.pickBox, pickMat);
+      pm.position.set(LANES_X[lane], 0.25, SLOT_Z[0]);
+      pm.userData.lane = lane;
+      S.scene.add(pm);
+      S.pickMeshes.push(pm);
+      var glow = new T.Mesh(S.geo.glowPlane, new T.MeshBasicMaterial({
+        color: 0xffc95e, transparent: true, opacity: 0,
+        blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.set(LANES_X[lane], 0.1, SLOT_Z[0]);
+      S.scene.add(glow);
+      S.laneGlow.push(glow);
+    }
+    var el = S.renderer.domElement;
+    el.style.touchAction = "none";
+    var downAt = null;
+    el.addEventListener("pointerdown", function (e) {
+      downAt = { x: e.clientX, y: e.clientY };
+    });
+    el.addEventListener("pointerup", function (e) {
+      if (!downAt) return;
+      var moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+      downAt = null;
+      if (moved > 9) return;              /* a drag, not a tap */
+      var lane = pickLaneAt(e);
+      if (lane >= 0) handleLaneTap(lane);
+      else handleGroundTap();
+    });
+    el.addEventListener("pointermove", function (e) {
+      S.hoverLane = pickLaneAt(e);
+      el.style.cursor = (S.glowActive && S.hoverLane >= 0 && S.glowLegal[S.hoverLane]) ? "pointer" : "";
+    });
+  }
+  function pointerNdc(e) {
+    var r = S.renderer.domElement.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 2 - 1,
+             y: -((e.clientY - r.top) / r.height) * 2 + 1 };
+  }
+  function pickLaneAt(e) {
+    if (!S || !S.pickMeshes.length) return -1;
+    var ndc = pointerNdc(e);
+    S.raycaster.setFromCamera(ndc, S.camera);
+    var hits = S.raycaster.intersectObjects(S.pickMeshes, false);
+    return hits.length ? hits[0].object.userData.lane : -1;
+  }
+  function errorFeedback(lane) {
+    try { if (typeof SFX !== "undefined") SFX.play("error"); } catch (e) {}
+    if (S) { S.glowErrLane = lane; S.glowErrUntil = S.time + .45; }
+  }
+  /* The tap decision — shared verbatim by real pointer taps and by
+     the _debug picking API the tests drive. */
+  function handleLaneTap(lane) {
+    var bridge = inputBridge();
+    if (!bridge) return false;
+    var sel = bridge.selection();
+    if (!sel.active || !sel.needsLane) return false;
+    if (sel.legal[lane]) return bridge.playLane(lane);
+    errorFeedback(lane);                  /* occupied lane: error + red flash, selection kept */
+    return false;
+  }
+  function handleGroundTap() {
+    var bridge = inputBridge();
+    if (!bridge) return;
+    var sel = bridge.selection();
+    if (sel.active) bridge.cancelSelection();   /* mirrors the 2D tap-elsewhere-to-cancel */
+  }
+  function updatePickState() {
+    if (!S) return;
+    var bridge = inputBridge();
+    var sel = bridge ? bridge.selection() : null;
+    S.glowActive = !!(sel && sel.active && sel.needsLane);
+    S.glowLegal = sel ? sel.legal.slice() : [false, false, false];
   }
 
   /* ================= init + public API ============================ */
@@ -12453,7 +12900,47 @@ window.ZYRAX_BATTLE3D = (function () {
       },
       coreHp: function (side) { return S ? S.cores[side].userData.hp : null; },
       queueLen: function () { return animQueue.length + (queueBusy ? 1 : 0); },
-      hasCanvas: function () { return !!(S && S.renderer && S.renderer.domElement); }
+      hasCanvas: function () { return !!(S && S.renderer && S.renderer.domElement); },
+      /* build22: full-3D-play surface for tests + diagnostics */
+      pickLane: function (lane) { return handleLaneTap(lane); },
+      tapGround: function () { handleGroundTap(); },
+      selection: function () {
+        var b = inputBridge();
+        return b ? b.selection() : null;
+      },
+      castle: function (side) {
+        if (!S) return null;
+        var ud = S.cores[side].userData;
+        return { accent: ud.accent, hp: ud.hp, maxHp: ud.maxHp,
+                 dmgLevel: ud.dmgLevel, smoke: ud.smoke.points.visible,
+                 fire: ud.fire.points.visible };
+      },
+      coreBar: function (side) {
+        if (!S) return null;
+        var ud = S.cores[side].userData;
+        return { hp: ud.hp, maxHp: ud.maxHp, frac: coreFrac(ud),
+                 text: Math.max(0, Math.ceil(ud.hp)) + " / " + ud.maxHp };
+      },
+      glowState: function () {
+        if (!S) return null;
+        return { active: S.glowActive, legal: S.glowLegal.slice(),
+                 opacity: S.laneGlow.map(function (g) { return g.material.opacity; }) };
+      },
+      spellFxCount: function () { return spellFxCount; },
+      castSpellFx: function (cardId, side) {
+        var card = null;
+        if (lastB && lastB.st && lastB.st.byId) card = lastB.st.byId[cardId];
+        if (!card) return false;
+        spellCastFx(card, side || 0);
+        return true;
+      },
+      laneScreenPos: function (lane) {
+        if (!S) return null;
+        var v = new T.Vector3(LANES_X[lane], 1, SLOT_Z[0]).project(S.camera);
+        var r = S.renderer.domElement.getBoundingClientRect();
+        return { x: r.left + (v.x + 1) / 2 * r.width,
+                 y: r.top + (1 - v.y) / 2 * r.height };
+      }
     }
   };
 })();
