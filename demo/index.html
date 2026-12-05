@@ -43,6 +43,20 @@
   .account-panel .ap-row{display:flex; gap:8px; margin-top:8px;}
   .account-panel .ap-status{font-size:13px; color:var(--gold); min-height:20px; margin-top:8px;}
   .account-panel .ap-note{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5;}
+  .account-panel .ap-head{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .account-panel .ap-name{font-weight:900; font-size:16px; line-height:1.35;}
+  .account-panel .ap-title-name{color:var(--gold);}
+  .account-panel .ap-sub{font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.45;}
+  .account-panel .ap-line{font-size:13px; margin:4px 0; line-height:1.5; word-break:break-all;}
+  .account-panel .ap-row a.btn{text-decoration:none; display:inline-flex; align-items:center;}
+  /* build26: provider link buttons in the account panel (discoverability) */
+  .account-panel .ap-divider{display:flex; align-items:center; gap:8px; margin:12px 0 4px; font-size:12px; color:var(--muted);}
+  .account-panel .ap-divider::before,.account-panel .ap-divider::after{content:""; flex:1; border-top:1px solid #555;}
+  .account-panel .ap-providers{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+  .account-panel .ap-provider{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; box-sizing:border-box; min-height:42px; padding:9px 12px; font-size:14px; letter-spacing:0; box-shadow:none;}
+  .account-panel .ap-provider .ap-picon{font-weight:900; font-size:16px; line-height:1;}
+  .account-panel .ap-provider.ap-google{background:#fff; color:#1f1f1f; border:1px solid #dadce0;}
+  .account-panel .ap-provider.ap-facebook{background:#1877f2; color:#fff; border:1px solid #1877f2;}
   .rival .rreal{font-size:13px;}
   nav.mainnav{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px;}
   nav.mainnav a{background:var(--obsidian2); border:1px solid #333; color:var(--silver); text-decoration:none; font-weight:800; font-size:14px; padding:7px 16px; border-radius:20px;}
@@ -185,6 +199,8 @@
   .detail .dframed .flbl{color:var(--gold); font-size:12.5px; font-weight:800; margin-bottom:6px;}
   .detail .dframed img{width:170px; border-radius:10px; border:2px solid var(--gold); display:block;}
   .detail .dclose{margin-top:16px; min-height:44px;}
+  /* build25: the read view's Play button (battle opens only) */
+  .detail .dplay{margin-top:16px; min-height:44px; margin-inline-end:8px;}
   /* ---- Deck builder ---- */
   .deckbar{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; align-items:center; margin-bottom:14px;}
   .deckbar select{background:var(--obsidian2); color:#fff; border:1px solid #555; border-radius:9px; font-family:inherit; font-size:14.5px; font-weight:700; padding:8px 12px;}
@@ -245,6 +261,8 @@
   .mini.spell{border-color:var(--spell);} .mini.relic{border-color:var(--relic);}
   .mini.mythic-card{box-shadow:0 0 14px rgba(232,67,147,.5);}
   .mini.selected{outline:3px solid var(--gold); transform:translateY(-6px);}
+  /* build25: illegal quick-play feedback — the card shakes in hand */
+  .mini.shake{animation:shake .45s ease;}
   .mini.unplayable{filter:grayscale(.75) brightness(.55); cursor:not-allowed;}
   .mini .mart{height:46px; flex:0 0 auto; overflow:hidden; background:#000; position:relative;}
   .mini .mart img{width:100%; height:100%; object-fit:cover; object-position:center 25%; display:block;}
@@ -1290,6 +1308,90 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
 }
 
 </style>
+<style>
+/* guide.css — inlined for the single-file bundle */
+/* =====================================================================
+   ZYRAX build23 — first-run Guide (coach-mark overlay).
+   The layer itself never intercepts input: the dim + ring are visual
+   only (pointer-events:none) so the highlighted REAL control stays
+   tappable; only the coach card takes clicks. z-index 200 sits above
+   the card-detail modal (60) and the story player (100) so the coach
+   stays visible during the detail step.
+   ===================================================================== */
+#guideLayer {
+  position: fixed; inset: 0; z-index: 200;
+  pointer-events: none;
+}
+#guideRing {
+  position: fixed; display: none;
+  border: 2px solid var(--gold, #c9a227);
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(3, 5, 10, 0.62), 0 0 18px rgba(201, 162, 39, 0.55);
+  transition: left 0.35s ease, top 0.35s ease, width 0.35s ease, height 0.35s ease;
+  pointer-events: none;
+}
+#guideCard {
+  position: fixed;
+  width: min(92vw, 352px);
+  background: linear-gradient(165deg, #1b1b22, var(--obsidian2, #101016));
+  color: #f2ead2;
+  border: 1px solid var(--gold, #c9a227);
+  border-radius: 14px;
+  padding: 14px 16px 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+  pointer-events: auto;
+}
+#guideCard.gcenter { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#guideStepTag {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold, #c9a227); font-weight: 700; margin-bottom: 4px;
+}
+#guideTitle { font-size: 17px; font-weight: 800; line-height: 1.35; margin-bottom: 5px; }
+#guideText { font-size: 13.5px; line-height: 1.65; color: var(--silver, #cfd3da); }
+#guideWhy {
+  margin-top: 9px; padding: 8px 10px;
+  border-inline-start: 3px solid var(--gold, #c9a227);
+  background: rgba(201, 162, 39, 0.10);
+  border-radius: 6px;
+  font-size: 13px; line-height: 1.6; color: #f6ecd0;
+}
+#guideWhy b { color: var(--gold, #c9a227); }
+#guideBtns {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 12px; flex-wrap: wrap;
+}
+#guideBtns .spacer { flex: 1; }
+#guideSkip {
+  background: none; border: none; color: #9aa0aa; cursor: pointer;
+  font-size: 12px; text-decoration: underline; padding: 4px 2px;
+}
+#guideClose {
+  position: absolute; top: 6px; inset-inline-end: 8px;
+  background: none; border: none; color: #9aa0aa; cursor: pointer;
+  font-size: 15px; line-height: 1; padding: 4px;
+}
+#guideClose:hover, #guideSkip:hover { color: #fff; }
+#guidePill {
+  position: fixed; z-index: 201;
+  inset-inline-end: 14px; bottom: 86px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(160deg, #2a1e05, var(--obsidian2, #101016));
+  border: 2px solid var(--gold, #c9a227); color: var(--gold, #c9a227);
+  font-size: 19px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+/* the generated "why this card is good" line inside the detail modal */
+#guideWhyLine {
+  margin-top: 8px; padding: 8px 10px;
+  border-inline-start: 3px solid var(--gold, #c9a227);
+  background: rgba(201, 162, 39, 0.12);
+  border-radius: 6px;
+  font-size: 13px; line-height: 1.6; color: #f6ecd0;
+}
+#guideWhyLine b { color: var(--gold, #c9a227); }
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1331,6 +1433,9 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
     <a href="#storySection" data-i18n="navStory">القصة</a>
     <a href="#profileSection" data-i18n="navProfile">الملف</a>
     <a href="#socialSection" data-i18n="navSocial">الأصدقاء والتبادل</a>
+    <!-- build23: permanent first-run Guide replay entry (guide.js
+         owns the label + click; it never navigates) -->
+    <a href="#" id="navGuide">Guide</a>
   </nav>
 
   <div class="stats">
@@ -1650,6 +1755,7 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
         <div class="flbl" data-i18n="framedLbl">النسخة الأصلية بالفريم</div>
         <img id="detailFullImg" alt="ZYRAX card — framed edition">
       </div>
+      <button class="btn dplay" id="detailPlayBtn" data-i18n="playThisCard" style="display:none;">العب الكارت</button>
       <button class="btn ghost dclose" id="detailClose" data-i18n="detailClose">إغلاق</button>
     </div>
   </div>
@@ -2850,6 +2956,12 @@ if (typeof module !== "undefined" && module.exports) {
          "2d" is the classic lane board (default), "3d" is the art-true
          Three.js battle view in battle3d.js. Purely cosmetic; never
          read or written by the engine.)
+     Backend.getGuideState() / saveGuideState(s)
+        (build23: first-run interactive guide {started, step, sub,
+         done, dismissed, giftGranted} — see guide.js. giftGranted is
+         set + saved BEFORE the +25-shard welcome gift lands in the
+         collection (clear-then-grant), so the gift can never be paid
+         twice, even across reloads or guide replays.)
 
    Season state shape (mirrors the future Supabase tables 1:1):
      {
@@ -2911,7 +3023,8 @@ var KEYS = {
   expedition: "zyrax_p9_expedition_v1",
   payments: "zyrax_p10_payments_v1",
   social: "zyrax_p10_social_v1",
-  battleView: "zyrax_p10_battleview_v1"
+  battleView: "zyrax_p10_battleview_v1",
+  guide: "zyrax_p11_guide_v1"
 };
 
 var LocalBackend = {
@@ -3158,7 +3271,17 @@ var LocalBackend = {
   },
   saveBattleView: function (s) {
     lsWrite(KEYS.battleView, { mode: s && s.mode === "3d" ? "3d" : "2d" });
-  }
+  },
+  /* build23: first-run guide state (see guide.js). Shape:
+     { started: bool, step: string, sub: string, done: bool,
+       dismissed: bool, giftGranted: bool } | null. Read defensively:
+     anything that is not a plain object reads back as null (never
+     started), so a corrupt value can never wedge the guide. */
+  getGuideState: function () {
+    var s = lsRead(KEYS.guide, null);
+    return (s && typeof s === "object") ? s : null;
+  },
+  saveGuideState: function (s) { lsWrite(KEYS.guide, s); }
 };
 
 /* Placeholder for the cloud backend — same interface, filled in after the
@@ -3514,6 +3637,8 @@ var I18N = {
     hintLane: "اختار مسار مضيء عشان تنزّل الكارت فيه — دوس في أي مكان تاني للإلغاء",
     hintNone: "مفيش كروت تقدر تلعبها دلوقتي — انهِ الدور عشان وحداتك تهاجم",
     hintOver: "انتهت المعركة — شوف النتيجة تحت",
+    hintGestures: "دوس على الكارت عشان تقراه · دوس مرتين عشان تلعبه فورًا · ومن صفحة الكارت دوس «العب الكارت» عشان تختار مساره",
+    playThisCard: "العب الكارت",
     framedLbl: "النسخة الأصلية بالفريم", detailClose: "إغلاق", costLbl: "التكلفة: ",
     navShop: "المتجر",
     shopTitle: "متجر الحزم",
@@ -3645,6 +3770,8 @@ var I18N = {
     hintLane: "Choose a highlighted lane to place your card — tap anywhere else to cancel",
     hintNone: "No playable cards right now — end your turn so your units attack",
     hintOver: "Battle over — see the result below",
+    hintGestures: "Tap a card to read it · double-tap to play it at once · open it and press Play to choose its lane",
+    playThisCard: "Play this card",
     framedLbl: "Original framed edition", detailClose: "Close", costLbl: "Cost: ",
     navShop: "Shop",
     shopTitle: "Pack Shop",
@@ -4367,6 +4494,10 @@ function miniCard(st, cardId, handIdx){
 function renderBattle(){
   if (!B) return;
   var st = B.st;
+  /* build25: count each battle once toward the gesture-hint budget
+     (the hint teaches tap / double-tap / Play for the first battles,
+     then stops — see the hint block below). */
+  if (gestureCountedFor !== B) { gestureCountedFor = B; bumpGestureBattles(); }
   var me = st.players[0], foe = st.players[1];
   document.getElementById("foeCore").textContent = Math.max(0, foe.core);
   document.getElementById("myCore").textContent = Math.max(0, me.core);
@@ -4404,13 +4535,21 @@ function renderBattle(){
   else if (st.turn === 0) { banner.textContent = t("yourTurnBanner"); banner.className = "turnbanner mine"; }
   else { banner.textContent = t("foeTurnBanner"); banner.className = "turnbanner foe"; }
   var hint = document.getElementById("hintBar");
-  var hintTxt, hintCls = "hintbar";
+  var hintTxt, hintCls = "hintbar", hintKey = null;
   if (st.over) { hintTxt = t("hintOver"); hintCls += " over"; }
   else if (B.busy || st.turn !== 0) { hintTxt = t("foeTurnBanner"); hintCls += " foe"; }
   else if (B.selected >= 0) hintTxt = t("hintLane");
   else if (!anyPlayable) hintTxt = t("hintNone");
-  else if (B.played > 0) hintTxt = t("hintMore");
-  else hintTxt = t("hintPlay");
+  else if (B.played > 0) { hintTxt = t("hintMore"); hintKey = "hintMore"; }
+  else { hintTxt = t("hintPlay"); hintKey = "hintPlay"; }
+  /* build25: for the player's first few battles, append the gesture
+     lesson (tap = read · double-tap = quick play · Play = pick a lane).
+     build26: suppressed during the build23 guide's training battle —
+     the coach card already teaches the same flow there, and two
+     instruction sources in the scripted first battle would stack
+     confusingly. (The guide battle still consumes gesture budget,
+     as build25's counter counts every battle object.) */
+  if (hintKey && B.mode !== "guide" && gestureBattles() <= GESTURE_HINT_MAX) hintTxt += " · " + t("hintGestures");
   hint.textContent = hintTxt;
   hint.className = hintCls;
   document.getElementById("endTurnBtn").classList.toggle("pulse", myTurn && !anyPlayable);
@@ -4424,6 +4563,9 @@ function renderBattle(){
      (it keeps its own diff of units / cores / the battle log, exactly
      like flashChanges above). Pure observer — it never writes state. */
   if (window.ZYRAX_BATTLE3D) ZYRAX_BATTLE3D.sync(B);
+  /* build25: if the read view is open on a hand card, keep its Play
+     button honest as state moves (turn comes back, battle ends…). */
+  if (battleReadIdx >= 0) refreshDetailPlayBtn();
 }
 /* Phase 3: flash any Core/unit whose HP changed since the previous
    render (red = damage, green = healed). Snapshot is keyed by unit uid
@@ -4487,6 +4629,22 @@ function applyBattleRewards(){
   SFX.play(won ? "victory" : "defeat"); /* Phase 4: battle-end sting */
   var shardsWon = 0;
   var parts = [];
+  /* build23: the first-run guide's training battle (mode "guide") —
+     no Elo, no shards, no first-win bonus pack, no XP: the guide's
+     own +25-shard welcome gift (guide.js) is its only reward. Show
+     the plain result panel and hand control back to the guide; win
+     or lose completes the guide's battle step. */
+  if (B.mode === "guide") {
+    document.getElementById("resultTitle").textContent = won ? t("youWin") : t("youLose");
+    document.getElementById("resultSub").textContent = won ? t("winSub") : t("loseSub");
+    document.getElementById("resultReward").textContent = t("rewardNone");
+    document.getElementById("resultRating").style.display = "none";
+    document.getElementById("rematchBtn").style.display = "none";
+    document.getElementById("resultBox").classList.add("show");
+    renderStats();
+    if (window.ZYRAX_GUIDE) ZYRAX_GUIDE.onGuideBattleEnd(won);
+    return;
+  }
   /* Phase 3: structured result panel — rating before→after on its own
      line (Arena), shards/bonus in the reward line, mode-aware buttons. */
   /* Track A: quest tracking — every finished battle counts, and a win
@@ -4603,6 +4761,7 @@ function anyAttacker(st, side){
 }
 function onEndTurn(){
   if (!B || B.busy || B.st.over || B.st.turn !== 0) return;
+  cancelHandTap(); /* build25: a pending single tap must not open the read view mid-resolution */
   B.busy = true; B.selected = -1;
   SFX.play("turn_end");
   var st = B.st;
@@ -4648,26 +4807,119 @@ function onEndTurn(){
     }, 700);
   }, 700);
 }
-function onHandClick(e){
+/* build25: gesture-hint budget — the battle hint bar teaches the
+   hand gestures for the player's first GESTURE_HINT_MAX battles,
+   then stops. One small localStorage counter (same pattern as the
+   SFX key); renderBattle counts each battle once via the B object. */
+var GESTURE_HINT_KEY = "zyrax_p25_gestures_v1";
+var GESTURE_HINT_MAX = 3;
+var gestureCountedFor = null;
+function gestureBattles(){
+  try { return parseInt(localStorage.getItem(GESTURE_HINT_KEY) || "0", 10) || 0; }
+  catch (e) { return GESTURE_HINT_MAX + 1; }
+}
+function bumpGestureBattles(){
+  try { localStorage.setItem(GESTURE_HINT_KEY, String(gestureBattles() + 1)); } catch (e) {}
+}
+/* ================= build25: hand gestures =================
+   Three ways to handle a card in hand, in ANY battle:
+   1. SINGLE tap/click → the card READ view (the detail modal) opens
+      first, so the player can read the full card before committing.
+      Its "Play this card" button closes the modal and arms the normal
+      lane-selection flow (playFromRead, by the detail code below).
+   2. DOUBLE tap/click → QUICK PLAY at once, no lane picking: a
+      unit / Cosmic Forge goes to the leftmost empty legal lane via
+      the shared playSelectedToLane path; any other spell or a relic
+      resolves immediately, exactly as the engine already plays it.
+      Illegal (mana, full lanes, relic cap) → error sound + card
+      shake, nothing is played, the card stays in hand.
+   3. The select → tap-a-lane flow (2D board and the 3D view's lane
+      picking through ZYRAX_BATTLE_INPUT) is unchanged — it is what
+      the read view's Play button arms.
+   Single vs double is the standard ~300ms window: a lone tap's read
+   view opens when the window lapses; a second tap on the same card
+   inside the window quick-plays instead. */
+var HAND_TAP_MS = 300;
+var handTap = { idx: -1, timer: null };
+function cancelHandTap(){
+  if (handTap.timer) { clearTimeout(handTap.timer); handTap.timer = null; }
+  handTap.idx = -1;
+}
+function cardNeedsLane(card){
+  return !!card && (card.type === "beast" || card.type === "champion" || card.id === "cosmic-forge");
+}
+/* The one immediate-play body for cards that need no lane (spells,
+   relics) — shared by the read view's Play button and double-tap
+   quick play, identical to build22's onHandClick else-branch. */
+function playHandCardNow(idx){
+  var st = B.st;
+  var card = st.byId[st.players[0].hand[idx]];
+  var ok = false;
+  if (playCard(st, 0, idx, {})) {
+    ok = true;
+    B.played++; SFX.play("card_play");
+    if (window.ZYRAX_QUESTS) ZYRAX_QUESTS.track("play_card", { card: card }); /* Track A */
+  }
+  else SFX.play("error");
+  renderBattle(); finishIfOver();
+  return ok;
+}
+function handErrorFeedback(idx){
+  SFX.play("error");
+  var hand = document.getElementById("hand");
+  var el = hand ? hand.querySelector('[data-hand="' + idx + '"]') : null;
+  if (el) {
+    el.classList.remove("shake");
+    void el.offsetWidth; /* restart the CSS animation */
+    el.classList.add("shake");
+    setTimeout(function(){ el.classList.remove("shake"); }, 500);
+  }
+}
+/* Double-tap quick play. Lane cards route through playSelectedToLane
+   (the IDENTICAL path a 2D lane click and a 3D lane tap run), with
+   the selection armed for exactly that call. */
+function quickPlayHandCard(idx){
+  if (!B || B.busy || B.st.over || B.st.turn !== 0) return false;
+  var st = B.st;
+  var card = st.byId[st.players[0].hand[idx]];
+  if (!card) return false;
+  if (!canPlay(st, 0, idx).ok) { handErrorFeedback(idx); return false; }
+  if (cardNeedsLane(card)) {
+    var lanes = st.players[0].lanes, lane = -1;
+    for (var l = 0; l < lanes.length; l++) { if (!lanes[l]) { lane = l; break; } }
+    if (lane < 0) { handErrorFeedback(idx); return false; } /* canPlay's "lanes" check fires first; belt + braces */
+    B.selected = idx;
+    return playSelectedToLane(lane);
+  }
+  return playHandCardNow(idx);
+}
+/* The read view's Play button (detail modal): close happened in the
+   caller; arm lane selection for lane cards, play the rest at once.
+   Identical decisions to build22's onHandClick play logic. */
+function playFromRead(idx){
   if (!B || B.busy || B.st.over || B.st.turn !== 0) return;
+  var st = B.st;
+  var card = st.byId[st.players[0].hand[idx]];
+  if (!card) return;
+  if (!canPlay(st, 0, idx).ok) { handErrorFeedback(idx); return; }
+  if (cardNeedsLane(card)) { B.selected = idx; SFX.play("card_select"); renderBattle(); }
+  else playHandCardNow(idx);
+}
+function onHandTap(e){
   var el = e.target.closest ? e.target.closest("[data-hand]") : null;
   if (!el) return;
   var idx = parseInt(el.getAttribute("data-hand"), 10);
-  var st = B.st;
-  if (B.selected === idx) { B.selected = -1; SFX.play("card_select"); renderBattle(); return; }
-  var chk = canPlay(st, 0, idx);
-  if (!chk.ok) { SFX.play("error"); return; }
-  var card = st.byId[st.players[0].hand[idx]];
-  if (card.type === "beast" || card.type === "champion" || card.id === "cosmic-forge") {
-    B.selected = idx; SFX.play("card_select"); renderBattle();
-  } else {
-    if (playCard(st, 0, idx, {})) {
-      B.played++; SFX.play("card_play");
-      if (window.ZYRAX_QUESTS) ZYRAX_QUESTS.track("play_card", { card: card }); /* Track A */
-    }
-    else SFX.play("error");
-    renderBattle(); finishIfOver();
+  if (handTap.timer && handTap.idx === idx) {
+    cancelHandTap();
+    quickPlayHandCard(idx);
+    return;
   }
+  cancelHandTap();
+  handTap.idx = idx;
+  handTap.timer = setTimeout(function(){
+    handTap.timer = null; handTap.idx = -1;
+    openBattleRead(idx);
+  }, HAND_TAP_MS);
 }
 /* build22: the lane-play body lives in ONE place so the 2D board and
    the 3D view's lane taps run the IDENTICAL play path (same guards,
@@ -4714,6 +4966,9 @@ window.ZYRAX_BATTLE_INPUT = {
     return out;
   },
   playLane: function(lane){ return playSelectedToLane(lane); },
+  /* build25: double-tap quick play, exposed so tests (and any future
+     3D hand surface) run the identical gesture path as the DOM hand. */
+  quickPlay: function(idx){ return quickPlayHandCard(idx); },
   cancelSelection: function(){
     if (!B || B.selected < 0) return;
     B.selected = -1;
@@ -4835,6 +5090,8 @@ function renderAll(){
   /* build15 hook: friends + trading section. */
   if (window.ZYRAX_SOCIAL && ZYRAX_SOCIAL.render) ZYRAX_SOCIAL.render();
   if (window.ZYRAX_STORY && ZYRAX_STORY.render) ZYRAX_STORY.render();
+  /* build23 hook: first-run guide (one-shot auto-start / resume check). */
+  if (window.ZYRAX_GUIDE && ZYRAX_GUIDE.onRenderAll) ZYRAX_GUIDE.onRenderAll();
   if (B) renderBattle();
 }
 function applyLang(){
@@ -4858,6 +5115,8 @@ function applyLang(){
   if (window.ZYRAX_STORY && ZYRAX_STORY.onLangChange) ZYRAX_STORY.onLangChange();
   /* build16 hook: redraw the 3D name plates in the new language. */
   if (window.ZYRAX_BATTLE3D && ZYRAX_BATTLE3D.onLangChange) ZYRAX_BATTLE3D.onLangChange();
+  /* build23 hook: re-render the guide's coach card in the new language. */
+  if (window.ZYRAX_GUIDE && ZYRAX_GUIDE.onLangChange) ZYRAX_GUIDE.onLangChange();
 }
 function setLang(l){
   LANG = l;
@@ -4912,6 +5171,10 @@ bindFilters("rarityFilters", "data-frarity", function(v){ filterRarity = v; });
    text (the grid card clamps the ability to 3 lines). Opens for every
    card in the collection and in pack reveals. */
 var detail = document.getElementById("detail");
+/* build25: hand index the detail modal was opened on FROM a battle
+   (the read view), or -1 for collection / pack-reveal opens — only a
+   battle read view ever shows the modal's "Play this card" button. */
+var battleReadIdx = -1;
 function openDetail(id){
   var c = BY_ID[id];
   if (!c) return;
@@ -4938,14 +5201,49 @@ function openDetail(id){
   } else fw.style.display = "none";
   detail.classList.add("open");
 }
-function closeDetail(){ detail.classList.remove("open"); }
+function closeDetail(){
+  detail.classList.remove("open");
+  battleReadIdx = -1; /* build25 */
+  refreshDetailPlayBtn();
+}
 function onCardTap(e){
   var el = e.target.closest ? e.target.closest("[data-card]") : null;
-  if (el) { SFX.play("card_select"); openDetail(el.getAttribute("data-card")); }
+  if (el) { battleReadIdx = -1; SFX.play("card_select"); openDetail(el.getAttribute("data-card")); refreshDetailPlayBtn(); }
 }
 document.getElementById("collection").addEventListener("click", onCardTap);
 document.getElementById("reveal").addEventListener("click", onCardTap);
 document.getElementById("detailClose").addEventListener("click", closeDetail);
+/* ================= build25: the battle read view =================
+   A single tap on a hand card lands here (via onHandTap's window):
+   the SAME detail modal the collection uses, plus a Play button
+   whose visibility tracks whether the card can be played right now.
+   Reading is always allowed while a battle exists — even mid
+   foe-turn or for a card the player cannot afford yet; only the
+   Play button is state-gated. */
+function refreshDetailPlayBtn(){
+  var btn = document.getElementById("detailPlayBtn");
+  if (!btn) return;
+  var show = false;
+  if (battleReadIdx >= 0 && detail.classList.contains("open") && B && !B.busy && !B.st.over && B.st.turn === 0) {
+    var id = B.st.players[0].hand[battleReadIdx];
+    if (id && canPlay(B.st, 0, battleReadIdx).ok) show = true;
+  }
+  btn.style.display = show ? "" : "none";
+}
+function openBattleRead(idx){
+  if (!B) return;
+  var id = B.st.players[0].hand[idx];
+  if (!id) return;
+  battleReadIdx = idx;
+  SFX.play("card_select");
+  openDetail(id);
+  refreshDetailPlayBtn();
+}
+document.getElementById("detailPlayBtn").addEventListener("click", function(){
+  var idx = battleReadIdx;
+  closeDetail();
+  if (idx >= 0) playFromRead(idx);
+});
 detail.addEventListener("click", function(e){ if (e.target === detail) closeDetail(); });
 /* deck builder wiring */
 document.getElementById("deckSelect").addEventListener("change", function(){
@@ -5020,7 +5318,7 @@ document.getElementById("concedeBtn").addEventListener("click", function(){
   B.st.winner = 1; B.st.over = true;
   finishIfOver();
 });
-document.getElementById("hand").addEventListener("click", onHandClick);
+document.getElementById("hand").addEventListener("click", onHandTap);
 document.getElementById("myLanes").addEventListener("click", onMyLaneClick);
 document.getElementById("rematchBtn").addEventListener("click", function(){
   if (!B) return;
@@ -5103,6 +5401,11 @@ renderSfxToggle();
 /* Phase 3: tapping anywhere on the board that isn't a card, a lane or a
    button cancels the current card selection. */
 document.getElementById("battleArea").addEventListener("click", function(e){
+  /* build25: any board tap that is NOT on a hand card settles a
+     pending hand tap (a hand tap itself must survive this handler —
+     it bubbles here right after the hand's own listener ran). */
+  var tg0 = e.target;
+  if (!(tg0.closest && tg0.closest("[data-hand]"))) cancelHandTap();
   if (!B || B.selected < 0) return;
   var tg = e.target;
   if (tg.closest && (tg.closest("[data-hand]") || tg.closest("[data-lane]") || tg.closest("button"))) return;
@@ -6072,7 +6375,7 @@ function qMulberry32(seed) {
 /* ================= quest pool =====================================
    Every template tracks ONLY events the game really emits:
      battle_end   {won, mode:"training"|"arena"}   (applyBattleRewards)
-     play_card    {card}                           (onHandClick/onMyLaneClick)
+     play_card    {card}                           (playHandCardNow/playSelectedToLane)
      pack_open    {}                               (openPack completion)
      core_damage  {amount}                         (flashChanges foe-Core diff)
      elem_deck_win{element}                       (applyBattleRewards, deck
@@ -8913,6 +9216,11 @@ window.ZYRAX_IDENTITY = {
   openMyCard: openMyCard,
   myPublicProfile: myPublicProfile,
   displayName: displayName,
+  /* build24: the account panel's signed-in view reads the equipped
+     title's display name + the VIP tier through these (previously
+     only reachable via _debug). */
+  titleName: titleName,
+  vipTier: myVipTier,
   track: idTrack,
   productById: frameProductById,
   grantPurchasedFrame: grantPurchasedFrame,
@@ -11304,6 +11612,943 @@ window.ZYRAX_SOCIAL = {
 };
 
 </script>
+<!-- build23: the first-run interactive Guide — coach-mark tour that
+     teaches packs, collection, decks and a scripted training battle,
+     with data-driven "why" coaching. ZYRAX_GUIDE. -->
+<script>
+"use strict";
+/* =====================================================================
+   ZYRAX build23 — the first-run interactive Guide.
+   ---------------------------------------------------------------------
+   A coach-mark tour that teaches the REAL game (no demo state):
+   welcome -> open a real free pack -> read a card in the collection
+   (with a data-generated "why this card is good" line) -> the ready
+   starter deck -> a scripted TRAINING battle (mode "guide": weakest
+   house rival at low skill, coach overlays for Cores / mana / playing
+   a card / ending the turn, then free fight to the finish) -> a quick
+   tour of Arena / Quests / Adventure / Story / Shop -> a one-time
+   +25-shard welcome gift.
+
+   Rules it lives by:
+   - Auto-starts ONCE for a brand-new profile (no packs opened, no
+     battles played, no campaign progress, no saved guide state).
+     A profile with progress NEVER gets it forced; everyone can
+     replay it any time from the permanent "Guide" nav entry.
+   - Skip = permanently dismissed. The X button = pause: the saved
+     step resumes on the next visit (or from the nav entry).
+   - The overlay NEVER blocks input: the dim layer and the highlight
+     ring are pointer-events:none, so the highlighted control itself
+     stays tappable. Only the coach card takes clicks.
+   - The guide battle grants NOTHING through applyBattleRewards
+     (app.js has a dedicated mode "guide" branch: no Elo, no shards,
+     no bonus pack, no XP). The +25 gift is granted by grantGift()
+     below with clear-then-grant semantics on the persisted
+     giftGranted flag — exactly once, replays included.
+   - "Why" coaching (owner amendment): battle tips and the detail
+     line are GENERATED from live state / real card data by
+     recommendPlay() and whyForCard() — deterministic for a given
+     state, valid for all 60 cards, never hand-written per card.
+   - engine.js is untouched; all state goes through Backend
+     (key zyrax_p11_guide_v1, see store.js).
+   ===================================================================== */
+
+var GUIDE_GIFT = 25;
+
+var GUIDE_I18N = {
+  en: {
+    navGuide: "Guide",
+    next: "Next", back: "Back", skip: "Skip guide",
+    startPlaying: "Start playing", hideTips: "Hide tips",
+    whyHead: "Why:", whyCardHead: "What makes it good:",
+    tagWelcome: "Welcome", tagPack: "Packs", tagCollection: "Collection",
+    tagDeck: "Your deck", tagBattle: "First battle", tagTour: "Explore", tagDone: "Done",
+    welcomeTitle: "Welcome to ZYRAX",
+    welcomeText: "A dark-fantasy card game: open packs, collect 60 cards, build a 20-card deck and break your rivals' Cores in 3-lane battles. This short guide plays the real game alongside you — nothing here is a demo.",
+    packTitle: "Open your first pack",
+    packText: "You get 2 free packs every day. Tap the pack — 3 real cards land in your collection, and duplicates turn into shards.",
+    colTitle: "Your collection",
+    colText: "Every card you own lives here. Tap any card to see its full details.",
+    detailTitle: "Reading a card",
+    detailText: "The circle is its mana cost. ATK is how hard it hits, HP is how much it survives, and the text is its special ability. The line under the ability tells you where this card shines.",
+    deckTitle: "Your starter deck is ready",
+    deckText: "We built you a legal 20-card deck from your starter cards, so you can battle right away. Edit it here any time — add what you pull, cut what underperforms.",
+    foeCoreTitle: "Break their Core",
+    foeCoreText: "That crystal is the enemy Core: 20 HP. Get it to zero and you win the battle — their units will try to stop you.",
+    myCoreTitle: "Protect your Core",
+    myCoreText: "This one is yours. If it falls, you lose — sometimes the best play is a defender, not an attacker.",
+    manaTitle: "Mana crystals",
+    manaText: "You start with 1 crystal and gain one more every turn, and mana refills each turn. A card's cost is its top-corner circle — you can only play what you can pay for.",
+    playTitle: "Play a card",
+    playText: "Tap a glowing card in your hand — it opens so you can read it first. Press \"Play this card\", then tap an empty lane to place it. Units attack on their own at the end of your turn.",
+    endTurnTitle: "End your turn",
+    endTurnText: "Press End Turn: your units attack first, then the enemy plays their turn. Watch how the board changes.",
+    fightTitle: "Finish the fight",
+    fightText: "First Core to fall loses. Keep playing your turns — the tip updates with the board. Win or lose, you complete this step.",
+    tourArenaTitle: "The Arena",
+    tourArenaText: "Battle decks built by real players (piloted by AI) and climb the monthly rankings.",
+    tourQuestsTitle: "Daily quests",
+    tourQuestsText: "Three fresh quests every day, plus a login streak — a steady income of shards, tokens and shine.",
+    tourAdvTitle: "Adventure",
+    tourAdvText: "A ten-node campaign across the Ashen Kingdom, with elite fights and a fallen king at the end.",
+    tourStoryTitle: "The Story",
+    tourStoryText: "A cinematic chapter that awakens your Hero and unlocks Expeditions.",
+    tourShopTitle: "The Shop",
+    tourShopText: "Extra packs with better luck, plus prestige cosmetics. Your 2 free daily packs never change.",
+    finishTitle: "You're ready",
+    finishText: "That's the whole loop: packs, collection, deck, battle. One last thing before you go:",
+    giftLine: "Welcome gift: +25 shards are now in your wallet. Spend them in the Vault on card backs, themes and foil editions.",
+    giftDone: "Your +25-shard welcome gift was already claimed on an earlier run — enjoy the game.",
+    /* --- generated why lines (battle) --- */
+    wMana: "Play {name} now — it costs {cost} and you have exactly {mana} mana, so nothing is wasted.",
+    wTaunt: "{name} has Taunt: their {atk}-ATK attacker must hit it first — that buys your Core a turn.",
+    wSpellKill: "Cast {name} now — it deals {dmg}, enough to remove their {foe} ({hp} HP) before it ever attacks.",
+    wMatchup: "{name}'s {atk} ATK breaks their {foe} ({hp} HP) in one hit — a trade that favours you.",
+    wValue: "Play {name}: {why}",
+    wSpellTime: "Cast {name} now, before their big unit attacks — spells resolve instantly.",
+    wRelic: "Play {name} now — relics keep working every turn, so earlier is stronger.",
+    wHold: "Hold {name} for now — it costs {cost} and you have {mana}. Next turn you will have {next} mana and it lands safely.",
+    /* --- generated why lines (card detail) --- */
+    cTaunt: "Its Taunt forces enemy attackers to hit it first — it buys your Core time.",
+    cGallop: "It can attack the turn it lands — instant pressure, no waiting.",
+    cShield: "Its shield eats the first hit it takes — much harder to remove than its HP suggests.",
+    cLastStand: "It refuses to fall the first time — it survives a lethal hit and keeps fighting.",
+    cRoot: "It roots its whole lane — enemy units there are pinned while it stands.",
+    cCrush: "Overkill damage spills onto their Core — every swing counts twice.",
+    cRegrow: "It regrows health every turn — it outlasts almost anything in a long fight.",
+    cRebirth: "It returns from death once — killing it is only half the job.",
+    cDevour: "It grows by devouring the weak — feed it small units and it snowballs.",
+    cRiposte: "It strikes back when hit — attackers pay for touching it.",
+    cDread: "Its presence unnerves the enemy line — a quiet edge for every turn it survives.",
+    cChill: "Its chill saps enemy attack — their biggest threat hits softer.",
+    cUndertow: "Its undertow punishes whatever kills it — think twice before trading into it.",
+    cWail: "Its death wail hurts the enemy Core — even losing it moves you closer to winning.",
+    cWake: "It burns the enemy Core while its lane stands clear — leave its lane open and it prints damage.",
+    cDecree: "Its decree empowers your whole side — a king's presence, not just stats.",
+    cPressure: "It hits way above its cost: {atk} ATK for {cost} mana is fast, unfair pressure.",
+    cTanky: "High HP for its cost — {hp} HP for {cost} mana survives trades that kill most units.",
+    cFinisher: "A late-game finisher — expensive, but it closes games the turn it swings.",
+    cCheap: "Dirt cheap — it fills your early turns while your crystals grow.",
+    cCurve: "Above-curve attack: {atk} ATK for {cost} mana wins most even trades.",
+    cAbility: "Its printed ability is the point — play it where that effect hurts the enemy most.",
+    cBalanced: "Honest stats for its cost: {atk} ATK / {hp} HP for {cost} mana — never a dead card.",
+    cNova: "It hits EVERY unit on the board — cast it when their side is fuller than yours.",
+    cSurvive: "It saves your Core once per game — a lost game becomes one more turn.",
+    cFalls: "It turns every fallen Beast into Core damage — your losses still push you toward the win.",
+    cDestroy: "It destroys a wounded unit outright — removal that ignores big HP numbers.",
+    cDestroyHeal: "It destroys a wounded unit outright and heals your Core — removal and recovery in one card.",
+    cBanish: "It banishes a unit from play entirely — no death effects, no coming back.",
+    cStasis: "It freezes their whole board for a round — a full turn of free attacks.",
+    cForge: "It builds a growing Star Unit from nothing — value that compounds every turn.",
+    cMana: "It refunds a mana crystal — play it first, then spend that mana again this turn.",
+    cTopDeck: "It lets you pick the best of your next 3 cards — smooth draws win games.",
+    cDraw: "It draws extra cards as the game goes — card advantage snowballs fast.",
+    cDiscount: "Every Beast costs 1 less while it stands — play it before your beasts.",
+    cAura: "It buffs every Champion you own — the more champions, the bigger it pays.",
+    cDamage: "Instant damage — best used to finish a wounded unit or pressure their Core before it strikes back.",
+    cFlavour: "Pure legend — a card carried for the story it tells.",
+    cSpellGeneric: "A one-off effect — timing is everything: cast it the turn it changes the board most."
+  },
+  ar: {
+    navGuide: "الدليل",
+    next: "التالي", back: "رجوع", skip: "تخطي الدليل",
+    startPlaying: "ابدأ اللعب", hideTips: "إخفاء النصائح",
+    whyHead: "ليه؟", whyCardHead: "ليه الكارت ده قوي:",
+    tagWelcome: "أهلًا بك", tagPack: "الباكات", tagCollection: "المجموعة",
+    tagDeck: "تشكيلتك", tagBattle: "أول معركة", tagTour: "اكتشف", tagDone: "تمام",
+    welcomeTitle: "أهلًا بك في ZYRAX",
+    welcomeText: "لعبة كروت خيال مظلم: افتح باكات، اجمع ٦٠ كارت، ابنِ تشكيلة من ٢٠ كارت واكسر قلوب منافسيك في معارك من ٣ مسارات. الدليل القصير ده بيلعب اللعبة الحقيقية معاك — مفيش حاجة هنا تجريبية.",
+    packTitle: "افتح أول باك",
+    packText: "ليك باكين مجانًا كل يوم. دوس على الباك — ٣ كروت حقيقية هينزلوا في مجموعتك، والمكرر بيتحول لشظايا.",
+    colTitle: "مجموعتك",
+    colText: "كل كارت تملكه عايش هنا. دوس على أي كارت عشان تشوف تفاصيله الكاملة.",
+    detailTitle: "ازاي تقرا الكارت",
+    detailText: "الدايرة دي تكلفة المانا. الهجوم هو قوة ضربته، والصحة هي اللي بيتحمله، والنص اللي تحت هو قدرته الخاصة. والسطر اللي تحت القدرة بيقولك الكارت ده بيتألق فين.",
+    deckTitle: "تشكيلتك الأولى جاهزة",
+    deckText: "بنينالك تشكيلة قانونية من ٢٠ كارت من كروت البداية، عشان تحارب على طول. عدّلها من هنا في أي وقت — ضيف اللي يجيلك واقطع اللي بيخذلك.",
+    foeCoreTitle: "اكسر قلب العدو",
+    foeCoreText: "الكريستالة دي هي قلب العدو: ٢٠ صحة. وصّلها لصفر وتكسب المعركة — ووحداته هتحاول توقفك.",
+    myCoreTitle: "احمِ قلبك",
+    myCoreText: "ودي بتاعتك. لو وقعت، تخسر — أحيانًا أحسن لعبة هي مدافع مش مهاجم.",
+    manaTitle: "بلورات المانا",
+    manaText: "بتبدأ ببلورة واحدة وبتكسب واحدة زيادة كل دور، والمانا بتتملي كل دور. تكلفة الكارت هي الدايرة اللي في ركنه — ما تقدرش تلعب غير اللي تقدر تدفع تمنه.",
+    playTitle: "العب كارت",
+    playText: "دوس على كارت منوّر في إيدك — هيفتح عشان تقراه الأول. دوس «العب الكارت»، وبعدين دوس على مسار فاضي عشان تنزله. الوحدات بتهاجم لوحدها في نهاية دورك.",
+    endTurnTitle: "انهِ دورك",
+    endTurnText: "دوس «إنهاء الدور»: وحداتك بتهاجم الأول، وبعدين العدو بيلعب دوره. راقب اللوحة وهي بتتغير.",
+    fightTitle: "كمّل المعركة",
+    fightText: "أول قلب يقع يخسر. كمّل لعب أدوارك — والنصيحة اللي تحت بتتحدث مع اللوحة. تكسب أو تخسر، الخطوة دي بتكمل.",
+    tourArenaTitle: "الأرينا",
+    tourArenaText: "حارب تشكيلات بناها لاعبون حقيقيون (الذكاء الاصطناعي بيقودها) واطلع في الترتيب الشهري.",
+    tourQuestsTitle: "المهام اليومية",
+    tourQuestsText: "ثلاث مهام جديدة كل يوم، وسلسلة دخول يومية — دخل ثابت من الشظايا واللمعان.",
+    tourAdvTitle: "المغامرة",
+    tourAdvText: "حملة من عشر محطات عبر مملكة الرماد، فيها معارك نخبة وملك ساقط في النهاية.",
+    tourStoryTitle: "القصة",
+    tourStoryText: "فصل سينمائي بيوقظ بطلك وبيفتح البعثات.",
+    tourShopTitle: "المتجر",
+    tourShopText: "باكات إضافية بحظ أوفر، ومستحضرات هيبة. وباكاتك المجانية اليومية ما بتتغيرش أبدًا.",
+    finishTitle: "انت جاهز",
+    finishText: "دي الدايرة كلها: باكات، مجموعة، تشكيلة، معركة. وحاجة أخيرة قبل ما تبدأ:",
+    giftLine: "هدية الترحيب: +٢٥ شظية نزلوا في محفظتك. اصرفهم في الخزنة على ظهور كروت وثيمات ونسخ لامعة.",
+    giftDone: "هدية الترحيب الـ+٢٥ شظية اتاخدت قبل كده في جولة سابقة — استمتع باللعبة.",
+    wMana: "العب {name} دلوقتي — تكلفته {cost} وعندك {mana} مانا بالظبط، فمش هيضيع منك حاجة.",
+    wTaunt: "{name} عنده استفزاز: المهاجم بتاعهم اللي هجومه {atk} هيضطر يضربه هو الأول — وده بيكسب قلبك دور كامل.",
+    wSpellKill: "العب {name} دلوقتي — بيعمل {dmg} ضرر، كفاية يشيل {foe} بتاعهم ({hp} صحة) قبل ما يهاجم أصلًا.",
+    wMatchup: "هجوم {name} اللي هو {atk} بيكسر {foe} بتاعهم ({hp} صحة) في ضربة واحدة — تبادل في صالحك.",
+    wValue: "العب {name}: {why}",
+    wSpellTime: "العب {name} دلوقتي قبل ما وحشهم الكبير يهاجم — التعويذات بتتحل فورًا.",
+    wRelic: "العب {name} دلوقتي — الآثار بتفضل شغالة كل دور، فكل ما تنزل بدري تكسب أكتر.",
+    wHold: "خلي {name} لدلوقتي — تكلفته {cost} وعندك {mana} بس. الدور الجاي هيبقى عندك {next} مانا وهينزل بأمان.",
+    cTaunt: "الاستفزاز بيجبر مهاجمين العدو يضربوه هو الأول — بيكسب قلبك وقت.",
+    cGallop: "يقدر يهاجم في نفس الدور اللي ينزل فيه — ضغط فوري من غير انتظار.",
+    cShield: "درعه بياكل أول ضربة توصله — أصعب بكتير في الإزالة مما صحته توحي.",
+    cLastStand: "بيرفض يقع من أول مرة — بينجو من ضربة قاتلة ويفضل يقاتل.",
+    cRoot: "بيجذّر المسار بتاعه كله — وحدات العدو هناك بتتثبت طول ما هو واقف.",
+    cCrush: "الضرر الزيادة بيفيض على قلب العدو — كل ضربة بتتحسب مرتين.",
+    cRegrow: "بيجدد صحته كل دور — بيصمد أطول من أي حد تقريبًا في معركة طويلة.",
+    cRebirth: "بيرجع من الموت مرة — قتله نص الشغل بس.",
+    cDevour: "بيكبر بالتهام الضعاف — غذّيه وحدات صغيرة وهيتحول لوحش.",
+    cRiposte: "بيرد الضربة لما يتضرب — المهاجمين بيدفعوا تمن لمسه.",
+    cDread: "حضوره بيخوف صف العدو — أفضلية هادية كل دور ينجو فيه.",
+    cChill: "برودته بتسحب هجوم العدو — أكبر تهديد عندهم بيضرب أضعف.",
+    cUndertow: "تياره بيعاقب اللي يقتله — فكر مرتين قبل ما تتبادل معاه.",
+    cWail: "صرخة موته بتوجع قلب العدو — حتى خسارته بتقربك من الفوز.",
+    cWake: "بيحرق قلب العدو طول ما مساره فاضي — سيب مساره مفتوح وهو هيطبع ضرر.",
+    cDecree: "مرسومه بيقوي ناحيتك كلها — حضور ملك، مش مجرد أرقام.",
+    cPressure: "بيضرب فوق تكلفته بكتير: {atk} هجوم مقابل {cost} مانا ضغط سريع وغير عادل.",
+    cTanky: "صحة عالية على تكلفته — {hp} صحة مقابل {cost} مانا بيصمد في تبادلات بتقتل أغلب الوحدات.",
+    cFinisher: "ضربة أخيرة لنهاية اللعبة — غالي، بس بيقفل المباريات من أول ما يضرب.",
+    cCheap: "رخيص جدًا — بيملأ أدوارك الأولى على ما بلوراتك تكبر.",
+    cCurve: "هجوم فوق المعدل: {atk} هجوم مقابل {cost} مانا بيكسب أغلب التبادلات المتعادلة.",
+    cAbility: "قدرته المكتوبة هي السر — العبه في المكان اللي تأثيرها يوجع العدو أكتر.",
+    cBalanced: "أرقام محترمة على تكلفته: {atk} هجوم / {hp} صحة مقابل {cost} مانا — عمره ما بيبقى كارت ميت.",
+    cNova: "بيضرب كل وحدة على اللوحة — العبه لما ناحيتهم تكون أملى من ناحيتك.",
+    cSurvive: "بينقذ قلبك مرة في اللعبة — بيحول مباراة خسرانة لدور إضافي.",
+    cFalls: "بيحول كل وحش يسقط لضرر على القلب — خسايرك نفسها بتقربك من الفوز.",
+    cDestroy: "بيدمر وحدة مجروحة نهائيًا — إزالة بتتجاهل أرقام الصحة الكبيرة.",
+    cDestroyHeal: "بيدمر وحدة مجروحة نهائيًا وبيعالج قلبك — إزالة وشفا في كارت واحد.",
+    cBanish: "بينفي وحدة من اللعب نهائيًا — لا تأثيرات موت ولا رجوع.",
+    cStasis: "بيجمد لوحتهم كلها جولة كاملة — دور كامل من الهجمات المجانية.",
+    cForge: "بيبني وحدة نجم بتكبر من العدم — قيمة بتتضاعف كل دور.",
+    cMana: "بيرجع بلورة مانا — العبه الأول وبعدين اصرف المانا دي تاني في نفس الدور.",
+    cTopDeck: "بيخليك تختار أحسن ٣ كروت جايين — السحب السلس بيكسب مباريات.",
+    cDraw: "بيسحب كروت زيادة مع سير اللعبة — تفوق الكروت بيكبر بسرعة.",
+    cDiscount: "كل وحوشك بتتكلف ١ أقل طول ما هو موجود — العبه قبل وحوشك.",
+    cAura: "بيقوي كل أبطالك — كل ما أبطالك يكتر، قيمته تكبر.",
+    cDamage: "ضرر فوري — أحسن استخدام ليه إنهاء وحدة مجروحة أو الضغط على قلبهم قبل ما يرد.",
+    cFlavour: "أسطورة صافية — كارت بيتحمل عشان الحكاية اللي بيحكيها.",
+    cSpellGeneric: "تأثير لمرة واحدة — التوقيت هو كل حاجة: العبه في الدور اللي يغير اللوحة أكتر."
+  }
+};
+
+function glang() { return (typeof LANG !== "undefined" && LANG === "ar") ? "ar" : "en"; }
+function gt(key) {
+  var d = GUIDE_I18N[glang()][key];
+  return d !== undefined ? d : (GUIDE_I18N.en[key] !== undefined ? GUIDE_I18N.en[key] : key);
+}
+function gfill(str, map) {
+  return String(str).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+}
+function gesc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function gel(id) { return document.getElementById(id); }
+
+/* ================= state ================= */
+function gDefault() {
+  return { started: true, step: "welcome", sub: "", done: false, dismissed: false, giftGranted: false };
+}
+function gState() {
+  var s = Backend.getGuideState();
+  if (!s) return null;
+  if (typeof s.step !== "string") s.step = "welcome";
+  if (typeof s.sub !== "string") s.sub = "";
+  return s;
+}
+function gSave(s) { Backend.saveGuideState(s); }
+
+/* ============ generated "why" lines (data-driven) ============ */
+/* One plain-language sentence about what makes THIS card good,
+   generated from its real stats, keyword registry entry and ability
+   text patterns — works for all 60 cards, deterministic per card. */
+function whyForCard(c) {
+  if (!c) return null;
+  var L = glang();
+  function line(key, map) {
+    var raw = GUIDE_I18N[L][key] || GUIDE_I18N.en[key];
+    return map ? gfill(raw, map) : raw;
+  }
+  var k = (typeof KEYWORDS !== "undefined" && KEYWORDS[c.id]) || {};
+  if (c.type === "spell" || c.type === "relic") {
+    var ab = String(c.ability_en || "").toLowerCase();
+    if (k.flavour) return { key: "cFlavour", text: line("cFlavour") };
+    if (/all units/.test(ab)) return { key: "cNova", text: line("cNova") };
+    if (/survives/.test(ab)) return { key: "cSurvive", text: line("cSurvive") };
+    if (/falls/.test(ab)) return { key: "cFalls", text: line("cFalls") };
+    if (/destroy/.test(ab)) return /heal/.test(ab)
+      ? { key: "cDestroyHeal", text: line("cDestroyHeal") }
+      : { key: "cDestroy", text: line("cDestroy") };
+    if (/banish/.test(ab)) return { key: "cBanish", text: line("cBanish") };
+    if (/stasis|suspend/.test(ab)) return { key: "cStasis", text: line("cStasis") };
+    if (/forge|star unit/.test(ab)) return { key: "cForge", text: line("cForge") };
+    if (/mana/.test(ab)) return { key: "cMana", text: line("cMana") };
+    if (/top 3|look at the top/.test(ab)) return { key: "cTopDeck", text: line("cTopDeck") };
+    if (/draw/.test(ab)) return { key: "cDraw", text: line("cDraw") };
+    if (/cost 1 less/.test(ab)) return { key: "cDiscount", text: line("cDiscount") };
+    if (/\+\s*1 atk/.test(ab)) return { key: "cAura", text: line("cAura") };
+    if (/damage/.test(ab)) return { key: "cDamage", text: line("cDamage") };
+    return { key: "cSpellGeneric", text: line("cSpellGeneric") };
+  }
+  /* units (beast / champion) */
+  var nums = { atk: c.atk, hp: c.hp, cost: c.cost };
+  if (k.taunt) return { key: "cTaunt", text: line("cTaunt") };
+  if (k.gallop) return { key: "cGallop", text: line("cGallop") };
+  if (k.damageShield) return { key: "cShield", text: line("cShield") };
+  if (k.lastStand) return { key: "cLastStand", text: line("cLastStand") };
+  if (k.rootLane) return { key: "cRoot", text: line("cRoot") };
+  if (k.crush) return { key: "cCrush", text: line("cCrush") };
+  if (k.regrow) return { key: "cRegrow", text: line("cRegrow") };
+  if (k.rebirth) return { key: "cRebirth", text: line("cRebirth") };
+  if (k.devour) return { key: "cDevour", text: line("cDevour") };
+  if (k.riposte) return { key: "cRiposte", text: line("cRiposte") };
+  if (k.dread) return { key: "cDread", text: line("cDread") };
+  if (k.chill) return { key: "cChill", text: line("cChill") };
+  if (k.undertow) return { key: "cUndertow", text: line("cUndertow") };
+  if (k.deathWail) return { key: "cWail", text: line("cWail") };
+  if (k.emptyLaneCoreBonus) return { key: "cWake", text: line("cWake") };
+  if (k.decree) return { key: "cDecree", text: line("cDecree") };
+  if (c.atk >= c.cost + 2) return { key: "cPressure", text: line("cPressure", nums) };
+  if (c.hp >= c.cost + 2) return { key: "cTanky", text: line("cTanky", nums) };
+  if (c.cost >= 7) return { key: "cFinisher", text: line("cFinisher") };
+  if (c.cost <= 2) return { key: "cCheap", text: line("cCheap") };
+  if (c.atk >= c.cost + 1 && c.atk >= 4) return { key: "cCurve", text: line("cCurve", nums) };
+  if (c.ability_en && c.ability_en.trim()) return { key: "cAbility", text: line("cAbility") };
+  return { key: "cBalanced", text: line("cBalanced", nums) };
+}
+
+function spellDamage(c) {
+  var m = /(\d+)\s+damage/i.exec(c.ability_en || "");
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+/* The battle coach: reads the LIVE battle state and recommends one
+   play with its reason. Rule order is fixed, so the same state always
+   produces the same line (deterministic for the staged battle). */
+function recommendPlay() {
+  if (typeof B === "undefined" || !B || !B.st || B.st.over || B.busy || B.st.turn !== 0) return null;
+  var st = B.st, me = st.players[0], foe = st.players[1];
+  var L = glang();
+  function nm(c) { return L === "ar" ? c.name_ar : c.name_en; }
+  function line(key, map) { return gfill(GUIDE_I18N[L][key] || GUIDE_I18N.en[key], map || {}); }
+  var playable = [];
+  me.hand.forEach(function (id, i) {
+    if (canPlay(st, 0, i).ok) playable.push({ i: i, c: st.byId[id] });
+  });
+  if (!playable.length) {
+    var best = null;
+    me.hand.forEach(function (id) {
+      var c = st.byId[id], ec = effCost(st, 0, c);
+      if (!best || ec < best.ec) best = { c: c, ec: ec };
+    });
+    if (!best || best.ec <= me.mana) return null;
+    var next = Math.min(st.config.maxCrystals, me.crystals + 1);
+    return { kind: "hold", cardId: best.c.id,
+      text: line("wHold", { name: nm(best.c), cost: best.ec, mana: me.mana, next: next }) };
+  }
+  var foeUnits = [];
+  foe.lanes.forEach(function (u) { if (u) foeUnits.push(u); });
+  var biggest = foeUnits.slice().sort(function (a, b) { return (b.atk - a.atk) || (b.hp - a.hp); })[0];
+  function isUnit(p) { return p.c.type === "beast" || p.c.type === "champion"; }
+  function foeName(u) { var c = st.byId[u.cardId]; return c ? nm(c) : ""; }
+  /* 1. Taunt defence against a real threat */
+  var tauntP = playable.filter(function (p) {
+    return isUnit(p) && typeof KEYWORDS !== "undefined" && KEYWORDS[p.c.id] && KEYWORDS[p.c.id].taunt;
+  })[0];
+  if (tauntP && biggest && biggest.atk >= 3) {
+    return { kind: "taunt", cardId: tauntP.c.id,
+      text: line("wTaunt", { name: nm(tauntP.c), atk: biggest.atk }) };
+  }
+  /* 2. a spell that removes their biggest unit before it attacks */
+  var sk = playable.filter(function (p) {
+    return p.c.type === "spell" && biggest && spellDamage(p.c) > 0 && spellDamage(p.c) >= biggest.hp;
+  }).sort(function (a, b) { return spellDamage(a.c) - spellDamage(b.c); })[0];
+  if (sk) {
+    return { kind: "spellkill", cardId: sk.c.id,
+      text: line("wSpellKill", { name: nm(sk.c), dmg: spellDamage(sk.c), foe: foeName(biggest), hp: biggest.hp }) };
+  }
+  /* 3. exact mana-curve fit */
+  var exact = playable.filter(function (p) {
+    return isUnit(p) && effCost(st, 0, p.c) === me.mana;
+  }).sort(function (a, b) { return b.c.atk - a.c.atk; })[0];
+  if (exact) {
+    return { kind: "mana", cardId: exact.c.id,
+      text: line("wMana", { name: nm(exact.c), cost: effCost(st, 0, exact.c), mana: me.mana }) };
+  }
+  /* 4. a unit that trades up into their biggest */
+  var trader = playable.filter(function (p) {
+    return isUnit(p) && biggest && p.c.atk >= biggest.hp;
+  }).sort(function (a, b) { return effCost(st, 0, a.c) - effCost(st, 0, b.c); })[0];
+  if (trader) {
+    return { kind: "matchup", cardId: trader.c.id,
+      text: line("wMatchup", { name: nm(trader.c), atk: trader.c.atk, foe: foeName(biggest), hp: biggest.hp }) };
+  }
+  /* 5. the biggest unit you can afford — with its card why-line */
+  var unit = playable.filter(isUnit).sort(function (a, b) {
+    return effCost(st, 0, b.c) - effCost(st, 0, a.c);
+  })[0];
+  if (unit) {
+    var w = whyForCard(unit.c);
+    return { kind: "value", cardId: unit.c.id,
+      text: line("wValue", { name: nm(unit.c), why: w ? w.text : "" }) };
+  }
+  /* 6. a spell — timing line */
+  var sp = playable.filter(function (p) { return p.c.type === "spell"; })[0];
+  if (sp) return { kind: "spelltime", cardId: sp.c.id, text: line("wSpellTime", { name: nm(sp.c) }) };
+  /* 7. a relic — earlier is stronger */
+  var rl = playable.filter(function (p) { return p.c.type === "relic"; })[0];
+  if (rl) return { kind: "relic", cardId: rl.c.id, text: line("wRelic", { name: nm(rl.c) }) };
+  return null;
+}
+
+/* ================= runtime ================= */
+var G = {
+  active: false, replay: false, persist: false,
+  step: null, sub: "", history: [],
+  timer: null, targetFn: null,
+  packsAtStart: 0, lastCardId: null,
+  endTurnSeq: -1, tipsHidden: false, lastWhyKey: "",
+  autoChecked: false, giftTextKey: null, battleEnding: false
+};
+
+function buildDom() {
+  if (gel("guideLayer")) return;
+  var layer = document.createElement("div");
+  layer.id = "guideLayer";
+  layer.style.display = "none";
+  layer.innerHTML =
+    '<div id="guideRing"></div>' +
+    '<div id="guideCard">' +
+      '<button id="guideClose" type="button" aria-label="pause">&#10005;</button>' +
+      '<div id="guideStepTag"></div>' +
+      '<div id="guideTitle"></div>' +
+      '<div id="guideText"></div>' +
+      '<div id="guideWhy" style="display:none"></div>' +
+      '<div id="guideBtns">' +
+        '<button id="guideBack" type="button" class="btn ghost small"></button>' +
+        '<button id="guideNext" type="button" class="btn small"></button>' +
+        '<button id="guideHide" type="button" class="btn ghost small" style="display:none"></button>' +
+        '<span class="spacer"></span>' +
+        '<button id="guideSkip" type="button"></button>' +
+      '</div>' +
+    '</div>' +
+    '<button id="guidePill" type="button" style="display:none">?</button>';
+  document.body.appendChild(layer);
+  gel("guideNext").addEventListener("click", onNext);
+  gel("guideBack").addEventListener("click", onBack);
+  gel("guideSkip").addEventListener("click", dismiss);
+  gel("guideClose").addEventListener("click", function () {
+    if (G.step === "finish") complete(); else pause();
+  });
+  gel("guideHide").addEventListener("click", hideTips);
+  gel("guidePill").addEventListener("click", showTips);
+  window.addEventListener("resize", place);
+  window.addEventListener("scroll", place, true);
+  /* remember the last card the player tapped (collection / reveal) so
+     the detail step knows which card the modal is showing */
+  document.addEventListener("click", function (e) {
+    if (!G.active) return;
+    var el = e.target && e.target.closest ? e.target.closest("[data-card]") : null;
+    if (el) G.lastCardId = el.getAttribute("data-card");
+    if (e.target && e.target.id === "endTurnBtn" && typeof B !== "undefined" && B && B.st) {
+      G.endTurnSeq = B.st.turnSeq;
+    }
+  }, true);
+}
+
+function detailOpen() {
+  var d = gel("detail");
+  return !!(d && d.classList.contains("open"));
+}
+function liveBattle() {
+  return (typeof B !== "undefined" && B && B.st) ? B : null;
+}
+
+/* ================= positioning ================= */
+function place() {
+  if (!G.active) return;
+  var card = gel("guideCard"), ring = gel("guideRing");
+  if (!card || !ring) return;
+  if (G.tipsHidden) { ring.style.display = "none"; return; }
+  var t = null;
+  if (G.targetFn) { try { t = G.targetFn(); } catch (e) { t = null; } }
+  if (!t || (typeof t.isConnected !== "undefined" && !t.isConnected)) {
+    ring.style.display = "none";
+    card.classList.add("gcenter");
+    card.style.left = ""; card.style.top = ""; card.style.transform = "";
+    return;
+  }
+  card.classList.remove("gcenter");
+  card.style.transform = "";
+  var r = t.getBoundingClientRect();
+  var pad = 6;
+  ring.style.display = "block";
+  ring.style.left = (r.left - pad) + "px";
+  ring.style.top = (r.top - pad) + "px";
+  ring.style.width = (r.width + pad * 2) + "px";
+  ring.style.height = (r.height + pad * 2) + "px";
+  var cw = card.offsetWidth, ch = card.offsetHeight;
+  var vw = window.innerWidth || 360, vh = window.innerHeight || 640;
+  var top;
+  if (r.bottom + ch + 18 <= vh) top = r.bottom + 14;
+  else if (r.top - ch - 18 >= 0) top = r.top - ch - 14;
+  else top = Math.max(8, vh - ch - 10);
+  var left = Math.min(Math.max(10, r.left + r.width / 2 - cw / 2), Math.max(10, vw - cw - 10));
+  card.style.left = left + "px";
+  card.style.top = top + "px";
+}
+function scrollToTarget() {
+  if (!G.targetFn) return;
+  var t = null;
+  try { t = G.targetFn(); } catch (e) { t = null; }
+  if (t && t.scrollIntoView) {
+    try { t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+  setTimeout(place, 60);
+  setTimeout(place, 420);
+}
+
+/* ================= step machine ================= */
+function show(cfg) {
+  gel("guideStepTag").textContent = cfg.tag || "";
+  gel("guideTitle").textContent = cfg.title || "";
+  gel("guideText").textContent = cfg.text || "";
+  var why = gel("guideWhy");
+  why.style.display = "none"; why.innerHTML = "";
+  G.lastWhyKey = "";
+  var next = gel("guideNext"), back = gel("guideBack"),
+      hide = gel("guideHide"), skip = gel("guideSkip");
+  next.textContent = cfg.nextLabel || gt("next");
+  next.style.display = cfg.next ? "" : "none";
+  back.textContent = gt("back");
+  back.style.display = cfg.back ? "" : "none";
+  hide.textContent = gt("hideTips");
+  hide.style.display = cfg.hide ? "" : "none";
+  skip.textContent = gt("skip");
+  skip.style.display = cfg.skip === false ? "none" : "";
+  G.targetFn = cfg.target || null;
+  scrollToTarget();
+  place();
+}
+function coreBox(id) {
+  var el = gel(id);
+  return el ? (el.closest ? (el.closest(".corebox") || el.parentElement) : el.parentElement) : null;
+}
+function sectionH2(sel, id) {
+  return function () { return document.querySelector(sel) || gel(id); };
+}
+
+function enter() {
+  removeDetailWhy();
+  var step = G.step, sub = G.sub;
+  if (step === "welcome") {
+    show({ tag: gt("tagWelcome"), title: gt("welcomeTitle"), text: gt("welcomeText"),
+           next: true, back: false, target: null });
+  } else if (step === "pack") {
+    show({ tag: gt("tagPack"), title: gt("packTitle"), text: gt("packText"),
+           next: G.replay || packsAvailableNow() <= 0, back: true,
+           target: function () { return gel("pack"); } });
+  } else if (step === "collection") {
+    show({ tag: gt("tagCollection"), title: gt("colTitle"), text: gt("colText"),
+           next: true, back: true,
+           target: function () {
+             return document.querySelector("#collection [data-card]") || gel("collectionSection");
+           } });
+  } else if (step === "detail") {
+    if (!detailOpen()) { go("collection", "", { replace: true }); return; }
+    show({ tag: gt("tagCollection"), title: gt("detailTitle"), text: gt("detailText"),
+           next: true, back: false,
+           target: function () { return document.querySelector("#detail .panel"); } });
+    setTimeout(injectDetailWhy, 90);
+  } else if (step === "deck") {
+    show({ tag: gt("tagDeck"), title: gt("deckTitle"), text: gt("deckText"),
+           next: true, back: true,
+           target: sectionH2("#deckSection h2", "deckSection") });
+  } else if (step === "battle") {
+    enterBattle();
+  } else if (step === "tour") {
+    var tourMap = {
+      arena:   { tag: "tourArenaTitle", text: "tourArenaText", target: sectionH2("#arenaSection h2", "arenaSection") },
+      quests:  { tag: "tourQuestsTitle", text: "tourQuestsText", target: function () { return gel("questTitle") || gel("questSection"); } },
+      adventure: { tag: "tourAdvTitle", text: "tourAdvText", target: sectionH2("#adventureSection h2", "adventureSection") },
+      story:   { tag: "tourStoryTitle", text: "tourStoryText", target: function () { return gel("storyTitle") || gel("storySection"); } },
+      shop:    { tag: "tourShopTitle", text: "tourShopText", target: sectionH2("#shopSection h2", "shopSection") }
+    };
+    var tc = tourMap[sub] || tourMap.arena;
+    show({ tag: gt("tagTour"), title: gt(tc.tag), text: gt(tc.text),
+           next: true, back: true, target: tc.target });
+  } else if (step === "finish") {
+    var grantedNow = grantGift();
+    if (grantedNow) G.giftTextKey = "giftLine";
+    if (!G.giftTextKey) G.giftTextKey = "giftDone";
+    show({ tag: gt("tagDone"), title: gt("finishTitle"),
+           text: gt("finishText") + " " + gt(G.giftTextKey),
+           next: true, nextLabel: gt("startPlaying"), back: false, skip: false, target: null });
+  }
+}
+
+function go(step, sub, opts) {
+  opts = opts || {};
+  if (!opts.replace && G.step && (G.step !== step || G.sub !== (sub || ""))) {
+    G.history.push({ step: G.step, sub: G.sub });
+  }
+  G.step = step; G.sub = sub || "";
+  G.tipsHidden = false;
+  var pill = gel("guidePill"); if (pill) pill.style.display = "none";
+  var card = gel("guideCard"); if (card) card.style.display = "";
+  if (G.persist) {
+    var s = gState() || gDefault();
+    s.started = true; s.step = step; s.sub = G.sub;
+    gSave(s);
+  }
+  enter();
+}
+
+function onNext() {
+  var step = G.step, sub = G.sub;
+  if (step === "welcome") go("pack");
+  else if (step === "pack") go("collection");
+  else if (step === "collection") go("deck");
+  else if (step === "detail") { if (typeof closeDetail === "function") closeDetail(); go("deck"); }
+  else if (step === "deck") go("battle", "start");
+  else if (step === "battle") {
+    if (sub === "cores-foe") go("battle", "cores-me");
+    else if (sub === "cores-me") go("battle", "mana");
+    else if (sub === "mana") go("battle", "play");
+  }
+  else if (step === "tour") {
+    var order = ["arena", "quests", "adventure", "story", "shop"];
+    var i = order.indexOf(sub);
+    if (i >= 0 && i < order.length - 1) go("tour", order[i + 1]);
+    else go("finish");
+  }
+  else if (step === "finish") complete();
+}
+function onBack() {
+  var prev = G.history.pop();
+  if (!prev) return;
+  if (prev.step === "battle" && prev.sub === "start") prev = { step: "deck", sub: "" };
+  go(prev.step, prev.sub, { replace: true });
+}
+
+/* ================= battle glue ================= */
+function guideRival() {
+  var r = RIVALS[0];
+  for (var i = 1; i < RIVALS.length; i++) if (RIVALS[i].skill < r.skill) r = RIVALS[i];
+  return { id: r.id, name_en: r.name_en, name_ar: r.name_ar, deck: r.deck.slice(), skill: 0.3 };
+}
+function startGuideBattle() {
+  var b = liveBattle();
+  if (b && !b.st.over && b.mode !== "guide") {
+    var cb = gel("closeBattleBtn");
+    if (cb) cb.click();
+  }
+  startBattle("guide", guideRival());
+}
+function enterBattle() {
+  var sub = G.sub;
+  var b = liveBattle();
+  if (sub === "start" || !b || b.mode !== "guide" || b.st.over) {
+    if (!G.battleEnding) {
+      startGuideBattle();
+      go("battle", "cores-foe", { replace: true });
+      return;
+    }
+  }
+  G.battleEnding = false;
+  if (sub === "cores-foe") {
+    show({ tag: gt("tagBattle"), title: gt("foeCoreTitle"), text: gt("foeCoreText"),
+           next: true, back: false, target: function () { return coreBox("foeCore"); } });
+  } else if (sub === "cores-me") {
+    show({ tag: gt("tagBattle"), title: gt("myCoreTitle"), text: gt("myCoreText"),
+           next: true, back: false, target: function () { return coreBox("myCore"); } });
+  } else if (sub === "mana") {
+    show({ tag: gt("tagBattle"), title: gt("manaTitle"), text: gt("manaText"),
+           next: true, back: false,
+           target: function () { return document.querySelector(".manabox"); } });
+  } else if (sub === "play") {
+    show({ tag: gt("tagBattle"), title: gt("playTitle"), text: gt("playText"),
+           next: false, back: false, target: function () { return gel("hand"); } });
+    updateBattleWhy();
+  } else if (sub === "endturn") {
+    show({ tag: gt("tagBattle"), title: gt("endTurnTitle"), text: gt("endTurnText"),
+           next: false, back: false, target: function () { return gel("endTurnBtn"); } });
+  } else if (sub === "fight") {
+    show({ tag: gt("tagBattle"), title: gt("fightTitle"), text: gt("fightText"),
+           next: false, back: false, hide: true, target: function () { return gel("hand"); } });
+    updateBattleWhy();
+  } else {
+    go("battle", "cores-foe", { replace: true });
+  }
+}
+function updateBattleWhy() {
+  var whyEl = gel("guideWhy");
+  if (!whyEl) return;
+  var rec = null;
+  try { rec = recommendPlay(); } catch (e) { rec = null; }
+  var key = rec ? rec.kind + ":" + rec.cardId : "";
+  if (key === G.lastWhyKey) return;
+  G.lastWhyKey = key;
+  if (!rec) { whyEl.style.display = "none"; whyEl.innerHTML = ""; return; }
+  whyEl.innerHTML = "<b>" + gesc(gt("whyHead")) + "</b> " + gesc(rec.text);
+  whyEl.style.display = "block";
+  place();
+}
+/* app.js applyBattleRewards hook (mode "guide" branch): win or lose,
+   the battle step is complete. The result panel stays up briefly so
+   the player sees the outcome before the tour moves on. */
+function onGuideBattleEnd(won) {
+  if (G.active && G.step === "battle") {
+    G.battleEnding = true;
+    setTimeout(function () {
+      G.battleEnding = false;
+      var cb = gel("closeBattleBtn");
+      if (cb) cb.click();
+      if (G.active && G.step === "battle") go("tour", "arena");
+    }, 1500);
+    return;
+  }
+  var s = Backend.getGuideState();
+  if (s && s.started && !s.done && !s.dismissed && s.step === "battle") {
+    s.step = "tour"; s.sub = "arena";
+    Backend.saveGuideState(s);
+  }
+}
+
+/* ================= detail why-line ================= */
+function firstOwnedCard() {
+  var c = Backend.getCollection();
+  var ids = Object.keys(c.counts || {});
+  for (var i = 0; i < ids.length; i++) {
+    if (typeof BY_ID !== "undefined" && BY_ID[ids[i]]) return BY_ID[ids[i]];
+  }
+  return (typeof CARDS !== "undefined" && CARDS[0]) || null;
+}
+function injectDetailWhy() {
+  removeDetailWhy();
+  if (G.step !== "detail") return;
+  var c = (G.lastCardId && typeof BY_ID !== "undefined" && BY_ID[G.lastCardId]) || firstOwnedCard();
+  if (!c) return;
+  var w = whyForCard(c);
+  if (!w) return;
+  var ab = gel("detailAbility");
+  if (!ab || !ab.parentNode) return;
+  var p = document.createElement("p");
+  p.id = "guideWhyLine";
+  p.innerHTML = "<b>" + gesc(gt("whyCardHead")) + "</b> " + gesc(w.text);
+  ab.parentNode.insertBefore(p, ab.nextSibling);
+}
+function removeDetailWhy() {
+  var el = gel("guideWhyLine");
+  if (el && el.parentNode) el.parentNode.removeChild(el);
+}
+
+/* ================= gift ================= */
+/* Clear-then-grant: the persisted flag flips (and saves) BEFORE the
+   shards land, so the gift can never be paid twice — not by a replay,
+   not by a reload mid-grant, not by re-entering the finish step. */
+function grantGift() {
+  var s = gState();
+  if (!s || s.giftGranted) return false;
+  s.giftGranted = true;
+  gSave(s);
+  if (typeof col !== "undefined" && typeof saveCol === "function") {
+    col.shards += GUIDE_GIFT;
+    saveCol();
+    if (typeof renderStats === "function") renderStats();
+  }
+  if (typeof SFX !== "undefined" && SFX.play) SFX.play("coin_shard");
+  return true;
+}
+
+/* ================= lifecycle ================= */
+function packsAvailableNow() {
+  return (typeof packsAvailable === "function") ? packsAvailable() : 0;
+}
+/* A profile counts as brand-new when nothing has ever happened in
+   it: no packs opened, no battles played, no campaign progress. */
+function isFreshProfile() {
+  var c = Backend.getCollection();
+  var season = Backend.getSeason();
+  var games = 0;
+  if (season && season.player) {
+    games = (season.player.wins || 0) + (season.player.losses || 0) + (season.player.games || 0);
+  }
+  var camp = Backend.getCampaign();
+  var campCleared = (camp && camp.cleared) ? Object.keys(camp.cleared).length : 0;
+  return c.packs === 0 && games === 0 && campCleared === 0;
+}
+function startGuide(opts) {
+  opts = opts || {};
+  if (G.active) return;
+  buildDom();
+  var s = Backend.getGuideState();
+  var resumeStep = null, resumeSub = "";
+  if (s && s.started && !s.done && !s.dismissed) {
+    G.persist = true; G.replay = false;
+    resumeStep = s.step; resumeSub = s.sub || "";
+  } else if (!s && isFreshProfile()) {
+    /* brand-new profile, first ever run: this run is persisted */
+    G.persist = true; G.replay = false;
+    gSave(gDefault());
+  } else {
+    /* done / dismissed before, or a progressed profile using the nav
+       entry: a pure replay — no state is created or advanced, the
+       gift guard stays exactly as it is */
+    G.persist = false; G.replay = true;
+  }
+  G.active = true;
+  G.history = [];
+  G.tipsHidden = false;
+  G.battleEnding = false;
+  G.giftTextKey = null;
+  G.packsAtStart = Backend.getCollection().packs;
+  gel("guideLayer").style.display = "block";
+  gel("guideCard").style.display = "";
+  gel("guidePill").style.display = "none";
+  if (G.timer) clearInterval(G.timer);
+  G.timer = setInterval(tick, 250);
+  if (resumeStep) go(resumeStep, resumeSub, { replace: true });
+  else go("welcome", "", { replace: true });
+}
+function teardown() {
+  G.active = false;
+  if (G.timer) { clearInterval(G.timer); G.timer = null; }
+  removeDetailWhy();
+  var layer = gel("guideLayer");
+  if (layer) layer.style.display = "none";
+}
+function pause() { teardown(); }
+function dismiss() {
+  var s = gState() || gDefault();
+  s.dismissed = true;
+  gSave(s);
+  teardown();
+}
+function complete() {
+  /* settle any persisted run that is still open (a dismissed first
+     run finished later through a nav replay still counts as done);
+     a no-state replay changes nothing */
+  var s = gState();
+  if (s && !s.done) {
+    s.done = true; s.step = "done"; s.sub = "";
+    gSave(s);
+  }
+  teardown();
+}
+function hideTips() {
+  G.tipsHidden = true;
+  gel("guideCard").style.display = "none";
+  gel("guideRing").style.display = "none";
+  gel("guidePill").style.display = "block";
+}
+function showTips() {
+  G.tipsHidden = false;
+  gel("guidePill").style.display = "none";
+  gel("guideCard").style.display = "";
+  place();
+}
+
+/* ================= watchers ================= */
+function tick() {
+  if (!G.active) return;
+  place();
+  var step = G.step, sub = G.sub;
+  if (step === "pack") {
+    if (Backend.getCollection().packs > G.packsAtStart) go("collection");
+  } else if (step === "collection") {
+    if (detailOpen()) go("detail");
+  } else if (step === "detail") {
+    if (!detailOpen()) go("deck");
+  } else if (step === "battle") {
+    battleTick(sub);
+  }
+}
+function battleTick(sub) {
+  var b = liveBattle();
+  if (!b || b.mode !== "guide") { pause(); return; }
+  if (b.st.over || G.battleEnding) return;
+  if (sub === "play" || sub === "fight") updateBattleWhy();
+  if (sub === "play") {
+    var hasUnit = b.st.players[0].lanes.some(function (u) { return !!u; });
+    if (b.played > 0 || hasUnit) go("battle", "endturn");
+  } else if (sub === "endturn") {
+    if (G.endTurnSeq >= 0 && b.st.turnSeq > G.endTurnSeq && b.st.turn === 0 && !b.busy) {
+      go("battle", "fight");
+    }
+  }
+}
+
+/* ================= app hooks ================= */
+/* One-shot per page load (called from app.js renderAll): resume a
+   mid-guide state, or auto-start for a brand-new profile. A profile
+   with ANY progress (packs opened, battles played, campaign nodes
+   cleared) is never auto-started. */
+function onRenderAll() {
+  if (G.autoChecked || G.active) return;
+  G.autoChecked = true;
+  var s = Backend.getGuideState();
+  if (s && (s.done || s.dismissed)) return;
+  if (s && s.started) {
+    setTimeout(function () { startGuide({ auto: true }); }, 650);
+    return;
+  }
+  if (isFreshProfile()) {
+    setTimeout(function () { startGuide({ auto: true }); }, 650);
+  }
+}
+function onLangChange() {
+  renderNavLabel();
+  if (G.active) enter();
+}
+function renderNavLabel() {
+  var a = gel("navGuide");
+  if (a) a.textContent = gt("navGuide");
+}
+
+var ZYRAX_GUIDE = {
+  onRenderAll: onRenderAll,
+  onLangChange: onLangChange,
+  onGuideBattleEnd: onGuideBattleEnd,
+  start: function () { startGuide({ fromNav: true }); },
+  _debug: {
+    state: function () { return Backend.getGuideState(); },
+    runtime: function () {
+      return { active: G.active, step: G.step, sub: G.sub, replay: G.replay, persist: G.persist };
+    },
+    whyForCard: whyForCard,
+    recommendPlay: recommendPlay,
+    grantGift: grantGift,
+    start: function () { startGuide({ fromNav: true }); },
+    dismiss: dismiss,
+    complete: complete,
+    resetAuto: function () { G.autoChecked = false; }
+  }
+};
+if (typeof window !== "undefined") window.ZYRAX_GUIDE = ZYRAX_GUIDE;
+
+/* nav entry wiring (the element sits above this script in the page) */
+(function () {
+  var a = gel("navGuide");
+  if (a) {
+    renderNavLabel();
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      startGuide({ fromNav: true });
+    });
+  }
+})();
+
+</script>
 <!-- build16: art-true 3D battle view — renders the live battle from
      the cards' own art in a Three.js arena (lazy-loaded, opt-in). -->
 <script>
@@ -13226,6 +14471,27 @@ function createCloudAdapter(deps) {
   var pushTimer = null, deckTimer = null;
   var lastFeed = null;
 
+  /* build24: auth-state listeners. The adapter owns the live `user`
+     snapshot; UI shells (the account chip + panel in the glue below)
+     subscribe here and re-render from getUser() on every change —
+     link, sign-in, sign-out, email confirmation landing in another
+     tab (the SDK's onAuthStateChange), token-session changes. */
+  var authListeners = [];
+  var authSubClient = null;      /* client the SDK subscription is bound to */
+  function notifyAuth() {
+    var snapshot = { user: user, profile: profile };
+    authListeners.slice().forEach(function (fn) {
+      try { fn(snapshot); } catch (e) { /* a broken listener must not break auth */ }
+    });
+  }
+  function onAuthChange(fn) {
+    if (typeof fn === "function") authListeners.push(fn);
+    return function () {
+      var i = authListeners.indexOf(fn);
+      if (i >= 0) authListeners.splice(i, 1);
+    };
+  }
+
   function log(msg) { if (deps.log) deps.log("[zyrax-cloud] " + msg); }
   function meta() {
     var m = deps.metaStore.get() || {};
@@ -13472,6 +14738,7 @@ function createCloudAdapter(deps) {
       .then(function (res) {
         if (res && res.error) return { error: res.error.message || String(res.error) };
         if (res && res.data && res.data.user) user = res.data.user;
+        notifyAuth(); /* build24: panel flips to the pending state at once */
         return { user: user };
       });
   }
@@ -13488,6 +14755,42 @@ function createCloudAdapter(deps) {
         baseRev = 0;
         return init(); /* full pull for the (new) identity */
       });
+  }
+  /* build24: sign out of the linked account. The adapter drops its
+     identity and resets the rev bookkeeping (the same reset
+     signInEmail performs) so the NEXT identity on this browser is
+     judged on its own rev, never the signed-out account's. Local
+     game progress stays on the device (local-first design): the
+     glue reloads after sign-out, boot makes a fresh guest, and
+     signing back in re-pulls the account's own cloud state. */
+  function signOut() {
+    if (!client || !client.auth || typeof client.auth.signOut !== "function") {
+      return Promise.resolve({ error: "cloud off" });
+    }
+    return Promise.resolve(client.auth.signOut()).then(function (res) {
+      if (res && res.error) return { error: res.error.message || String(res.error) };
+      user = null; profile = null; ready = false;
+      setMeta({ rev: 0 });
+      baseRev = 0;
+      notifyAuth();
+      return { ok: true };
+    }, function (err) { return { error: String(err) }; });
+  }
+  /* build24: re-send the confirmation email for a pending link.
+     supabase-js resend({type:"signup"}) is the documented route for
+     the email-confirmation message and is rate-limited server-side,
+     so it is safe to offer from the panel. Guarded: adapters whose
+     client lacks resend simply don't get the button. */
+  function resendConfirmation() {
+    if (!client || !user || !user.email) return Promise.resolve({ error: "no pending email" });
+    if (!client.auth || typeof client.auth.resend !== "function") {
+      return Promise.resolve({ error: "unavailable" });
+    }
+    return Promise.resolve(client.auth.resend({ type: "signup", email: user.email }))
+      .then(function (res) {
+        if (res && res.error) return { error: res.error.message || String(res.error) };
+        return { ok: true };
+      }, function (err) { return { error: String(err) }; });
   }
   /* ---- build15: payments + social (friends / trades) ---------------
      All of these are thin PostgREST wrappers with the adapter's usual
@@ -13632,6 +14935,7 @@ function createCloudAdapter(deps) {
         profile = profile || { id: user.id };
         profile.display_name = name;
         setMeta({ name: name });
+        notifyAuth(); /* build24: an open panel follows a rename too */
         return { profile: profile };
       }, function (err) { return { error: String(err) }; });
   }
@@ -13673,6 +14977,22 @@ function createCloudAdapter(deps) {
     var make = deps.createClient;
     return Promise.resolve(make(cfg.url, cfg.anonKey)).then(function (c) {
       client = c;
+      /* build24: follow the SDK's auth events (confirmation landing
+         in another tab, sign-in/out elsewhere, session changes) so
+         the adapter's `user` — and every subscribed UI shell — stays
+         current without a reload. Bound once per client instance
+         (init() runs again on email sign-in with a fresh client). */
+      if (authSubClient !== client && client.auth &&
+          typeof client.auth.onAuthStateChange === "function") {
+        authSubClient = client;
+        try {
+          client.auth.onAuthStateChange(function (event, session) {
+            if (event === "SIGNED_OUT") user = null;
+            else if (session && session.user) user = session.user;
+            notifyAuth();
+          });
+        } catch (e) { /* older SDK — the discrete actions still notify */ }
+      }
       return client.auth.getSession();
     }).then(function (res) {
       var session = res && res.data ? res.data.session : null;
@@ -13704,6 +15024,7 @@ function createCloudAdapter(deps) {
       ready = true;
       log("ready as " + (profile ? profile.display_name : user.id) +
           (user.is_anonymous ? " (guest)" : " (email)"));
+      notifyAuth(); /* build24: shells sync with the booted identity */
       return { enabled: true, user: user, profile: profile, appliedRemote: !!appliedRemote };
     }).catch(function (err) {
       log("init failed, staying local: " + (err && err.message ? err.message : err));
@@ -13729,6 +15050,10 @@ function createCloudAdapter(deps) {
     ingestDefenderResults: ingestDefenderResults,
     linkEmail: linkEmail,
     signInEmail: signInEmail,
+    /* build24: panel state machine support */
+    signOut: signOut,
+    resendConfirmation: resendConfirmation,
+    onAuthChange: onAuthChange,
     updateDisplayName: updateDisplayName,
     linkProvider: linkProvider,
     /* build15: payments verification + social (friends / trades) */
@@ -13866,11 +15191,154 @@ if (typeof window !== "undefined" && window.document) {
         ? "Playing as a guest — tap to link an email so your progress follows you. / تلعب كضيف — اضغط لربط بريدك حتى يتبعك تقدمك."
         : "Cloud save is ON — your progress syncs to your account. / الحفظ السحابي يعمل — تقدمك يتزامن مع حسابك.";
     }
+    /* ---- account panel (build24: state-driven) ---------------------
+       Root cause of the "panel still shows the link form after
+       sign-in" bug: the build12–22 panel was built ONCE, with the
+       guest form hard-coded into its innerHTML, and nothing ever
+       re-rendered it — renderIdentity() updated only the chip. The
+       panel now renders from the CURRENT auth state on every open
+       and on every adapter auth change:
+         "guest"    anonymous, no email — the link form (unchanged).
+         "pending"  email attached, confirmation outstanding.
+         "signedin" confirmed email account — the PROFILE panel. */
+    function accountState(usr) {
+      if (!usr || !usr.email) return "guest";
+      if (!usr.email_confirmed_at) return "pending";
+      return "signedin";
+    }
+    function escHtml(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+    /* ---- build26: provider (Google / Facebook) link buttons --------
+       Owner report: the build14 Link buttons lived only inside the
+       Profile section, where players never found them. The panel now
+       renders them too — guest (below the email form, under an
+       "or link an account" divider), pending, and signed-in (per
+       provider, hidden once that provider is positively linked).
+       Mechanics are UNCHANGED: clicks delegate to identity.js's
+       linkProvider (build14), which calls ZYRAX_CLOUD.linkProvider
+       and owns the friendly toasts. Same cloud-configured gate as
+       identity.js's Profile-section block. */
+    function apCloudOn() {
+      return !!(window.ZYRAX_BACKEND && window.ZYRAX_BACKEND.url && window.ZYRAX_BACKEND.anonKey);
+    }
+    /* Positive evidence only: the SDK user's identities array (or
+       app_metadata.providers) names the linked providers. Anything
+       else — older SDKs, stubbed users — reads as "unknown" (null)
+       and the panel keeps both buttons visible rather than
+       inventing state. */
+    function apLinkedProviders(usr) {
+      try {
+        if (usr && Array.isArray(usr.identities) && usr.identities.length) {
+          return usr.identities.map(function (i) { return i && i.provider; })
+            .filter(function (p) { return !!p; });
+        }
+        if (usr && usr.app_metadata && Array.isArray(usr.app_metadata.providers) &&
+            usr.app_metadata.providers.length) {
+          return usr.app_metadata.providers.slice();
+        }
+      } catch (e) {}
+      return null;
+    }
+    function apProvidersHTML(state) {
+      if (!apCloudOn()) return "";
+      var linked = state === "signedin" ? apLinkedProviders(cloud.getUser()) : null;
+      var btns = "";
+      if (!linked || linked.indexOf("google") < 0) {
+        btns += '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>Link Google · اربط بجوجل</button>';
+      }
+      if (!linked || linked.indexOf("facebook") < 0) {
+        btns += '<button type="button" class="btn ap-provider ap-facebook" data-ap-link="facebook"><span class="ap-picon">f</span>Link Facebook · اربط بفيسبوك</button>';
+      }
+      if (!btns) return "";
+      var divider = state === "signedin" ? "" :
+        '<div class="ap-divider">or link an account · أو اربط حسابك</div>';
+      return divider + '<div class="ap-providers">' + btns + '</div>';
+    }
+    function wireProviderButtons() {
+      var btns = panel.querySelectorAll("[data-ap-link]");
+      Array.prototype.forEach.call(btns, function (btn) {
+        btn.addEventListener("click", function () {
+          var provider = btn.getAttribute("data-ap-link");
+          if (window.ZYRAX_IDENTITY && typeof window.ZYRAX_IDENTITY.linkProvider === "function") {
+            window.ZYRAX_IDENTITY.linkProvider(provider);
+          } else if (cloud && typeof cloud.linkProvider === "function") {
+            panelStatus("…");
+            cloud.linkProvider(provider).then(function (r) {
+              if (r && r.error) panelStatus("⚠ Linking isn't enabled yet — it opens soon. · الربط لسه ما اتفعّلش — هيتفتح قريب.");
+            });
+          }
+        });
+      });
+    }
+    var panelRenderKey = null;
     function buildPanel() {
       if (panel) return panel;
       panel = document.createElement("div");
       panel.className = "account-panel";
       panel.style.display = "none";
+      document.body.appendChild(panel);
+      renderPanel(true);
+      return panel;
+    }
+    /* Re-render only when what the panel would SHOW actually changed
+       (or on force). The guest form is keyed on the state alone, so
+       an auth event can never wipe credentials a guest is halfway
+       through typing. The account views also key on whose data they
+       show (user id + email + profile name): on email sign-in the
+       SDK's SIGNED_IN event lands a beat BEFORE init() has pulled
+       the account's profile row, and the key change when it arrives
+       is what refreshes an already-open panel to the right name. */
+    function renderPanel(force) {
+      if (!panel) return;
+      var state = accountState(cloud.getUser());
+      var key = state;
+      if (state !== "guest") {
+        var usr = cloud.getUser();
+        var prof = cloud.getProfile();
+        key += "|" + (usr && usr.id ? usr.id : "") +
+               "|" + (usr && usr.email ? usr.email : "") +
+               "|" + (prof && prof.display_name ? prof.display_name : "");
+        /* build26: the signed-in view hides a provider button once
+           that provider is linked — an identities change must
+           re-render even when id/email/name are unchanged. */
+        if (state === "signedin") {
+          var lp = apLinkedProviders(usr);
+          key += "|" + (lp ? lp.slice().sort().join(",") : "?");
+        }
+      }
+      if (!force && key === panelRenderKey) return;
+      panelRenderKey = key;
+      if (state === "signedin") renderPanelSignedIn();
+      else if (state === "pending") renderPanelPending();
+      else renderPanelGuest();
+    }
+    function panelStatus(msg) {
+      var el = panel && panel.querySelector("#apStatus");
+      if (el) el.textContent = msg;
+    }
+    function syncCloudGlobals() {
+      if (window.ZYRAX_CLOUD && window.ZYRAX_CLOUD.enabled) {
+        window.ZYRAX_CLOUD.user = cloud.getUser();
+        window.ZYRAX_CLOUD.profile = cloud.getProfile();
+      }
+    }
+    function wireSignOut() {
+      var btn = panel.querySelector("#apSignOut");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        panelStatus("…");
+        cloud.signOut().then(function (r) {
+          if (r && r.error) { panelStatus("⚠ " + r.error); return; }
+          /* Fresh anonymous boot for the next identity (the same
+             reload pattern email sign-in has always used). */
+          try { location.reload(); } catch (e) {}
+        });
+      });
+    }
+    function renderPanelGuest() {
       panel.innerHTML =
         '<div class="ap-title">Link an email · اربط بريدك</div>' +
         '<input type="email" id="apEmail" placeholder="Email · البريد" autocomplete="email">' +
@@ -13879,10 +15347,9 @@ if (typeof window !== "undefined" && window.document) {
           '<button type="button" class="btn small gold" id="apLink">Link · ربط</button>' +
           '<button type="button" class="btn small ghost" id="apSignIn">Sign in · دخول</button>' +
         '</div>' +
+        apProvidersHTML("guest") +
         '<div class="ap-status" id="apStatus"></div>' +
         '<p class="ap-note">Guests keep progress on this device only. Linking an email makes the same account (and progress) available everywhere. · الضيف يحتفظ بتقدمه على هذا الجهاز فقط. ربط البريد يجعل نفس الحساب متاحًا في كل مكان.</p>';
-      document.body.appendChild(panel);
-      var status = function (msg) { panel.querySelector("#apStatus").textContent = msg; };
       function creds() {
         return {
           email: panel.querySelector("#apEmail").value.trim(),
@@ -13891,25 +15358,107 @@ if (typeof window !== "undefined" && window.document) {
       }
       panel.querySelector("#apLink").addEventListener("click", function () {
         var c = creds();
-        if (!c.email || !c.pass) { status("Enter email + password · أدخل البريد وكلمة المرور"); return; }
-        status("…");
+        if (!c.email || !c.pass) { panelStatus("Enter email + password · أدخل البريد وكلمة المرور"); return; }
+        panelStatus("…");
         cloud.linkEmail(c.email, c.pass).then(function (r) {
-          if (r && r.error) { status("⚠ " + r.error); return; }
-          status("✓ Check your inbox to confirm, then your account is permanent. · تفقد بريدك للتأكيد.");
+          if (r && r.error) { panelStatus("⚠ " + r.error); return; }
           renderIdentity();
+          syncCloudGlobals();
+          /* The state flipped guest -> pending: the panel switches
+             to the confirmation view immediately, no reload. */
+          renderPanel(false);
         });
       });
       panel.querySelector("#apSignIn").addEventListener("click", function () {
         var c = creds();
-        if (!c.email || !c.pass) { status("Enter email + password · أدخل البريد وكلمة المرور"); return; }
-        status("…");
+        if (!c.email || !c.pass) { panelStatus("Enter email + password · أدخل البريد وكلمة المرور"); return; }
+        panelStatus("…");
         cloud.signInEmail(c.email, c.pass).then(function (r) {
-          if (r && r.error) { status("⚠ " + (typeof r.error === "string" ? r.error : "sign-in failed")); return; }
-          status("✓ Signed in · تم الدخول");
-          setTimeout(function () { location.reload(); }, 600);
+          if (r && r.error) { panelStatus("⚠ " + (typeof r.error === "string" ? r.error : "sign-in failed")); return; }
+          renderIdentity();
+          syncCloudGlobals();
+          /* The panel switches to the profile view IMMEDIATELY —
+             the switch never depends on a reload. */
+          renderPanel(true);
+          panelStatus("✓ Signed in · تم الدخول");
+          if (r && r.appliedRemote) {
+            /* signInEmail's init() already wrote the account's
+               newer cloud state into the local store; reboot once
+               (boot's guarded pattern) so the whole UI boots from
+               it — the panel is already correct either way. */
+            var rev = (metaStore.get() || {}).rev || 0;
+            if (ssGet(ZYRAX_CLOUD_APPLIED_KEY) !== String(rev)) {
+              ssSet(ZYRAX_CLOUD_APPLIED_KEY, String(rev));
+              setTimeout(function () { try { location.reload(); } catch (e) {} }, 900);
+            }
+          }
         });
       });
-      return panel;
+      wireProviderButtons();
+    }
+    function renderPanelPending() {
+      var usr = cloud.getUser();
+      var email = usr && usr.email ? usr.email : "";
+      panel.innerHTML =
+        '<div class="ap-title">Confirm your email · أكّد بريدك</div>' +
+        '<p class="ap-note">Confirmation sent to <b>' + escHtml(email) + '</b> — open the link in the email to finish linking. · أرسلنا رابط تأكيد إلى <b>' + escHtml(email) + '</b> — افتح الرابط في البريد لإتمام الربط.</p>' +
+        '<p class="ap-note">Your account already works on this device; confirming makes it permanent everywhere. · حسابك يعمل على هذا الجهاز الآن؛ التأكيد يجعله دائمًا في كل مكان.</p>' +
+        '<div class="ap-row">' +
+          (typeof cloud.resendConfirmation === "function"
+            ? '<button type="button" class="btn small gold" id="apResend">Resend confirmation · إعادة إرسال التأكيد</button>' : '') +
+          '<button type="button" class="btn small ghost" id="apSignOut">Sign out · خروج</button>' +
+        '</div>' +
+        apProvidersHTML("pending") +
+        '<div class="ap-status" id="apStatus"></div>';
+      wireProviderButtons();
+      var rs = panel.querySelector("#apResend");
+      if (rs) rs.addEventListener("click", function () {
+        panelStatus("…");
+        cloud.resendConfirmation().then(function (r) {
+          if (r && r.error) { panelStatus("⚠ " + r.error); return; }
+          panelStatus("✓ Confirmation re-sent · أُعيد إرسال التأكيد");
+        });
+      });
+      wireSignOut();
+    }
+    function renderPanelSignedIn() {
+      var prof = cloud.getProfile();
+      var usr = cloud.getUser();
+      var pub = null;
+      try {
+        if (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.myPublicProfile) pub = ZYRAX_IDENTITY.myPublicProfile();
+      } catch (e) {}
+      var name = (pub && pub.name) || (prof && prof.display_name) || "Wanderer";
+      var avatar = "";
+      try {
+        if (pub && window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.avatarHTML) avatar = ZYRAX_IDENTITY.avatarHTML(pub, "med");
+      } catch (e) {}
+      var title = "";
+      try {
+        if (pub && pub.titleId && window.ZYRAX_IDENTITY.titleName) title = ZYRAX_IDENTITY.titleName(pub.titleId);
+      } catch (e) {}
+      var level = (pub && pub.level) || 1;
+      var tier = null;
+      try { if (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.vipTier) tier = ZYRAX_IDENTITY.vipTier(); } catch (e) {}
+      panel.innerHTML =
+        '<div class="ap-head">' + avatar +
+          '<div><div class="ap-name">' + escHtml(name) +
+            (title ? ' <span class="ap-title-name">«' + escHtml(title) + '»</span>' : '') + '</div>' +
+          '<div class="ap-sub">Level ' + level + ' · المستوى ' + level +
+            (tier ? ' · VIP ' + escHtml(tier.name_en) + ' · ' + escHtml(tier.name_ar) : '') + '</div></div>' +
+        '</div>' +
+        '<div class="ap-line">✉ ' + escHtml(usr.email) + '</div>' +
+        '<div class="ap-line">☁ Cloud save ON · الحفظ السحابي يعمل</div>' +
+        '<div class="ap-row">' +
+          '<a class="btn small gold" href="#profileSection" id="apOpenProfile">Open Profile · فتح الملف</a>' +
+          '<button type="button" class="btn small ghost" id="apSignOut">Sign out · خروج</button>' +
+        '</div>' +
+        apProvidersHTML("signedin") +
+        '<div class="ap-status" id="apStatus"></div>';
+      var open = panel.querySelector("#apOpenProfile");
+      if (open) open.addEventListener("click", function () { panel.style.display = "none"; });
+      wireSignOut();
+      wireProviderButtons();
     }
     document.addEventListener("click", function (e) {
       var el = chipEl();
@@ -13917,6 +15466,7 @@ if (typeof window !== "undefined" && window.document) {
       if (e.target === el) {
         var p = buildPanel();
         if (p.style.display !== "none" && p.style.display !== "") { p.style.display = "none"; return; }
+        renderPanel(false); /* build24: always open on the CURRENT auth state */
         /* build21: the panel used to anchor with insetInlineEnd
            computed from the RIGHT edge — in RTL that resolves to the
            left side and pushed the panel off the phone screen. Anchor
@@ -13936,6 +15486,18 @@ if (typeof window !== "undefined" && window.document) {
         panel.style.display = "none";
       }
     });
+
+    /* build24: keep the chip, the published cloud globals and the
+       (possibly open) panel in step with every auth change — a
+       confirmation landing in another tab flips an open panel from
+       the pending view to the profile view live, no reload. */
+    if (typeof cloud.onAuthChange === "function") {
+      cloud.onAuthChange(function () {
+        renderIdentity();
+        syncCloudGlobals();
+        if (panel) renderPanel(false);
+      });
+    }
 
     /* ---- boot ------------------------------------------------------ */
     renderChip("guest", "☁ …");
