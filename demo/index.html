@@ -283,11 +283,22 @@
   .blog .k-death{color:#ff8f9d;}
   .blog .k-core{color:var(--blood-bright); font-weight:800;}
   .blog .k-save{color:#7fd4ff;}
-  .resultbox{max-width:760px; margin:14px auto 0; text-align:center; background:var(--obsidian2); border:2px solid var(--gold); border-radius:14px; padding:18px; display:none;}
-  .resultbox.show{display:block; animation:riseIn .35s ease;}
-  .resultbox h3{font-size:26px; margin-bottom:4px;}
+  /* build31: the battle result is a full-screen takeover — the whole
+     page blurs behind a centered result card. #resultBox is the fixed
+     overlay; .resultcard is the panel itself (all pre-build31 result
+     content lives inside it, element ids unchanged). z-index 150 sits
+     above the battle + story player (100) but below the guide coach
+     (200) and the share modal (1200). */
+  .resultbox{position:fixed; inset:0; z-index:150; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(5,5,10,.48); -webkit-backdrop-filter:blur(9px) saturate(1.15); backdrop-filter:blur(9px) saturate(1.15);}
+  .resultbox.show{display:flex; animation:resultFadeIn .25s ease;}
+  .resultcard{width:min(560px,94vw); max-height:92vh; overflow-y:auto; text-align:center; background:var(--obsidian2); border:2px solid var(--gold); border-radius:18px; padding:26px 22px 22px; box-shadow:0 24px 70px rgba(0,0,0,.75), 0 0 44px rgba(201,162,39,.30); animation:resultCardIn .38s cubic-bezier(.2,.9,.3,1.25);}
+  .resultbox.lose .resultcard{border-color:#6b4a51; box-shadow:0 24px 70px rgba(0,0,0,.82);}
+  .resultbox h3{font-size:42px; line-height:1.15; margin-bottom:6px; color:#8fd694;}
+  .resultbox.lose h3{color:#c9a0a6;}
   .resultbox .rreward{color:var(--gold); font-weight:800;}
   .resultbox .rline{font-size:16px; font-weight:800; margin:3px 0;}
+  @keyframes resultFadeIn{from{opacity:0;} to{opacity:1;}}
+  @keyframes resultCardIn{from{opacity:0; transform:translateY(18px) scale(.93);} to{opacity:1; transform:none;}}
   @keyframes riseIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
   /* ---- Battle clarity (Phase 3) ---- */
   .turnbanner{text-align:center; font-weight:900; font-size:16.5px; padding:8px 10px; border-radius:10px; margin-bottom:10px; background:rgba(255,255,255,.05); border:1px solid #444; color:var(--silver); transition:background .3s ease, color .3s ease, border-color .3s ease;}
@@ -1774,6 +1785,7 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
         <div class="hintbar" id="hintBar">—</div>
       </div>
       <div class="resultbox" id="resultBox">
+        <div class="resultcard" id="resultCard">
         <h3 id="resultTitle">—</h3>
         <p id="resultSub">—</p>
         <p class="rline" id="resultRating" style="display:none;">—</p>
@@ -1785,6 +1797,7 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
           <button class="btn gold" id="gauntletNextBtn" data-i18n="gauntletContinue" style="display:none;">متابعة التحدي</button>
           <button class="btn gold" id="storyNextBtn" style="display:none;">ارجع للقصة</button>
           <button class="btn ghost" id="closeBattleBtn" data-i18n="closeBattle">إغلاق</button>
+        </div>
         </div>
       </div>
       <div class="blog" id="battleLog"></div>
@@ -3814,6 +3827,7 @@ var I18N = {
     shopClaimed: "مبروك! استلمت <b>{name}</b> و+{n} نقطة VIP — حزمتك ظهرت في قسم الباكات.",
     shopNote: "الدفع بيتم بأمان عبر Ziina. الاستلام من هنا فوري بمجرد ما ترجع من إتمام الدفع.",
     youWin: "انتصرت! 🎉", youLose: "خسرت المعركة",
+    resultWon: "فزت", resultLost: "خسرت",
     winSub: "قلب العدو سقط. لعب قوي!",
     loseSub: "قلبك سقط — عدّل تشكيلتك وحاول تاني.",
     rewardShards: "+{n} شظية",
@@ -3947,6 +3961,7 @@ var I18N = {
     shopClaimed: "Congrats! You claimed <b>{name}</b> and +{n} VIP points — your pack is revealed in the Packs section.",
     shopNote: "Payment is handled securely by Ziina. Claiming here is instant as soon as you return from paying.",
     youWin: "Victory! 🎉", youLose: "Defeat",
+    resultWon: "You Won", resultLost: "You Lost",
     winSub: "The enemy Core has fallen. Well played!",
     loseSub: "Your Core has fallen — tune your deck and try again.",
     rewardShards: "+{n} shards",
@@ -4604,7 +4619,7 @@ function startBattle(mode, rival, opts){
         story: (mode === "story") ? opts : null };
   document.getElementById("battleSetup").style.display = "none";
   document.getElementById("battleArea").style.display = "block";
-  document.getElementById("resultBox").classList.remove("show");
+  hideResultBox();
   renderBattle();
   SFX.play("turn_start");
   SFX.play("draw_card", 0.1);
@@ -4787,6 +4802,27 @@ function finishIfOver(){
   if (!B.rewarded) { B.rewarded = true; applyBattleRewards(); }
   return true;
 }
+/* build31: full-screen blurred result takeover. #resultBox is a fixed
+   overlay (the game blurs behind it via backdrop-filter) and the old
+   result panel content lives in the .resultcard inside it. Showing
+   tags the outcome (win/lose accent) and locks page scroll;
+   hideResultBox reverses both. Every exit from the result card
+   (rematch via startBattle, Close / Arena / Map buttons, the Gauntlet
+   and Story continue buttons) funnels through hideResultBox. */
+function showResultBox(won){
+  var box = document.getElementById("resultBox");
+  box.classList.remove(won ? "lose" : "win");
+  box.classList.add(won ? "win" : "lose");
+  box.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function hideResultBox(){
+  var box = document.getElementById("resultBox");
+  box.classList.remove("show");
+  box.classList.remove("win");
+  box.classList.remove("lose");
+  document.body.style.overflow = "";
+}
 function applyBattleRewards(){
   var st = B.st;
   var won = st.winner === 0;
@@ -4799,12 +4835,12 @@ function applyBattleRewards(){
      the plain result panel and hand control back to the guide; win
      or lose completes the guide's battle step. */
   if (B.mode === "guide") {
-    document.getElementById("resultTitle").textContent = won ? t("youWin") : t("youLose");
+    document.getElementById("resultTitle").textContent = won ? t("resultWon") : t("resultLost");
     document.getElementById("resultSub").textContent = won ? t("winSub") : t("loseSub");
     document.getElementById("resultReward").textContent = t("rewardNone");
     document.getElementById("resultRating").style.display = "none";
     document.getElementById("rematchBtn").style.display = "none";
-    document.getElementById("resultBox").classList.add("show");
+    showResultBox(won);
     renderStats();
     if (window.ZYRAX_GUIDE) ZYRAX_GUIDE.onGuideBattleEnd(won);
     return;
@@ -4912,10 +4948,10 @@ function applyBattleRewards(){
     parts.push(t("rewardBonus"));
   }
   saveCol();
-  document.getElementById("resultTitle").textContent = won ? t("youWin") : t("youLose");
+  document.getElementById("resultTitle").textContent = won ? t("resultWon") : t("resultLost");
   document.getElementById("resultSub").textContent = B.conceded ? t("conceded") : (campOutro || (won ? t("winSub") : t("loseSub")));
   document.getElementById("resultReward").textContent = parts.length ? parts.join(" • ") : t("rewardNone");
-  document.getElementById("resultBox").classList.add("show");
+  showResultBox(won);
   if (shardsWon > 0) SFX.play("coin_shard", 0.45); /* Phase 4: shards land */
   renderStats(); renderDaily(); renderRivals(); renderLeaderboard();
 }
@@ -5511,6 +5547,7 @@ document.getElementById("closeBattleBtn").addEventListener("click", function(){
      onBattleAbandoned / the results screen.) */
   if (B && B.mode === "gauntlet" && !B.st.over && window.ZYRAX_GAUNTLET) ZYRAX_GAUNTLET.onBattleAbandoned();
   B = null;
+  hideResultBox();
   document.getElementById("battleArea").style.display = "none";
   document.getElementById("battleSetup").style.display = "block";
   renderBattleSetup();
@@ -5534,6 +5571,7 @@ document.getElementById("arenaFixBtn").addEventListener("click", function(){
 });
 document.getElementById("arenaBackBtn").addEventListener("click", function(){
   B = null;
+  hideResultBox();
   document.getElementById("battleArea").style.display = "none";
   document.getElementById("battleSetup").style.display = "block";
   renderBattleSetup();
@@ -5543,6 +5581,7 @@ document.getElementById("arenaBackBtn").addEventListener("click", function(){
 /* Track B: result-panel button that returns to the Adventure map. */
 document.getElementById("mapBackBtn").addEventListener("click", function(){
   B = null;
+  hideResultBox();
   document.getElementById("battleArea").style.display = "none";
   document.getElementById("battleSetup").style.display = "block";
   renderBattleSetup();
@@ -7902,6 +7941,7 @@ var gNext = document.getElementById("gauntletNextBtn");
 if (gNext) {
   gNext.addEventListener("click", function () {
     B = null;
+    hideResultBox();
     document.getElementById("battleArea").style.display = "none";
     document.getElementById("battleSetup").style.display = "block";
     renderBattleSetup();
@@ -9963,6 +10003,7 @@ function onBattleSettled(info) {
 }
 /* The result panel's "Back to the story" button. */
 function backToStory() {
+  hideResultBox();
   var ba = document.getElementById("battleArea");
   var bs = document.getElementById("battleSetup");
   if (ba) ba.style.display = "none";
