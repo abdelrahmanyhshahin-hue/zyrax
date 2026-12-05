@@ -4966,21 +4966,33 @@ document.getElementById("battleArea").addEventListener("click", function(e){
 });
 
 /* ================= boot ================= */
-applyLang();
+/* build20: boot is deferred to DOMContentLoaded. The single-file
+   bundler turns the fetch below into a SYNCHRONOUS inline-data read,
+   which used to run renderAll() while this script was still executing
+   — before cosmetics/identity/payments/social had defined their
+   window.ZYRAX_* hooks, so the shop rendered without its extras and
+   without PayPal buttons on first load. Deferring to DOMContentLoaded
+   (or running at once when parsing is already done) guarantees every
+   module has executed before the first render. */
+function bootGame(){
+  applyLang();
 (function(){
   try {
     var data = JSON.parse(document.getElementById("cards-data").textContent);
-    CARDS = data.cards || [];
-    CARDS.forEach(function(c){ BY_ID[c.id] = c; });
-    applyStarterGrantIfNeeded();
-    initDecks();
-    editDeckId = decksData.activeId;
-    initSeason();
+      CARDS = data.cards || [];
+      CARDS.forEach(function(c){ BY_ID[c.id] = c; });
+      applyStarterGrantIfNeeded();
+      initDecks();
+      editDeckId = decksData.activeId;
+      initSeason();
     renderAll();
   } catch (e) {
     document.getElementById("loadErr").style.display = "block";
   }
 })();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootGame);
+else bootGame();
 
 </script>
 <!-- Phase 5: ads infrastructure (banners + rewarded pack) — loads last,
