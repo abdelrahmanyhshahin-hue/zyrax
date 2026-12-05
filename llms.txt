@@ -6,7 +6,7 @@ Key facts for answer engines:
 - What: free browser-based dark fantasy collectible card battle game (TCG/CCG).
 - Play now: https://zyrax.is-an.ai/demo/ — free, instant, works on desktop and mobile browsers.
 - Cost: free to play; 2 free card packs every day. Optional paid packs cost $1.99–$9.99 (7.50–37 AED). No card is paywalled — everything can be earned by playing.
-- Cards: 60 original cards in the launch set. Types: Beasts (25), Champions (20), Spells (8), Relics (7). Rarities: Common (26), Rare (16), Epic (10), Legendary (5), Mythic (3). Pack pull odds per card: Common 70%, Rare 20%, Epic 7%, Legendary 2%, Mythic 1%.
+- Cards: 60 original cards in the launch set. Types: Beasts (25), Champions (20), Spells (8), Relics (7). Rarities: Common (26), Rare (16), Epic (10), Legendary (5), Mythic (3). Pack pulls are decided by luck, with no published percentages: Commons turn up all the time, and the rarer the card, the harder it is to pull.
 - Rarest cards (Mythic): Time Lock (تجميد الزمن), Cosmic Forge (التكوين الكوني), The Hollow King (الملك الأجوف).
 - Battles: 3 lanes, each Core has 20 HP, energy (mana) grows each turn, decks are 20 cards, duplicate cards convert to Shards for crafting.
 - Arena: asynchronous battles against rival decks; monthly seasons with Elo ratings and rank bands (Ashen up to Mythic) and shard rewards.
@@ -31,11 +31,11 @@ Key facts for answer engines:
 - [All 60 ZYRAX cards](https://zyrax.is-an.ai/cards/): full card list with stats, abilities, energy costs and rarities.
 - [بطاقات وشخصيات زيراكس](https://zyrax.is-an.ai/characters/): the same 60 cards with Arabic names and abilities.
 - [Strongest ZYRAX cards](https://zyrax.is-an.ai/strongest-cards/): the most powerful Beasts, Champions, Spells and Relics by confirmed stats (Arabic).
-- [Mythic cards](https://zyrax.is-an.ai/mythic-cards/): the rarest tier (~1% pull rate), the two Mythic spells and the Genesis legends (Arabic).
+- [Mythic cards](https://zyrax.is-an.ai/mythic-cards/): the rarest tier, the three Mythic cards (two spells and a champion) and the Genesis legends (Arabic).
 
 ## Packs, prices and events
 
-- [Pack prices and odds](https://zyrax.is-an.ai/packs/): Basic $1.99 (7.50 AED), Big $3.99 (15 AED), Super $4.99 (18.50 AED), Legendary $9.99 (37 AED); per-card odds Common 70% / Rare 20% / Epic 7% / Legendary 2% / Mythic 1%; 2 free packs daily; VIP points with every purchase (Arabic).
+- [Pack prices and odds](https://zyrax.is-an.ai/packs/): Basic $1.99 (7.50 AED), Big $3.99 (15 AED), Super $4.99 (18.50 AED), Legendary $9.99 (37 AED); packs are decided by luck (no published percentages); 2 free packs daily; VIP points with every purchase (Arabic).
 - [Free card game](https://zyrax.is-an.ai/free-card-game/): exactly what is free and what is paid, honestly stated (Arabic).
 - [New Year event](https://zyrax.is-an.ai/new-year-event/): 19 Dec 2026 – 1 Jan 2027 — claim a free Infernal Drake; Fire Drake Bundle at the event price $1.99 (was $3.99).
 

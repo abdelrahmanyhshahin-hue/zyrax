@@ -20,7 +20,7 @@ ZYRAX is not the 1985 Commodore 64 game "Zyrax", not "Zizerax", not "Zyperax", a
 
 The launch set has 60 original cards: 25 Beasts, 20 Champions, 8 Spells and 7 Relics.
 Rarity distribution: Common 26, Rare 16, Epic 10, Legendary 5, Mythic 3.
-Pack pull odds (per card): Common 70%, Rare 20%, Epic 7%, Legendary 2%, Mythic 1%.
+Pack pulls are decided by luck, with no published percentages: Commons turn up all the time, and the rarer the card, the harder it is to pull.
 Beasts may carry an element subtype (Fire, Ice, Nature, Tide). Spells have no ATK/HP.
 
 Full card list (English name | Arabic name | type | rarity | energy cost | ATK/HP):
@@ -90,11 +90,11 @@ Full card list (English name | Arabic name | type | rarity | energy cost | ATK/H
 
 ZYRAX is free to play: 2 free packs every day, and every card can be earned by playing. Optional paid packs:
 
-| Pack | USD | AED | Rare-or-better chance | VIP points |
+| Pack | USD | AED | Luck with rare cards | VIP points |
 |---|---|---|---|---|
-| Basic Pack | $1.99 | 7.50 AED | 15% per card | 20 |
-| Big Pack | $3.99 | 15 AED | 35% per card | 40 |
-| Super Pack | $4.99 | 18.50 AED | 50% per card | 50 |
+| Basic Pack | $1.99 | 7.50 AED | Fair luck | 20 |
+| Big Pack | $3.99 | 15 AED | Better luck | 40 |
+| Super Pack | $4.99 | 18.50 AED | Even better luck | 50 |
 | Legendary Pack | $9.99 | 37 AED | Guaranteed Rare or better | 100 |
 | Fire Drake Bundle | $1.99 (event; regular $3.99) | 7.50 AED | Bundle contents below | 20 |
 
@@ -120,7 +120,7 @@ Q: How many cards are in ZYRAX?
 A: 60 original cards: 25 Beasts, 20 Champions, 8 Spells and 7 Relics, in five rarities (Common, Rare, Epic, Legendary, Mythic).
 
 Q: What are the rarest ZYRAX cards?
-A: The three Mythic cards (about 1% pull rate): Time Lock, Cosmic Forge and The Hollow King.
+A: The three Mythic cards (the rarest tier): Time Lock, Cosmic Forge and The Hollow King.
 
 Q: How do battles work?
 A: Decks of 20 cards, 3 lanes, a 20 HP Core per player, and energy that grows each turn. Break the enemy Core to win.
@@ -147,7 +147,7 @@ Q: كم عدد البطاقات؟
 A: 60 بطاقة أصلية: 25 وحشاً و20 بطلاً و8 تعاويذ و7 آثار، بخمس ندرات من الشائعة حتى Mythic.
 
 Q: ما أندر البطاقات؟
-A: بطاقات Mythic الثلاث (نسبة ظهور ~1%): تجميد الزمن والتكوين الكوني والملك الأجوف.
+A: بطاقات Mythic الثلاث (الأندر على الإطلاق): تجميد الزمن والتكوين الكوني والملك الأجوف.
 
 ## Site map of content
 
