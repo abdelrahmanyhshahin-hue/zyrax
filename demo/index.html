@@ -37,9 +37,9 @@
   .account-chip{background:transparent; border:1px solid #555; border-radius:9px; cursor:pointer; font-family:inherit; color:var(--silver); font-weight:800; font-size:12.5px; padding:6px 11px; line-height:1.4; max-width:230px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .account-chip:hover{border-color:var(--gold); color:#fff;}
   .account-chip.linked{border-color:var(--gold); color:var(--gold);}
-  .account-panel{position:absolute; z-index:60; width:290px; max-width:calc(100vw - 16px); background:var(--obsidian2); border:1px solid var(--gold); border-radius:12px; padding:14px; box-shadow:0 10px 34px rgba(0,0,0,.6);}
+  .account-panel{position:absolute; z-index:60; width:min(290px, 92vw); max-width:92vw; box-sizing:border-box; background:var(--obsidian2); border:1px solid var(--gold); border-radius:12px; padding:14px; box-shadow:0 10px 34px rgba(0,0,0,.6);}
   .account-panel .ap-title{font-weight:900; margin-bottom:8px;}
-  .account-panel input{display:block; width:100%; margin:6px 0; padding:8px 10px; border-radius:8px; border:1px solid #555; background:var(--obsidian); color:var(--text); font-family:inherit; font-size:14px;}
+  .account-panel input{box-sizing:border-box;display:block; width:100%; margin:6px 0; padding:8px 10px; border-radius:8px; border:1px solid #555; background:var(--obsidian); color:var(--text); font-family:inherit; font-size:14px;}
   .account-panel .ap-row{display:flex; gap:8px; margin-top:8px;}
   .account-panel .ap-status{font-size:13px; color:var(--gold); min-height:20px; margin-top:8px;}
   .account-panel .ap-note{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5;}
@@ -102,12 +102,16 @@
   .gem.mythic{background:var(--mythic); box-shadow:0 0 10px rgba(232,67,147,.9);}
   .card .cost{position:absolute; top:6px; inset-inline-end:6px; width:26px; height:26px; border-radius:50%; background:var(--blood); color:#fff; font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,.5);}
   .card .body{padding:6px 8px 7px; flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:1px;}
-  .card .name{font-weight:800; font-size:13.5px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .card .name-sub{color:var(--silver); font-size:11.5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .card .type{font-size:10.5px; color:var(--muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .card .stats{display:flex; gap:6px; font-size:11.5px; font-weight:700; margin-top:3px;}
+  /* build21: the EN + AR names used to overlap/clip on narrow cards —
+     they now stack and wrap (max 2 lines for the primary name, 1 for
+     the sub-name) with ellipsis, and the fixed rows never compress;
+     only the ability block gives up space (clamped gracefully). */
+  .card .name{font-weight:800; font-size:13px; line-height:1.18; flex:0 0 auto; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:break-word;}
+  .card .name-sub{color:var(--silver); font-size:11px; line-height:1.25; flex:0 0 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .card .type{font-size:10.5px; color:var(--muted); margin-top:1px; flex:0 0 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .card .stats{display:flex; gap:6px; font-size:11.5px; font-weight:700; margin-top:3px; flex:0 0 auto;}
   .card .stats span{background:rgba(255,255,255,.09); padding:1px 7px; border-radius:6px;}
-  .card .ability{font-size:10.5px; color:#d8d8d8; line-height:1.3; margin-top:3px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+  .card .ability{font-size:10.5px; color:#d8d8d8; line-height:1.3; margin-top:3px; flex:1 1 auto; min-height:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
   .card .count-badge{position:absolute; bottom:6px; inset-inline-end:6px; background:#000; opacity:.85; border:1px solid #777; color:#fff; font-size:12px; font-weight:800; padding:1px 8px; border-radius:8px;}
   .card.locked{filter:grayscale(1) brightness(.45);}
   .card.locked .art .drawn{background:#000;}
@@ -151,6 +155,8 @@
   .product .pname2{font-weight:900; font-size:16.5px;}
   .product .pprice{font-size:26px; font-weight:900; color:#fff; line-height:1.15;}
   .product .pprice span{font-size:13px; color:var(--gold); font-weight:800;}
+  .product .pprice-fx{font-size:13px; color:var(--muted); font-weight:700;}
+  .fx-note{max-width:640px; margin:12px auto 0;}
   .product .ppromise{color:var(--silver); font-size:13px; flex:1;}
   .product .pvip{color:var(--violet); filter:brightness(1.65); font-size:12.5px; font-weight:800;}
   .product a.btn{margin-top:8px; min-height:44px; display:flex; align-items:center; justify-content:center; text-decoration:none;}
@@ -159,7 +165,12 @@
   /* ---- Card detail modal (Phase 3: big art + FULL ability text) ---- */
   .detail{position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:60; padding:16px;}
   .detail.open{display:flex;}
-  .detail .panel{background:var(--obsidian2); border:1px solid #444; border-radius:16px; max-width:660px; width:100%; max-height:92vh; overflow-y:auto; padding:18px; display:flex; gap:18px; flex-wrap:wrap; justify-content:center; box-shadow:0 18px 60px rgba(0,0,0,.7); animation:riseIn .3s ease;}
+  .detail .panel{position:relative; background:var(--obsidian2); border:1px solid #444; border-radius:16px; max-width:660px; width:100%; max-height:92vh; overflow-y:auto; padding:18px; display:flex; gap:18px; flex-wrap:wrap; justify-content:center; box-shadow:0 18px 60px rgba(0,0,0,.7); animation:riseIn .3s ease;}
+  /* build21: card art as a translucent backdrop inside the detail
+     panel — visible behind the text, dimmed/blurred so copy stays
+     readable; panel content sits above it. */
+  .detail .detail-bg{position:absolute; inset:0; background-size:cover; background-position:center 25%; opacity:.30; filter:blur(5px) brightness(.55); pointer-events:none;}
+  .detail .dart, .detail .dinfo{position:relative; z-index:1;}
   .detail .dart{flex:0 0 min(290px, 78vw);}
   .detail .dart img{width:100%; height:360px; object-fit:cover; object-position:center 25%; border-radius:12px; border:2px solid #555; display:block;}
   .detail .dinfo{flex:1 1 240px; min-width:230px; text-align:start;}
@@ -327,6 +338,11 @@
     .corehp{width:46px; height:46px; font-size:17px;}
     .turnbanner{font-size:15px;}
     .detail .dart img{height:300px;}
+    .card .name{font-size:11.5px;}
+    .card .name-sub{font-size:10px;}
+    .card .ability{-webkit-line-clamp:2;}
+    .detail .panel{padding:14px; gap:12px;}
+    .detail .dname{font-size:21px;}
   }
 </style>
 <!-- Phase 5: ads styling (banner slots, rewarded button, ad modal) -->
@@ -924,6 +940,64 @@ body.cxt-ashen-throne .section h2{color:#ffd97a;}
 .g-revive h4{margin:0 0 6px; color:var(--gold);}
 .g-revive p{margin:0 0 10px; color:var(--silver); font-size:14px; line-height:1.55;}
 
+/* =====================================================================
+   build21 — prestige PERKS (presentation only; no gameplay effect)
+   ===================================================================== */
+/* Crown of Embers: ANIMATED ember card back — flame shimmer sweep */
+.cxb-crown{position:relative; overflow:hidden; background:linear-gradient(160deg, #5a1a04, #2a0d12 55%, #160409); background-size:180% 180%; animation:emberShimmer 3.2s ease-in-out infinite;}
+@keyframes emberShimmer{
+  0%{background-position:0% 0%; box-shadow:inset 0 0 22px rgba(255,140,0,.45), 0 0 10px rgba(255,140,0,.25);}
+  50%{background-position:100% 100%; box-shadow:inset 0 0 30px rgba(255,170,40,.75), 0 0 16px rgba(255,150,30,.45);}
+  100%{background-position:0% 0%; box-shadow:inset 0 0 22px rgba(255,140,0,.45), 0 0 10px rgba(255,140,0,.25);}
+}
+/* Crown of Embers: golden username glow wherever the name renders */
+body.perk-crown .account-chip,
+body.perk-crown .id-name,
+body.perk-crown #leaderBody tr.you td:nth-child(2),
+body.perk-crown .pcard-name{color:#ffd76a; text-shadow:0 0 8px rgba(255,170,40,.85), 0 0 18px rgba(255,120,20,.45);}
+/* Mythic Sovereign: gold name colour + badge in rankings/profile */
+body.perk-sovereign .id-name,
+body.perk-sovereign #leaderBody tr.you td:nth-child(2){color:#e8c766;}
+.sov-badge{color:#e8c766; text-shadow:0 0 6px rgba(232,199,102,.8); font-size:.92em;}
+/* shop perk lines */
+.cxperks{color:var(--gold); font-weight:700;}
+/* Ashen Throne: gentle ash-fall ambience while the theme is active */
+#ashfall{position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden;}
+#ashfall span{position:absolute; top:-4vh; width:5px; height:5px; border-radius:50%; background:rgba(200,200,205,.5); animation:ashDrift linear infinite;}
+#ashfall span:nth-child(3n){width:3px; height:3px; background:rgba(170,170,180,.4);}
+#ashfall span:nth-child(4n){width:7px; height:7px; background:rgba(215,215,220,.35);}
+#ashfall span:nth-child(1){left:6%; animation-duration:17s; animation-delay:-3s;}
+#ashfall span:nth-child(2){left:14%; animation-duration:23s; animation-delay:-11s;}
+#ashfall span:nth-child(3){left:23%; animation-duration:19s; animation-delay:-6s;}
+#ashfall span:nth-child(4){left:31%; animation-duration:26s; animation-delay:-15s;}
+#ashfall span:nth-child(5){left:40%; animation-duration:16s; animation-delay:-2s;}
+#ashfall span:nth-child(6){left:48%; animation-duration:22s; animation-delay:-9s;}
+#ashfall span:nth-child(7){left:57%; animation-duration:18s; animation-delay:-13s;}
+#ashfall span:nth-child(8){left:65%; animation-duration:25s; animation-delay:-5s;}
+#ashfall span:nth-child(9){left:72%; animation-duration:15s; animation-delay:-8s;}
+#ashfall span:nth-child(10){left:80%; animation-duration:21s; animation-delay:-17s;}
+#ashfall span:nth-child(11){left:87%; animation-duration:19s; animation-delay:-4s;}
+#ashfall span:nth-child(12){left:93%; animation-duration:24s; animation-delay:-10s;}
+#ashfall span:nth-child(13){left:36%; animation-duration:27s; animation-delay:-19s;}
+#ashfall span:nth-child(14){left:68%; animation-duration:16s; animation-delay:-12s;}
+@keyframes ashDrift{
+  0%{transform:translate3d(0,0,0); opacity:0;}
+  8%{opacity:1;}
+  50%{transform:translate3d(3.5vw,52vh,0);}
+  92%{opacity:.85;}
+  100%{transform:translate3d(-2vw,106vh,0); opacity:0;}
+}
+/* Ashen Throne: exclusive ash-styled victory banner */
+body.cxt-ashen-throne .resultbox{border-color:#9aa0ab; background:linear-gradient(180deg, rgba(154,160,171,.20), var(--obsidian2) 65%); box-shadow:0 0 26px rgba(154,160,171,.30);}
+body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200,205,215,.6); letter-spacing:.5px;}
+/* Crown of Embers equipped: ember-burst pack-opening reveal */
+.flip.ember-reveal .face.back{animation:emberBurst .8s ease-out;}
+@keyframes emberBurst{
+  0%{box-shadow:0 0 0 0 rgba(255,150,40,0);}
+  25%{box-shadow:0 0 34px 8px rgba(255,150,40,.75), 0 0 60px 14px rgba(255,90,10,.35);}
+  100%{box-shadow:0 0 0 0 rgba(255,150,40,0);}
+}
+
 </style>
 <!-- build14: identity pack styling (avatars, frames, profile card) -->
 <style>
@@ -1009,6 +1083,29 @@ body.cxt-ashen-throne .section h2{color:#ffd97a;}
 /* ---------- toast ---------- */
 .id-toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:120; background:var(--obsidian2); color:#fff; border:1px solid var(--gold); border-radius:11px; padding:10px 18px; font-weight:800; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; max-width:92vw; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.6);}
 .id-toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* =====================================================================
+   build21 — Royal Radiance animated shimmer, profile-card perks,
+   New Year gift toast, PayPal-only anchors
+   ===================================================================== */
+/* Royal Radiance: ANIMATED shimmer — a moving light sweep rides the
+   ring wherever the avatar renders (standings, profile, cards). */
+.avf-gloss-royal .av-ring{overflow:hidden;}
+.avf-gloss-royal .av-ring::after{
+  content:""; position:absolute; inset:-45%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,244,200,.95) 32deg, transparent 74deg, transparent 180deg, rgba(255,244,200,.55) 214deg, transparent 258deg);
+  animation:radiantSweep 3.6s linear infinite;
+}
+@keyframes radiantSweep{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+/* Radiant border on the public profile card */
+.pcard.pcard-radiant{border:2px solid #e8c766; box-shadow:0 0 26px rgba(232,199,102,.5), 0 18px 50px rgba(0,0,0,.7);}
+.pcard .crown-badge{font-size:18px; filter:drop-shadow(0 0 6px rgba(255,170,40,.8));}
+/* New Year frame gift notice */
+.gift-toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(24px); z-index:130; background:linear-gradient(160deg, #2a1e05, var(--obsidian2)); color:#fff; border:2px solid var(--gold); border-radius:13px; padding:12px 20px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease; max-width:92vw; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.65); display:flex; flex-direction:column; gap:3px;}
+.gift-toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.gift-toast b{color:var(--gold); font-size:16px;}
+/* PayPal-only shop anchors (prestige/frames) */
+.paypal-anchor{min-height:40px; margin-top:8px;}
 
 </style>
 <!-- build14: story mode styling (section + cinematic player) -->
@@ -1541,6 +1638,7 @@ body.cxt-ashen-throne .section h2{color:#ffd97a;}
 
 <div class="detail" id="detail">
   <div class="panel">
+    <div class="detail-bg" id="detailBg" aria-hidden="true"></div>
     <div class="dart"><img id="detailImg" alt="ZYRAX card"></div>
     <div class="dinfo">
       <div class="dname" id="detailName">—</div>
@@ -3836,10 +3934,11 @@ function openPack(){
     packEl.classList.remove("shaking");
     reveal.innerHTML = "";
     lastSummary = null; lastPulledMeta = []; renderSummary();
+    var emberReveal = !!(window.ZYRAX_COSMETICS && ZYRAX_COSMETICS.emberReveal && ZYRAX_COSMETICS.emberReveal());
     pulled.forEach(function(c, idx){
       var wasOwned = !!col.counts[c.id];
       var wrap = document.createElement("div");
-      wrap.className = "flip";
+      wrap.className = "flip" + (emberReveal ? " ember-reveal" : "");
       wrap.innerHTML = '<div class="inner"><div class="face">' + cardBackHTML() + '</div><div class="face back">' + cardHTML(c, {isNew: !wasOwned}) + '</div></div>';
       reveal.appendChild(wrap);
       setTimeout(function(){ wrap.querySelector(".inner").classList.add("flipped"); SFX.play(revealSound(c.rarity)); }, 350 + idx * 500);
@@ -3852,6 +3951,8 @@ function openPack(){
         if (!col.best || RARITY_RANK[c.rarity] > RARITY_RANK[BY_ID[col.best].rarity]) col.best = c.id;
       });
       col.packs++;
+      /* build21: New Year event gift (see grantPulledCards). */
+      if (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.maybeEventGift) ZYRAX_IDENTITY.maybeEventGift(pulled);
       if (window.ZYRAX_QUESTS) ZYRAX_QUESTS.track("pack_open", {}); /* Track A */
       if (dailyLeft() > 0) { daily.used++; saveDaily(); }
       else Backend.saveBonusPacks(Math.max(0, bonusPacks() - 1));
@@ -3906,13 +4007,17 @@ function grantPulledCards(pulled){
   reveal.innerHTML = "";
   lastSummary = null;
   lastPulledMeta = pulled.map(function (c) { return {id: c.id, isNew: !col.counts[c.id]}; });
+  var emberReveal = !!(window.ZYRAX_COSMETICS && ZYRAX_COSMETICS.emberReveal && ZYRAX_COSMETICS.emberReveal());
   pulled.forEach(function (c, idx) {
     var wrap = document.createElement("div");
-    wrap.className = "flip";
+    wrap.className = "flip" + (emberReveal ? " ember-reveal" : "");
     wrap.innerHTML = '<div class="inner"><div class="face">' + cardBackHTML() + '</div><div class="face back">' + cardHTML(c, {isNew: !col.counts[c.id]}) + '</div></div>';
     reveal.appendChild(wrap);
     setTimeout(function () { wrap.querySelector(".inner").classList.add("flipped"); SFX.play(revealSound(c.rarity)); }, 300 + idx * 450);
   });
+  /* build21: New Year event gift — first in-window pull of a
+     new-year event card grants the event frame free (identity.js). */
+  if (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.maybeEventGift) ZYRAX_IDENTITY.maybeEventGift(pulled);
   pulled.forEach(function (c) {
     if (col.counts[c.id]) { col.counts[c.id]++; col.shards++; }
     else col.counts[c.id] = 1;
@@ -4777,6 +4882,10 @@ function openDetail(id){
   var img = document.getElementById("detailImg");
   img.src = c.art;
   img.style.objectPosition = "center " + artPos(c) + "%";
+  /* build21: the card's own art as a translucent backdrop behind the
+     detail panel's text (dimmed + blurred; the panel stays readable). */
+  var dbg = document.getElementById("detailBg");
+  if (dbg) dbg.style.backgroundImage = "url(\"" + img.src + "\")";
   img.alt = cardName(c);
   document.getElementById("detailName").textContent = cardName(c);
   document.getElementById("detailSub").textContent = otherName(c);
@@ -7381,38 +7490,45 @@ var VAULT_ITEMS = [
 /* Prestige: earn by achievement OR buy in the shop (links pending). */
 var PRESTIGE_ITEMS = [
   { id: "crown-of-embers", kind: "back",  itemId: "crown-of-embers",
-    name_en: "Crown of Embers", name_ar: "تاج الجمر", priceAed: 18.50,
+    name_en: "Crown of Embers", name_ar: "تاج الجمر", priceUSD: 29.88, currency: "USD",
+    perks_en: "Animated ember back · golden name glow · crown descent in 3D battles · ember pack reveals · prestige badge",
+    perks_ar: "خلفية جمر متحركة · توهج ذهبي للاسم · نزول التاج في معارك الـ3D · فتح حزم متوهج · شارة هيبة",
     achievement: "gauntlet-flawless",
     ach_en: "Clear the Gauntlet without losing a single battle",
     ach_ar: "اخلص التحدي من غير ما تخسر ولا معركة",
     promise_en: "Prestige card back — earn it in play, or claim it here.",
     promise_ar: "خلفية كارت هيبة — اكسبها باللعب، أو استلمها من هنا." },
   { id: "ashen-throne", kind: "theme", itemId: "ashen-throne",
-    name_en: "Ashen Throne", name_ar: "العرش الرمادي", priceAed: 15,
+    name_en: "Ashen Throne", name_ar: "العرش الرمادي", priceUSD: 14.99, currency: "USD",
+    perks_en: "Board theme · gentle falling-ash ambience · exclusive ash victory banner",
+    perks_ar: "ثيم ساحة · أجواء رماد متساقط هادية · راية نصر رمادية حصرية",
     achievement: "season-mythic",
     ach_en: "Finish a season in the Mythic band",
     ach_ar: "اختم موسم وانت في فئة الخرافي",
     promise_en: "Prestige board theme — earn it in play, or claim it here.",
     promise_ar: "ثيم ساحة هيبة — اكسبه باللعب، أو استلمه من هنا." },
   { id: "mythic-sovereign", kind: "title", itemId: "mythic-sovereign",
-    name_en: "Mythic Sovereign", name_ar: "السيّد الخرافي", priceAed: 7.50,
+    name_en: "Mythic Sovereign", name_ar: "السيّد الخرافي", priceUSD: 8.49, currency: "USD",
+    perks_en: "Prestige title · golden name in rankings & profile · sovereign badge",
+    perks_ar: "لقب هيبة · اسم ذهبي في التصنيفات والبروفايل · شارة سيادة",
     achievement: "campaign-ch1",
     ach_en: "Clear Adventure Chapter 1",
     ach_ar: "اخلص الفصل الأول من المغامرة",
     promise_en: "Prestige title — earn it in play, or claim it here.",
     promise_ar: "لقب هيبة — اكسبه باللعب، أو استلمه من هنا." }
 ];
-/* Shop products for the prestige items, shaped EXACTLY like the pack
-   products in data.js SHOP_PRODUCTS — except `link` is a PENDING
-   placeholder ("") until the owner creates the Ziina links. The shop
-   renders a "coming soon" button while link is empty; once a link
-   exists, Buy -> pending marker -> Claim runs the same clear-then-
-   grant once-only pattern as packs (app.js claimPurchase). */
+/* Shop products for the prestige items. build21 (owner order
+   2026-12-05): prestige is PayPal-ONLY, priced in USD — there is NO
+   Ziina link for these products, ever. The shop card shows "$X.XX"
+   and payments.js renders a PayPal slot into it (data-paypal-only);
+   grants run through the verified PayPal path (grantPurchased),
+   exactly like the achievement path (earn-or-buy parity). */
 var COSMETIC_PRODUCTS = PRESTIGE_ITEMS.map(function (p) {
   return { id: "cosmetic-" + p.id, kind: "cosmetic", cosmeticId: p.id,
            name_en: p.name_en, name_ar: p.name_ar,
            promise_en: p.promise_en, promise_ar: p.promise_ar,
-           priceAed: p.priceAed, vip: 0, link: "" };
+           perks_en: p.perks_en, perks_ar: p.perks_ar,
+           priceUSD: p.priceUSD, currency: "USD", vip: 0 };
 });
 /* XP: level n requires XP_LEVELS[n-1] total XP. */
 var XP_LEVELS = [0, 50, 120, 220, 350, 520, 740, 1010, 1340, 1740];
@@ -7456,7 +7572,7 @@ var CX_STR = {
     foilApplyShards: "لمّع بـ{n} شظية", foilNone: "لمّع أي كارت تملكه وخلّيه يلمع في مجموعتك ومعاركك.",
     foilDone: "بقى لمّاع ✨", noCards: "مفيش كروت قابلة للتلميع دلوقتي.",
     prestigeLbl: "هيبة — بتتكسب أو بتتشري",
-    prestigeAch: "طريق الكسب: {a}", prestigeShop: "أو من المتجر فوق بسعر {n} درهم",
+    prestigeAch: "طريق الكسب: {a}", prestigeShop: "أو من المتجر فوق بسعر ${n}",
     prestigeOwned: "فتحتها 👑",
     shopSoon: "قريبًا", shopPrestigeTag: "هيبة",
     levelUp: "مستوى جديد! وصلت للمستوى {n} 🎉",
@@ -7478,7 +7594,7 @@ var CX_STR = {
     foilApplyShards: "Apply foil for {n} shards", foilNone: "Make any card you own shine in your collection and battles.",
     foilDone: "Now shining ✨", noCards: "No cards available to foil right now.",
     prestigeLbl: "Prestige — earn it or buy it",
-    prestigeAch: "Earn it: {a}", prestigeShop: "or from the shop above for AED {n}",
+    prestigeAch: "Earn it: {a}", prestigeShop: "or from the shop above for ${n}",
     prestigeOwned: "Unlocked 👑",
     shopSoon: "Coming soon", shopPrestigeTag: "PRESTIGE",
     levelUp: "Level up! You reached level {n} 🎉",
@@ -7626,7 +7742,9 @@ function titleHTML() {
   if (!s.title) return "";
   var t2 = cxById(TITLES, s.title);
   if (!t2) return "";
-  return ' <span class="ptitle">«' + esc(cxName(t2)) + '»</span>';
+  var badge = (s.title === "mythic-sovereign" && s.prestige["mythic-sovereign"])
+    ? ' <span class="sov-badge" title="Mythic Sovereign">♛</span>' : "";
+  return badge + ' <span class="ptitle">«' + esc(cxName(t2)) + '»</span>';
 }
 
 /* ---------- Vault actions ---------- */
@@ -7677,21 +7795,60 @@ function renderShopExtras(grid) {
     var btn;
     if (owned) {
       btn = '<button class="btn" disabled>' + esc(cxT("prestigeOwned")) + '</button>';
-    } else if (p.link) {
-      btn = '<a class="btn gold" href="' + esc(p.link) + '" target="_blank" rel="noopener" data-buy="' + p.id + '">' + esc(t("buyBtn")) + '</a>';
     } else {
-      /* PENDING Ziina link: clearly a placeholder, never a live buy. */
-      btn = '<button class="btn" disabled>' + esc(cxT("shopSoon")) + '</button>';
+      /* build21: PayPal-only — payments.js fills this anchor with a
+         PayPal button charged in USD. No Ziina link exists for
+         prestige products. */
+      btn = '<div class="paypal-anchor" data-paypal-only="' + p.id + '"></div>';
     }
     d.innerHTML =
       '<div class="pevent">' + esc(cxT("shopPrestigeTag")) + '</div>'
       + '<div class="pname2">' + esc(cxName(p)) + '</div>'
-      + '<div class="pprice">' + p.priceAed.toFixed(2) + ' <span>' + esc(t("aed")) + '</span></div>'
+      + '<div class="pprice">$' + p.priceUSD.toFixed(2) + ' <span>USD</span></div>'
       + '<div class="ppromise">' + esc(LANG === "ar" ? p.promise_ar : p.promise_en) + '</div>'
+      + '<div class="ppromise cxperks">' + esc(LANG === "ar" ? p.perks_ar : p.perks_en) + '</div>'
       + '<div class="ppromise">' + esc(fill(cxT("prestigeAch"), { a: item ? (LANG === "ar" ? item.ach_ar : item.ach_en) : "" })) + '</div>'
       + btn;
     grid.appendChild(d);
   });
+}
+
+/* ---------- build21: prestige PERKS (presentation only) ----------
+   Owning a prestige item switches on its presentation perks. Perks
+   are pure CSS/DOM dressing keyed off body classes + two helpers
+   other modules consult (ember reveal, 3D crown descent). They NEVER
+   touch engine state or battle math — earn-or-buy parity: the
+   achievement path and the PayPal path land in the same prestige
+   state, so the perks are identical either way. */
+function perkState() {
+  var s = cxState();
+  return {
+    crown: !!s.prestige["crown-of-embers"],
+    sovereign: !!s.prestige["mythic-sovereign"],
+    crownEquipped: s.back === "crown-of-embers"
+  };
+}
+function syncAshfall() {
+  var s = cxState();
+  var on = s.theme === "ashen-throne";
+  var el = document.getElementById("ashfall");
+  if (on && !el) {
+    el = document.createElement("div");
+    el.id = "ashfall"; el.setAttribute("aria-hidden", "true");
+    var spans = "";
+    for (var i = 0; i < 14; i++) spans += "<span></span>";
+    el.innerHTML = spans;
+    document.body.appendChild(el);
+  } else if (!on && el) {
+    el.parentNode.removeChild(el);
+  }
+}
+function applyPerkClasses() {
+  var pk = perkState();
+  document.body.classList.toggle("perk-crown", pk.crown);
+  document.body.classList.toggle("perk-sovereign", pk.sovereign);
+  document.body.classList.toggle("perk-crown-equipped", pk.crownEquipped);
+  syncAshfall();
 }
 
 /* ---------- rendering ---------- */
@@ -7737,6 +7894,7 @@ function itemGrid(items, ownedList, equippedId, kind) {
 function renderCosmetics() {
   refreshPrestige();
   applyTheme();
+  applyPerkClasses();
   renderLevel();
   var body = document.getElementById("vaultBody");
   var title = document.getElementById("vaultTitle");
@@ -7828,7 +7986,7 @@ function renderCosmetics() {
           + (owned
               ? '<span class="cxlock">' + esc(cxT("prestigeOwned")) + '</span>'
               : '<div class="cxsrc">' + esc(fill(cxT("prestigeAch"), { a: LANG === "ar" ? p.ach_ar : p.ach_en })) + '</div>'
-                + '<div class="cxsrc">' + esc(fill(cxT("prestigeShop"), { n: p.priceAed.toFixed(2) })) + '</div>')
+                + '<div class="cxsrc">' + esc(fill(cxT("prestigeShop"), { n: p.priceUSD.toFixed(2) })) + '</div>')
           + '</div>';
       }).join("") + '</div>';
 
@@ -7867,6 +8025,7 @@ if (vaultBody) {
 }
 
 window.ZYRAX_COSMETICS = {
+  COSMETIC_PRODUCTS: COSMETIC_PRODUCTS,
   render: renderCosmetics,
   onLangChange: renderCosmetics,
   renderShopExtras: renderShopExtras,
@@ -7888,6 +8047,9 @@ window.ZYRAX_COSMETICS = {
   titleLabel: titleLabel,
   backLabel: backLabel,
   titleHTML: titleHTML,
+  perks: perkState,
+  emberReveal: function () { return perkState().crownEquipped; },
+  crownDescent: function () { return perkState().crown; },
   _debug: {
     state: cxState, xp: function () { return Backend.getXp(); },
     buyVaultItem: buyVaultItem, applyFoil: applyFoil,
@@ -7972,26 +8134,24 @@ var FRAMES = [
   { id: "frame-gloss-royal", tier: "gloss", css: "avf-gloss-royal", name_en: "Royal Radiance", name_ar: "إشعاع الملوك",
     src_en: "Prestige frame — from the shop", src_ar: "إطار هيبة — من المتجر", product: "frame-gloss-royal" },
   { id: "frame-event-newyear", tier: "event", css: "avf-event-newyear", name_en: "New Year 2027", name_ar: "رأس السنة ٢٠٢٧",
-    src_en: "New Year event — 3 hard quests, or the shop during the event", src_ar: "حدث رأس السنة — ٣ مهام صعبة، أو المتجر أثناء الحدث", product: "frame-event-newyear" }
+    src_en: "New Year event gift — pull a New Year event card during the event, or finish the 3 event quests", src_ar: "هدية حدث رأس السنة — افتح كارت حدث أثناء الحدث، أو كمل مهام الحدث الـ٣", product: "frame-event-newyear" }
 ];
 function frameById(id) {
   for (var i = 0; i < FRAMES.length; i++) if (FRAMES[i].id === id) return FRAMES[i];
   return null;
 }
-/* Frame shop products — shaped like cosmetics' COSMETIC_PRODUCTS:
-   link "" is a PENDING placeholder (coming-soon button) until the
-   owner creates the Ziina links. NO URLs are invented here. */
+/* Frame shop products. build21 (owner order 2026-12-05): the Royal
+   Radiance frame is PayPal-ONLY, priced in USD — no Ziina link. The
+   New Year 2027 frame is NOT a product at all any more: it is an
+   event GIFT (see maybeEventGift) plus the event-quest earn route. */
 var FRAME_PRODUCTS = [
   { id: "frame-gloss-royal", kind: "frame", frameId: "frame-gloss-royal",
     name_en: "Royal Radiance Frame", name_ar: "إطار إشعاع الملوك",
     promise_en: "A glossy prestige frame for your avatar — earn the look of royalty.",
     promise_ar: "إطار هيبة لمّاع لصورتك — خُد هيبة الملوك.",
-    priceAed: 12, vip: 0, link: "" },
-  { id: "frame-event-newyear", kind: "frame", frameId: "frame-event-newyear", eventOnly: true,
-    name_en: "New Year 2027 Frame", name_ar: "إطار رأس السنة ٢٠٢٧",
-    promise_en: "A frost-and-gold event frame — only during the New Year event.",
-    promise_ar: "إطار حدث من صقيع ودهب — أثناء حدث رأس السنة بس.",
-    priceAed: 9.50, vip: 0, link: "" }
+    perks_en: "Animated shimmer · radiant ring in standings & profile · radiant profile-card border",
+    perks_ar: "لمعة متحركة · حلقة مشعة في التصنيفات والبروفايل · حد مشع لبطاقة ملفك",
+    priceUSD: 19.99, currency: "USD", vip: 0 }
 ];
 function frameProductById(id) {
   for (var i = 0; i < FRAME_PRODUCTS.length; i++) if (FRAME_PRODUCTS[i].id === id) return FRAME_PRODUCTS[i];
@@ -8060,7 +8220,7 @@ var ID_STR = {
     equip: "استخدم", equipped: "مستخدم ✓", locked: "مقفل",
     eventInWindow: "الحدث شغال دلوقتي — كمل المهام دي واكسب الإطار:", eventDone: "كملت مهام الحدث — الإطار بقى بتاعك 🎉",
     eventOutWindow: "إطار حدث رأس السنة — كان بييجي أثناء الحدث بس، ودلوقتي بقى ذكرى للي كسبوه.",
-    eventBuyNote: "أو من المتجر أثناء الحدث بـ{price} درهم.",
+    eventBuyNote: "أو افتح كارت حدث من أي حزمة أثناء الحدث وخده هدية.",
     showcaseLbl: "كارت البطل — واجهة ملفك", showcaseNone: "من غير كارت بطل",
     statsLbl: "أرقامك", statGames: "معارك", statWins: "فوز", statRating: "التصنيف", statBest: "أعلى تصنيف",
     viewCard: "شوف بطاقتك", close: "إغلاق",
@@ -8070,7 +8230,9 @@ var ID_STR = {
     linkFail: "ما نفعش الربط دلوقتي — جرب تاني بعد شوية.",
     pcLevel: "المستوى {n}", pcHero: "البطل", pcNoHero: "البطل لسه ما صحيش — العب القصة.",
     pcShowcase: "كارت البطل", pcTitleNone: "من غير لقب", vipTierLbl: "VIP {tier}",
-    shopSoon: "قريبًا"
+    shopSoon: "قريبًا",
+    giftFrameTitle: "هدية رأس السنة!",
+    giftFrameText: "فتحت كارت حدث — وإطار رأس السنة ٢٠٢٧ بقى بتاعك هدية. هتلاقيه في إطارات صورتك."
   },
   en: {
     title: "Profile", sub: "Your name, avatar and frame — the face other players see in the Arena and the standings.",
@@ -8086,7 +8248,7 @@ var ID_STR = {
     equip: "Equip", equipped: "Equipped ✓", locked: "Locked",
     eventInWindow: "The event is live — finish these quests to earn the frame:", eventDone: "Event quests complete — the frame is yours 🎉",
     eventOutWindow: "A New Year event frame — it was only earnable during the event, and now belongs to those who won it.",
-    eventBuyNote: "Or from the shop during the event for AED {price}.",
+    eventBuyNote: "Or pull a New Year event card from any pack during the event and get it as a gift.",
     showcaseLbl: "Champion card — your profile showcase", showcaseNone: "No showcase card",
     statsLbl: "Your numbers", statGames: "Battles", statWins: "Wins", statRating: "Rating", statBest: "Best rating",
     viewCard: "View your card", close: "Close",
@@ -8096,7 +8258,9 @@ var ID_STR = {
     linkFail: "Linking didn't work just now — try again in a bit.",
     pcLevel: "Level {n}", pcHero: "Hero", pcNoHero: "The hero hasn't awakened yet — play the Story.",
     pcShowcase: "Champion card", pcTitleNone: "No title", vipTierLbl: "VIP {tier}",
-    shopSoon: "Coming soon"
+    shopSoon: "Coming soon",
+    giftFrameTitle: "New Year gift!",
+    giftFrameText: "You pulled an event card — the New Year 2027 frame is yours as a gift. Find it in your avatar frames."
   }
 };
 function idT(k) { var tbl = ID_STR[LANG] || ID_STR.en; return tbl[k] || ID_STR.en[k] || k; }
@@ -8221,7 +8385,9 @@ function myPublicProfile() {
     level: myLevel(),
     showcaseCardId: p.showcaseCardId || null,
     heroElement: hero.element, heroLevel: hero.level,
-    collection: tradeCollection
+    collection: tradeCollection,
+    /* build21 perks: crown badge on the public profile card */
+    prestigeCrown: !!(window.ZYRAX_COSMETICS && ZYRAX_COSMETICS.perks && ZYRAX_COSMETICS.perks().crown)
   };
 }
 
@@ -8234,12 +8400,43 @@ function grantFrame(id) {
 function grantPurchasedFrame(frameId) {
   var f = frameById(frameId);
   if (!f) return false;
-  /* The event frame may only be BOUGHT inside its window (a claim
-     filed in-window still honours — the pending marker's timestamp
-     is checked by the caller path in app.js; here we accept when the
-     event quests are complete too). */
-  if (f.tier === "event" && !eventWindowOpen(idNow()) && !eventQuestsComplete()) return false;
+  /* build21: the event frame is NOT purchasable (gift + quests only);
+     purchase-grants for it are refused outright. */
+  if (f.tier === "event") return false;
   return grantFrame(frameId);
+}
+
+/* ---------- build21: New Year frame as an EVENT GIFT ----------
+   During the event window, the FIRST time a pack pull (any source)
+   contains a New Year event card (cards flagged event:"new-year",
+   arriving with Expansion 1), the New Year 2027 frame is granted
+   free, together with the card, with a gift notice. One gift per
+   player, ever; already-owned copies (e.g. via the event quests)
+   keep working. Outside the window nothing is granted. */
+function maybeEventGift(pulled) {
+  if (!pulled || !pulled.length) return false;
+  if (!eventWindowOpen(idNow())) return false;
+  var p = prof();
+  if (p.framesOwned.indexOf(EVENT_FRAME.frameId) >= 0) return false;
+  var hit = pulled.some(function (c) { return c && c.event === "new-year"; });
+  if (!hit) return false;
+  grantFrame(EVENT_FRAME.frameId);
+  showGiftNotice();
+  return true;
+}
+function showGiftNotice() {
+  var old = document.getElementById("giftToast");
+  if (old) old.parentNode.removeChild(old);
+  var el = document.createElement("div");
+  el.id = "giftToast";
+  el.className = "gift-toast";
+  el.innerHTML = "<b>\u{1F381} " + esc(idT("giftFrameTitle")) + "</b><span>" + esc(idT("giftFrameText")) + "</span>";
+  document.body.appendChild(el);
+  setTimeout(function () { el.classList.add("show"); }, 30);
+  setTimeout(function () {
+    el.classList.remove("show");
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
+  }, 5200);
 }
 function refreshFrameUnlocks() {
   var p = prof();
@@ -8391,9 +8588,11 @@ function openProfileCard(pub, stats) {
   if (!ov || !body) return;
   pub = pub || {};
   stats = stats || {};
+  body.classList.toggle("pcard-radiant", pub.frameId === "frame-gloss-royal");
+  body.classList.toggle("pcard-crown", !!pub.prestigeCrown);
   var h = '<button type="button" class="pcard-x" id="pcardClose" aria-label="' + esc(idT("close")) + '">✕</button>';
   h += '<div class="pcard-head">' + avatarHTML(pub, "big") + '<div class="pcard-id">'
-    + '<div class="pcard-name">' + esc(pub.name || "Wanderer") + '</div>'
+    + '<div class="pcard-name">' + esc(pub.name || "Wanderer") + (pub.prestigeCrown ? ' <span class="crown-badge" title="Crown of Embers">\u{1F451}</span>' : '') + '</div>'
     + '<div class="pcard-title">' + (pub.titleId && titleName(pub.titleId) ? "«" + esc(titleName(pub.titleId)) + "»" : esc(idT("pcTitleNone"))) + '</div>'
     + '<div class="pcard-lvl">' + esc(fill(idT("pcLevel"), { n: pub.level || 1 })) + '</div></div></div>';
   if (pub.showcaseCardId && typeof BY_ID !== "undefined" && BY_ID[pub.showcaseCardId]) {
@@ -8451,24 +8650,21 @@ function renderFrameShopExtras(grid) {
   var p = prof();
   FRAME_PRODUCTS.forEach(function (prod) {
     var owned = p.framesOwned.indexOf(prod.frameId) >= 0;
-    var inWindow = eventWindowOpen(idNow());
     var d = document.createElement("div");
     d.className = "product prestige";
     var btn;
     if (owned) {
       btn = '<button class="btn" disabled>' + esc(idT("equipped")) + '</button>';
-    } else if (prod.eventOnly && !inWindow) {
-      btn = '<button class="btn" disabled>' + esc(idT("locked")) + '</button>';
-    } else if (prod.link) {
-      btn = '<a class="btn gold" href="' + esc(prod.link) + '" target="_blank" rel="noopener" data-buy="' + prod.id + '">' + esc(t("buyBtn")) + '</a>';
     } else {
-      btn = '<button class="btn" disabled>' + esc(idT("shopSoon")) + '</button>';
+      /* build21: PayPal-only in USD — payments.js fills this anchor. */
+      btn = '<div class="paypal-anchor" data-paypal-only="' + prod.id + '"></div>';
     }
     d.innerHTML =
-      '<div class="pevent">' + esc(prod.eventOnly ? idT("frameEvent") : idT("frameGloss")) + '</div>'
+      '<div class="pevent">' + esc(idT("frameGloss")) + '</div>'
       + '<div class="pname2">' + esc(LANG === "ar" ? prod.name_ar : prod.name_en) + '</div>'
-      + '<div class="pprice">' + Number(prod.priceAed).toFixed(2) + ' <span>' + esc(t("aed")) + '</span></div>'
+      + '<div class="pprice">$' + Number(prod.priceUSD).toFixed(2) + ' <span>USD</span></div>'
       + '<div class="ppromise">' + esc(LANG === "ar" ? prod.promise_ar : prod.promise_en) + '</div>'
+      + '<div class="ppromise cxperks">' + esc(LANG === "ar" ? prod.perks_ar : prod.perks_en) + '</div>'
       + btn;
     grid.appendChild(d);
   });
@@ -8540,7 +8736,7 @@ function renderIdentity() {
             extra = '<div class="id-evq">' + EVENT_QUESTS.map(function (q) {
               var cur = Math.min(ep[q.kind] || 0, q.n);
               return '<div class="id-evq-row">' + (cur >= q.n ? "✓ " : "") + esc(LANG === "ar" ? q.text_ar : q.text_en) + ' — ' + cur + '/' + q.n + '</div>';
-            }).join("") + '<div class="id-hint">' + esc(fill(idT("eventBuyNote"), { price: "9.50" })) + '</div></div>';
+            }).join("") + '<div class="id-hint">' + esc(idT("eventBuyNote")) + '</div></div>';
           } else {
             extra = '<div class="id-hint">' + esc(idT("eventOutWindow")) + '</div>';
           }
@@ -8671,6 +8867,7 @@ document.addEventListener("click", function (e) {
 });
 
 window.ZYRAX_IDENTITY = {
+  FRAME_PRODUCTS: FRAME_PRODUCTS,
   render: renderIdentity,
   onLangChange: renderIdentity,
   avatarHTML: avatarHTML,
@@ -8684,10 +8881,12 @@ window.ZYRAX_IDENTITY = {
   productById: frameProductById,
   grantPurchasedFrame: grantPurchasedFrame,
   renderShopExtras: renderFrameShopExtras,
+  maybeEventGift: maybeEventGift,
   linkProvider: linkProvider,
   _debug: {
     state: prof, validateName: validateName, vipTier: myVipTier,
-    grantFrame: grantFrame, setPhoto: setPhoto, saveUsername: saveUsername,
+    grantFrame: grantFrame, grantPurchasedFrame: grantPurchasedFrame,
+    setPhoto: setPhoto, saveUsername: saveUsername,
     eventProgress: eventProgress, eventQuestsComplete: eventQuestsComplete,
     refreshFrameUnlocks: refreshFrameUnlocks, syncEventProgress: syncEventProgress
   }
@@ -9717,6 +9916,13 @@ renderStory();
 "use strict";
 /* =====================================================================
    ZYRAX build15 — PAYMENTS: PayPal Checkout + server-side verification
+   build21: per-product CURRENCIES. The 5 AED packs charge in AED via
+   Ziina links + PayPal. The four prestige/frame products are
+   PayPal-ONLY in USD (owner order 2026-12-05; the New Year frame is
+   not sold at all). The PayPal SDK is loaded once per currency under
+   its own namespace (paypalAED / paypalUSD). A display-only FX layer
+   annotates shop prices with an approximate local-currency estimate;
+   the charge currency/amount never changes.
    ---------------------------------------------------------------------
    The owner asked (2026-12-04) for a second web payment method besides
    the Ziina payment links — one where the system KNOWS who paid and
@@ -9782,17 +9988,26 @@ function cloudReady() {
 }
 
 /* ---------- the one product table ----------
-   productId -> { priceAED (number), ziinaLink } built from the three
-   existing catalogues. Prices come from the catalogues themselves —
-   the Edge Function carries its own server-side copy and re-checks
-   the amount, so a tampered client price buys nothing. */
+   productId -> { price, currency, ziinaLink } built from the three
+   existing catalogues. Packs carry priceAed (charge AED); prestige
+   cosmetics + the royal frame carry priceUSD + currency "USD"
+   (charge USD, PayPal only, no Ziina link). Prices come from the
+   catalogues themselves — the Edge Function carries its own
+   server-side copy and re-checks amount AND currency, so a tampered
+   client price buys nothing. */
 function paymentProducts() {
   var out = {};
   function add(p) {
     if (!p || !p.id) return;
+    if (p.currency === "USD") {
+      var usd = parseFloat(p.priceUSD);
+      if (!(usd > 0)) return;
+      out[p.id] = { id: p.id, price: usd, priceUSD: usd, currency: "USD", ziinaLink: "" };
+      return;
+    }
     var price = parseFloat(p.priceAed);
     if (!(price > 0)) return;
-    out[p.id] = { id: p.id, priceAED: price, ziinaLink: p.url || p.link || "" };
+    out[p.id] = { id: p.id, price: price, priceAED: price, currency: "AED", ziinaLink: p.url || p.link || "" };
   }
   (window.SHOP_PRODUCTS || []).forEach(add);
   if (window.ZYRAX_COSMETICS && ZYRAX_COSMETICS.COSMETIC_PRODUCTS) {
@@ -9815,7 +10030,9 @@ var PAY_STR = {
     verifyFailed: "We couldn't verify that payment yet. If money left your account, reopen the game in a moment — verified payments deliver automatically.",
     needCloud: "PayPal checkout needs the online account — connect to the cloud first (guest sign-in is automatic when the game is online).",
     ziinaVerifiedBtn: "Pay with Ziina (instant delivery)",
-    ziinaCreating: "Opening secure Ziina checkout…"
+    ziinaCreating: "Opening secure Ziina checkout…",
+    fxNote: "Prices are charged in AED or USD exactly as shown; the ≈ local figure is an estimate for guidance only.",
+    fxApprox: "≈ {amount} {cur}"
   },
   ar: {
     paypalBtn: "PayPal",
@@ -9825,7 +10042,9 @@ var PAY_STR = {
     verifyFailed: "مش قادرين نتحقق من الدفعة دي دلوقتي. لو الفلوس اتخصمت، افتح اللعبة كمان شوية — الدفعات المتأكدة بتتسلّم تلقائيًا.",
     needCloud: "دفع PayPal محتاج الحساب الأونلاين — اتصل بالسحابة الأول (دخول الضيف تلقائي لما اللعبة تكون أونلاين).",
     ziinaVerifiedBtn: "ادفع بـ Ziina (تسليم فوري)",
-    ziinaCreating: "بنفتح دفع Ziina الآمن…"
+    ziinaCreating: "بنفتح دفع Ziina الآمن…",
+    fxNote: "الأسعار بتتخصم بالدرهم أو الدولار زي ما هي مكتوبة بالظبط؛ الرقم المحلي اللي جنبها تقريبي للإرشاد بس.",
+    fxApprox: "≈ {amount} {cur}"
   }
 };
 function payT(key) {
@@ -9915,24 +10134,34 @@ function verifyAndGrant(provider, orderId, productId) {
   });
 }
 
-/* ---------- PayPal SDK (lazy) + buttons --------------------------- */
-var paypalSdkPromise = null;
-function loadPaypalSdk() {
-  if (window.paypal && window.paypal.Buttons) return Promise.resolve(window.paypal);
-  if (paypalSdkPromise) return paypalSdkPromise;
-  paypalSdkPromise = new Promise(function (resolve, reject) {
+/* ---------- PayPal SDK (lazy, one namespace per currency) ---------
+   PayPal's JS SDK binds ONE currency per load. The shop charges AED
+   (packs) and USD (prestige), so the SDK is loaded per currency under
+   a data-namespace (window.paypalAED / window.paypalUSD) and each
+   button renders from the namespace matching its product currency. */
+var paypalSdkPromises = {};
+function loadPaypalSdk(currency) {
+  currency = currency || PAYMENTS.paypal.currency;
+  var ns = "paypal" + currency;
+  if (window[ns] && window[ns].Buttons) return Promise.resolve(window[ns]);
+  if (currency === PAYMENTS.paypal.currency && window.paypal && window.paypal.Buttons) {
+    return Promise.resolve(window.paypal);
+  }
+  if (paypalSdkPromises[currency]) return paypalSdkPromises[currency];
+  paypalSdkPromises[currency] = new Promise(function (resolve, reject) {
     var s = document.createElement("script");
     s.src = PAYMENTS.paypal.sdkUrl + "?client-id=" + encodeURIComponent(PAYMENTS.paypal.clientId) +
-            "&currency=" + encodeURIComponent(PAYMENTS.paypal.currency) + "&intent=capture";
-    s.onload = function () { resolve(window.paypal); };
-    s.onerror = function () { paypalSdkPromise = null; reject(new Error("paypal sdk failed to load")); };
+            "&currency=" + encodeURIComponent(currency) + "&intent=capture";
+    s.setAttribute("data-namespace", ns);
+    s.onload = function () { resolve(window[ns] || window.paypal); };
+    s.onerror = function () { delete paypalSdkPromises[currency]; reject(new Error("paypal sdk failed to load")); };
     document.head.appendChild(s);
   });
-  return paypalSdkPromise;
+  return paypalSdkPromises[currency];
 }
 
 function renderPaypalButton(container, info) {
-  loadPaypalSdk().then(function (paypal) {
+  loadPaypalSdk(info.currency).then(function (paypal) {
     if (!paypal || !paypal.Buttons || container.dataset.paypalDone) return;
     container.dataset.paypalDone = "1";
     paypal.Buttons({
@@ -9940,7 +10169,7 @@ function renderPaypalButton(container, info) {
       createOrder: function (data, actions) {
         return actions.order.create({
           purchase_units: [{
-            amount: { currency_code: PAYMENTS.paypal.currency, value: info.priceAED.toFixed(2) },
+            amount: { currency_code: info.currency, value: info.price.toFixed(2) },
             custom_id: info.id,
             description: "ZYRAX — " + info.id
           }]
@@ -9978,8 +10207,9 @@ function renderPaymentButtons(grid) {
       card.appendChild(slot);
       renderPaypalButton(slot, info);
     }
-    /* Ziina verified (API-intent) button — dormant behind its flag. */
-    if (PAYMENTS.ziinaApi.enabled && info.ziinaLink !== undefined && !card.querySelector(".ziina-api-btn")) {
+    /* Ziina verified (API-intent) button — dormant behind its flag;
+       AED products only (Ziina settles in AED). */
+    if (PAYMENTS.ziinaApi.enabled && info.currency === "AED" && !card.querySelector(".ziina-api-btn")) {
       var zb = document.createElement("button");
       zb.type = "button";
       zb.className = "btn small ghost ziina-api-btn";
@@ -9989,6 +10219,123 @@ function renderPaymentButtons(grid) {
       card.appendChild(zb);
     }
   });
+  /* build21: PayPal-only products (prestige/frames) render a bare
+     anchor (data-paypal-only) instead of a Ziina buy anchor — fill it
+     with a PayPal slot charged in the product's own currency. */
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-paypal-only]"), function (a) {
+    var id = a.getAttribute("data-paypal-only");
+    var info = table[id];
+    if (!info || !ppOn) return;
+    if (!a.querySelector(".paypal-slot")) {
+      var slot = document.createElement("div");
+      slot.className = "paypal-slot";
+      slot.setAttribute("data-paypal-for", id);
+      a.appendChild(slot);
+      renderPaypalButton(slot, info);
+    }
+  });
+  annotateShopPrices(grid);
+}
+
+/* ---------- build21: localized price DISPLAY (estimates only) -----
+   The charge price/currency printed on each card never changes. Next
+   to it we add an approximate figure in the visitor's local currency:
+   country from a free IP-geolocation lookup (ipapi.co, no key, 2.5s
+   timeout, silent failure), cached 24h in localStorage; unknown
+   location -> USD display. Conversion uses a small static table.
+   Rendering is NEVER blocked on the lookup: cards render at once,
+   and the shop re-renders once when the country lands. */
+var FX_KEY = "zyrax_p21_fx_v1";
+var FX_RATES = {   /* per 1 AED / per 1 USD */
+  USD: { aed: 0.2723, usd: 1 }, EUR: { aed: 0.2507, usd: 0.921 },
+  GBP: { aed: 0.2147, usd: 0.789 }, AED: { aed: 1, usd: 3.6725 },
+  EGP: { aed: 13.14, usd: 48.25 }, SAR: { aed: 1.021, usd: 3.75 },
+  KWD: { aed: 0.0837, usd: 0.3075 }, INR: { aed: 22.83, usd: 83.85 },
+  PHP: { aed: 15.93, usd: 58.52 }, PKR: { aed: 75.9, usd: 278.8 },
+  TRY: { aed: 9.42, usd: 34.6 }
+};
+var FX_COUNTRY = { US: "USD", GB: "GBP", AE: "AED", EG: "EGP", SA: "SAR", KW: "KWD",
+  IN: "INR", PH: "PHP", PK: "PKR", TR: "TRY",
+  DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", IE: "EUR", AT: "EUR",
+  BE: "EUR", PT: "EUR", GR: "EUR", FI: "EUR", PL: "EUR" };
+var fxCountry = null;      /* ISO country once known */
+var fxStarted = false;
+function fxLocalCurrency() {
+  if (!fxCountry) return "USD";               /* unknown -> USD (owner rule) */
+  return FX_COUNTRY[fxCountry] || "USD";
+}
+function fxLoadCache() {
+  try {
+    var raw = localStorage.getItem(FX_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && o.cc && (Date.now() - (o.ts || 0)) < 24 * 3600 * 1000) fxCountry = o.cc;
+  } catch (e) {}
+}
+function fxDetect() {
+  if (fxStarted) return;
+  fxStarted = true;
+  fxLoadCache();
+  if (fxCountry) return;
+  try {
+    var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var to = ctl ? setTimeout(function () { ctl.abort(); }, 2500) : null;
+    fetch("https://ipapi.co/json/", ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (to) clearTimeout(to);
+        if (j && j.country_code) {
+          fxCountry = String(j.country_code).toUpperCase();
+          try { localStorage.setItem(FX_KEY, JSON.stringify({ cc: fxCountry, ts: Date.now() })); } catch (e) {}
+          var grid = document.getElementById("shopGrid");
+          if (grid && typeof renderShop === "function") renderShop();
+        }
+      })
+      .catch(function () { if (to) clearTimeout(to); /* silent: USD display */ });
+  } catch (e) { /* silent: USD display */ }
+}
+function fxEstimate(amount, fromCurrency) {
+  var local = fxLocalCurrency();
+  if (local === fromCurrency) return null;
+  var row = FX_RATES[local];
+  if (!row) return null;
+  var rate = fromCurrency === "USD" ? row.usd : row.aed;
+  var v = amount * rate;
+  var txt = v >= 100 ? String(Math.round(v)) : v.toFixed(2);
+  return fill(payT("fxApprox"), { amount: txt, cur: local });
+}
+function annotateShopPrices(grid) {
+  if (!grid) return;
+  fxDetect();
+  var table = paymentProducts();
+  Array.prototype.forEach.call(grid.querySelectorAll(".product"), function (card) {
+    var anchor = card.querySelector("[data-buy], [data-paypal-only]");
+    if (!anchor) return;
+    var id = anchor.getAttribute("data-buy") || anchor.getAttribute("data-paypal-only");
+    var info = table[id];
+    if (!info) return;
+    var priceEl = card.querySelector(".pprice");
+    if (!priceEl) return;
+    var old = card.querySelector(".pprice-fx");
+    if (old) old.parentNode.removeChild(old);
+    var est = fxEstimate(info.price, info.currency);
+    if (!est) return;
+    var d = document.createElement("div");
+    d.className = "pprice-fx";
+    d.textContent = est;
+    priceEl.parentNode.insertBefore(d, priceEl.nextSibling);
+  });
+  var shop = grid.parentNode;
+  if (shop && !document.getElementById("fxNote")) {
+    var note = document.createElement("p");
+    note.className = "note fx-note";
+    note.id = "fxNote";
+    note.textContent = payT("fxNote");
+    shop.appendChild(note);
+  } else if (shop) {
+    var n2 = document.getElementById("fxNote");
+    if (n2) n2.textContent = payT("fxNote");
+  }
 }
 
 /* ---------- Ziina API-intent flow (dormant until enabled) ----------
@@ -10053,6 +10400,10 @@ window.ZYRAX_PAYMENTS = {
   verifyAndGrant: verifyAndGrant,
   grantPaidProduct: grantPaidProduct,
   _debug: {
+    fxEstimate: fxEstimate,
+    fxLocalCurrency: fxLocalCurrency,
+    fxSetCountry: function (cc) { fxCountry = cc || null; },
+    loadSdk: loadPaypalSdk,
     setClientId: function (id) { PAYMENTS.paypal.clientId = id || ""; },
     setZiinaApi: function (on) { PAYMENTS.ziinaApi.enabled = !!on; },
     ledger: function () { return Backend.getPayments(); },
@@ -10111,6 +10462,7 @@ var SOC_STR = {
     addFriend: "Add friend", requestSent: "Request sent", friendsAlready: "Friends",
     accept: "Accept", decline: "Decline", remove: "Remove", challenge: "Challenge",
     requestsIn: "Friend requests", requestsOut: "Sent requests",
+    suggestedTitle: "Suggested players", houseTag: "House player", houseAdded: "Added to your friends (on this device).",
     friendsList: "Your friends", noFriends: "No friends yet — search a username above and say hello.",
     noDeck: "This friend hasn't posted an Arena deck yet.",
     trade: "Trade",
@@ -10144,6 +10496,7 @@ var SOC_STR = {
     accept: "اقبل", decline: "ارفض", remove: "احذف", challenge: "تحدي",
     requestsIn: "طلبات صداقة", requestsOut: "طلبات بعتها",
     friendsList: "أصدقاؤك", noFriends: "مفيش أصدقاء لسه — ابحث عن اسم فوق وقول أهلًا.",
+    suggestedTitle: "لاعبون مقترحون", houseTag: "لاعب الدار", houseAdded: "اتضاف لقايمة أصدقائك (على الجهاز ده).",
     noDeck: "الصديق ده لسه ما نشرش تشكيلة أرينا.",
     trade: "بادل",
     tradeWith: "تبادل مع…", newTrade: "تبادل جديد",
@@ -10182,6 +10535,7 @@ function myKey() {
 }
 var socTab = "friends";
 var searchResults = [];        /* [{id, name}] */
+var directoryCache = [];       /* build21: full player directory from the last sync */
 var nameCache = {};            /* userId -> display name */
 var syncing = false, lastSync = 0;
 
@@ -10218,6 +10572,7 @@ function syncSocial() {
   return Promise.all([api.fetchFriendships(), api.fetchTrades(), api.searchPlayers("")])
     .then(function (parts) {
       var fr = parts[0], tr = parts[1], dir = parts[2];
+      directoryCache = dir.rows || [];
       (dir.rows || []).forEach(function (r) { nameCache[r.id] = r.name; });
       var me = myKey(), st = socState();
       var friends = [], reqIn = [], reqOut = [];
@@ -10555,10 +10910,116 @@ function renderSocial() {
   body.innerHTML = h;
 }
 
+/* ---------- build21: suggested players + house friends ----------
+   The Friends section always offers people to play with:
+   (a) real registered players from the cloud directory (excluding
+       self, friends and pending requests), then (b) topped up with
+       the 8 seeded house rivals presented as house players.
+   Offline / no cloud: house rivals only.
+   HOUSE PLAYER CHOICE (see BUILD21-REPORT.md): house rivals have no
+   account, so "Add" keeps a DEVICE-LOCAL house-friend entry in the
+   social mirror (st.houseFriends — untouched by cloud syncs), and
+   "Challenge" starts an Arena battle against the rival's deck via
+   the existing Arena path (startBattle("arena", rival)). Real
+   players use the normal cloud request flow. */
+function houseFriends(st) { return Array.isArray(st.houseFriends) ? st.houseFriends : []; }
+function rivalById(id) {
+  var list = (typeof arenaRivals === "function") ? arenaRivals() : (window.RIVALS || []);
+  return list.filter(function (r) { return r.id === id; })[0] || null;
+}
+function suggestionsList(st) {
+  var out = [];
+  var blocked = {};
+  st.friends.forEach(function (f) { blocked[f.id] = 1; });
+  st.requestsOut.forEach(function (r) { blocked[r.id] = 1; });
+  st.requestsIn.forEach(function (r) { blocked[r.id] = 1; });
+  houseFriends(st).forEach(function (f) { blocked["house:" + f.rivalId] = 1; });
+  if (cloudOn()) {
+    var me = myKey();
+    directoryCache.forEach(function (d) {
+      if (!d || !d.id || d.id === me || blocked[d.id]) return;
+      blocked[d.id] = 1;
+      out.push({ kind: "user", id: d.id, name: d.name || nameCache[d.id] || "Wanderer" });
+    });
+  }
+  (window.RIVALS || []).forEach(function (r) {
+    if (blocked["house:" + r.id]) return;
+    blocked["house:" + r.id] = 1;
+    out.push({ kind: "house", rivalId: r.id, name: LANG === "ar" ? r.name_ar : r.name_en, rival: r });
+  });
+  return out;
+}
+function renderSuggestions(st) {
+  var list = suggestionsList(st);
+  if (!list.length) return "";
+  var h = "<h3>" + esc(socT("suggestedTitle")) + '</h3><div class="soc-list">';
+  list.forEach(function (sg) {
+    var pub, sub, addBtn, chalBtn;
+    if (sg.kind === "house") {
+      pub = (window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.rivalPublic) ? ZYRAX_IDENTITY.rivalPublic(sg.rival)
+        : { name: sg.name, avatarCardId: null, photo: null, frameId: "frame-plain-ash", titleId: null, level: 1 };
+      sub = esc(socT("houseTag"));
+      addBtn = '<button class="btn small" data-soc-addhouse="' + esc(sg.rivalId) + '">' + esc(socT("addFriend")) + "</button>";
+      chalBtn = '<button class="btn small gold" data-soc-chalhouse="' + esc(sg.rivalId) + '">' + esc(socT("challenge")) + "</button>";
+    } else {
+      pub = { name: sg.name, avatarCardId: null, photo: null, frameId: "frame-plain-ash", titleId: null, level: 1 };
+      sub = "";
+      addBtn = '<button class="btn small" data-soc-add="' + esc(sg.id) + '">' + esc(socT("addFriend")) + "</button>";
+      chalBtn = '<button class="btn small gold" data-soc-challenge="' + esc(sg.id) + '">' + esc(socT("challenge")) + "</button>";
+    }
+    h += '<div class="soc-person">' + avatarFor(pub, "small") +
+      '<div class="soc-person-main"><b>' + esc(sg.name) + "</b>" +
+      (sub ? '<div class="soc-dim">' + sub + "</div>" : "") + "</div>" +
+      addBtn + chalBtn + "</div>";
+  });
+  return h + "</div>";
+}
+function addHouseFriend(rivalId) {
+  var rv = rivalById(rivalId);
+  if (!rv) return;
+  var st = socState();
+  if (!Array.isArray(st.houseFriends)) st.houseFriends = [];
+  if (st.houseFriends.some(function (f) { return f.rivalId === rivalId; })) return;
+  st.houseFriends.push({ rivalId: rivalId, name: LANG === "ar" ? rv.name_ar : rv.name_en, since: Date.now() });
+  saveSoc(st);
+  socToast(socT("houseAdded"));
+  renderSocial();
+}
+function removeHouseFriend(rivalId) {
+  var st = socState();
+  st.houseFriends = houseFriends(st).filter(function (f) { return f.rivalId !== rivalId; });
+  saveSoc(st);
+  renderSocial();
+}
+function challengeHouse(rivalId) {
+  var rv = rivalById(rivalId);
+  if (rv && typeof startBattle === "function") {
+    if (window.SFX) SFX.play("arena_challenge");
+    startBattle("arena", rv);
+  }
+}
+function renderHouseFriends(st) {
+  var hf = houseFriends(st);
+  if (!hf.length) return "";
+  var h = '<div class="soc-list">';
+  hf.forEach(function (f) {
+    var rv = rivalById(f.rivalId);
+    var pub = (rv && window.ZYRAX_IDENTITY && ZYRAX_IDENTITY.rivalPublic) ? ZYRAX_IDENTITY.rivalPublic(rv)
+      : { name: f.name, avatarCardId: null, photo: null, frameId: "frame-plain-ash", titleId: null, level: 1 };
+    h += '<div class="soc-person">' + avatarFor(pub, "small") +
+      '<div class="soc-person-main"><b>' + esc(f.name) + '</b><div class="soc-dim">' + esc(socT("houseTag")) + "</div></div>" +
+      '<button class="btn small gold" data-soc-chalhouse="' + esc(f.rivalId) + '">' + esc(socT("challenge")) + "</button>" +
+      '<button class="btn small ghost" data-soc-removehouse="' + esc(f.rivalId) + '">' + esc(socT("remove")) + "</button></div>";
+  });
+  return h + "</div>";
+}
+
 function renderFriends(st) {
   if (!cloudOn()) {
     return '<p class="note">' + esc(socT("needCloud")) + "</p>" +
-           '<p class="note">' + esc(socT("demoNote")) + ' <button class="btn small" data-soc-tab="trades">' + esc(socT("tabTrades")) + "</button></p>";
+           '<p class="note">' + esc(socT("demoNote")) + ' <button class="btn small" data-soc-tab="trades">' + esc(socT("tabTrades")) + "</button></p>" +
+           "<h3>" + esc(socT("friendsList")) + "</h3>" + renderHouseFriends(st) +
+           renderSuggestions(st);
   }
   var h = "";
   h += '<div class="soc-search"><input type="text" id="socSearchInput" placeholder="' + esc(socT("searchPh")) + '" value="">' +
@@ -10610,6 +11071,8 @@ function renderFriends(st) {
     });
     h += "</div>";
   }
+  h += renderHouseFriends(st);
+  h += renderSuggestions(st);
   return h;
 }
 
@@ -10686,6 +11149,12 @@ document.addEventListener("click", function (e) {
   if (tab) { socTab = tab.getAttribute("data-soc-tab"); renderSocial(); return; }
   var add = tg.closest("[data-soc-add]");
   if (add) { sendFriend(add.getAttribute("data-soc-add")); return; }
+  var ah = tg.closest("[data-soc-addhouse]");
+  if (ah) { addHouseFriend(ah.getAttribute("data-soc-addhouse")); return; }
+  var chh = tg.closest("[data-soc-chalhouse]");
+  if (chh) { challengeHouse(chh.getAttribute("data-soc-chalhouse")); return; }
+  var rmh = tg.closest("[data-soc-removehouse]");
+  if (rmh) { removeHouseFriend(rmh.getAttribute("data-soc-removehouse")); return; }
   var ra = tg.closest("[data-soc-reqaccept]");
   if (ra) { respondFriend(ra.getAttribute("data-soc-reqaccept"), true); return; }
   var rd = tg.closest("[data-soc-reqdecline]");
@@ -11510,7 +11979,16 @@ window.ZYRAX_BATTLE3D = (function () {
     var prof = descentProfileOf(rec.card);
     var home = rec.home;
     rec.group.position.set(home.x, home.y + 13.5, home.z);
-    summonFx(home, accentOf(rec.card));
+    /* build21 perk (Crown of Embers, presentation only): the owner's
+       units descend through a crown-gold ring with an ember burst.
+       Purely visual — no game state is read or changed. */
+    var crownFx = rec.side === 0 && typeof window !== "undefined" &&
+      window.ZYRAX_COSMETICS && ZYRAX_COSMETICS.crownDescent && ZYRAX_COSMETICS.crownDescent();
+    summonFx(home, crownFx ? "#ffc23d" : accentOf(rec.card));
+    if (crownFx) {
+      burst(new T.Vector3(home.x, 2.4, home.z), { color: 0xff8c2e, n: 26, speed: 2.2, up: 2.6, size: .16, ttl: .8 });
+      burst(new T.Vector3(home.x, 3.4, home.z), { color: 0xffc23d, n: 14, speed: 1.4, up: 1.8, size: .12, ttl: .7 });
+    }
     if (prof.spiral) rec.pivot.rotation.y = -1.5;
     tween(prof.dur, function (k) {
       rec.group.position.y = lerp(home.y + 13.5, home.y, k);
@@ -12951,10 +13429,22 @@ if (typeof window !== "undefined" && window.document) {
       if (!el || el.style.display === "none") return;
       if (e.target === el) {
         var p = buildPanel();
+        if (p.style.display !== "none" && p.style.display !== "") { p.style.display = "none"; return; }
+        /* build21: the panel used to anchor with insetInlineEnd
+           computed from the RIGHT edge — in RTL that resolves to the
+           left side and pushed the panel off the phone screen. Anchor
+           with an explicit clamped LEFT instead: show first (so
+           offsetWidth is real), then clamp fully inside the viewport
+           in both LTR and RTL. */
+        p.style.display = "block";
         var rect = el.getBoundingClientRect();
+        var w = p.offsetWidth || 290;
+        var left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - w - 8));
         p.style.top = (rect.bottom + window.scrollY + 6) + "px";
-        p.style.insetInlineEnd = Math.max(8, window.innerWidth - rect.right) + "px";
-        p.style.display = p.style.display === "none" ? "block" : "none";
+        p.style.left = left + "px";
+        p.style.right = "auto";
+        p.style.insetInlineEnd = "auto";
+        p.style.insetInlineStart = "auto";
       } else if (panel && !panel.contains(e.target)) {
         panel.style.display = "none";
       }

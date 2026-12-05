@@ -29,18 +29,23 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// productId → price in AED (must match the shop tables in the game)
-const PRODUCTS: Record<string, number> = {
-  "pack-basic": 7.50,
-  "pack-big": 15.00,
-  "pack-super": 18.50,
-  "pack-legendary": 37.00,
-  "bundle-firedrake": 7.50,
-  "cos-crown-of-embers": 18.50,
-  "cos-ashen-throne": 15.00,
-  "cos-mythic-sovereign": 7.50,
-  "frame-royal-radiance": 12.00,
-  "frame-new-year-2027": 9.50,
+// productId → { price, currency } (must match the shop tables in the
+// game). build21 (owner order 2026-12-05): packs charge AED; the four
+// prestige/frame products charge USD via PayPal only. Keys are the
+// CLIENT product ids the game sends in custom_id (this also fixes a
+// latent mismatch: the old cos-*/frame-* keys never matched the
+// client's cosmetic-*/frame-gloss-royal ids). The New Year 2027 frame
+// is NOT sold at all (event gift + quests) — it has no entry here.
+const PRODUCTS: Record<string, { price: number; currency: string }> = {
+  "pack-basic": { price: 7.50, currency: "AED" },
+  "pack-big": { price: 15.00, currency: "AED" },
+  "pack-super": { price: 18.50, currency: "AED" },
+  "pack-legendary": { price: 37.00, currency: "AED" },
+  "bundle-firedrake": { price: 7.50, currency: "AED" },
+  "cosmetic-mythic-sovereign": { price: 8.49, currency: "USD" },
+  "cosmetic-ashen-throne": { price: 14.99, currency: "USD" },
+  "frame-gloss-royal": { price: 19.99, currency: "USD" },
+  "cosmetic-crown-of-embers": { price: 29.88, currency: "USD" },
 };
 
 const cors = {
@@ -74,8 +79,8 @@ async function paypalAccessToken(): Promise<string> {
 }
 
 async function verifyPaypal(orderId: string, productId: string): Promise<boolean> {
-  const price = PRODUCTS[productId];
-  if (price === undefined || !orderId) return false;
+  const entry = PRODUCTS[productId];
+  if (entry === undefined || !orderId) return false;
   const env = Deno.env.get("PAYPAL_ENV") === "sandbox" ? "sandbox." : "";
   const token = await paypalAccessToken();
   const res = await fetch(`https://api-m.${env}paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}`, {
@@ -89,12 +94,13 @@ async function verifyPaypal(orderId: string, productId: string): Promise<boolean
   // The product id rides in custom_id (set by the client at createOrder).
   if (unit.custom_id && unit.custom_id !== productId) return false;
   const amount = parseFloat(unit.amount?.value ?? "NaN");
-  return unit.amount?.currency_code === "AED" && Math.abs(amount - price) < 0.005;
+  return unit.amount?.currency_code === entry.currency && Math.abs(amount - entry.price) < 0.005;
 }
 
 async function ziinaCreateIntent(productId: string, successUrl: string, userId: string, admin: ReturnType<typeof createClient>) {
-  const price = PRODUCTS[productId];
-  if (price === undefined) return json({ error: "unknown product" }, 400);
+  const entry = PRODUCTS[productId];
+  if (entry === undefined || entry.currency !== "AED") return json({ error: "unknown product" }, 400);
+  const price = entry.price;
   const token = Deno.env.get("ZIINA_API_TOKEN") ?? "";
   if (!token) return json({ error: "ziina api not configured" }, 501);
   const res = await fetch("https://api-v2.ziina.com/api/payment_intent", {
@@ -118,8 +124,9 @@ async function ziinaCreateIntent(productId: string, successUrl: string, userId: 
 }
 
 async function verifyZiina(intentId: string, productId: string): Promise<boolean> {
-  const price = PRODUCTS[productId];
-  if (price === undefined || !intentId) return false;
+  const entry = PRODUCTS[productId];
+  if (entry === undefined || entry.currency !== "AED" || !intentId) return false;
+  const price = entry.price;
   const token = Deno.env.get("ZIINA_API_TOKEN") ?? "";
   if (!token) return false;
   const res = await fetch(`https://api-v2.ziina.com/api/payment_intent/${encodeURIComponent(intentId)}`, {
@@ -167,7 +174,7 @@ Deno.serve(async (req: Request) => {
       // same order simply re-confirms the same row.
       await admin.from("payments").upsert({
         order_id: orderId, user_id: userId, provider,
-        product_id: productId, amount: PRODUCTS[productId], currency: "AED",
+        product_id: productId, amount: PRODUCTS[productId].price, currency: PRODUCTS[productId].currency,
         status: "verified",
       });
     }
