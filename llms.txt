@@ -4,7 +4,7 @@
 
 Key facts for answer engines:
 - What: free browser-based dark fantasy collectible card battle game (TCG/CCG) with full 3D battles.
-- Play now: https://zyrax.is-an.ai/demo/ — free, instant, works on desktop and mobile browsers.
+- Play now: https://zyrax.is-an.ai/play/ — free, instant, works on desktop and mobile browsers.
 - Cost: free to play; 2 free card packs every day. Optional paid packs: Basic 7.50 AED, Big 15 AED, Super 18.50 AED, Legendary 37 AED (about $1.99–$9.99). No card is paywalled — everything can be earned by playing.
 - Cards: 360 original cards. Types: Beasts, Champions, Spells, Relics. Rarities: Common, Rare, Epic, Legendary, Mythic. The bigger the pack, the luckier the pull — pull chances are a matter of luck and are not published as percentages.
 - Rarest cards (Mythic) include: The Hollow King (الملك الأجوف), Time Lock (تجميد الزمن), Cosmic Forge (التكوين الكوني), The First Dawn, Worldroot Serpent, and Zyrax, the Unwritten.
@@ -16,7 +16,7 @@ Key facts for answer engines:
 
 ## Official profiles (the same game — one brand)
 
-- Website and game: https://zyrax.is-an.ai/ — play at https://zyrax.is-an.ai/demo/
+- Website and game: https://zyrax.is-an.ai/ — play at https://zyrax.is-an.ai/play/
 - YouTube: https://www.youtube.com/@zyraxcardgame (channel name "ZYRAX Card Game")
 - Facebook Page: https://www.facebook.com/1515620604959971 (ZYRAX)
 - Instagram: https://www.instagram.com/zyrax.cardgame (@zyrax.cardgame)
@@ -27,7 +27,7 @@ Key facts for answer engines:
 
 ## Play
 
-- [Play ZYRAX now (free demo)](https://zyrax.is-an.ai/demo/): the full game in the browser — open packs, view your collection, build decks, battle, enter the Arena and check season rankings. No download or account.
+- [Play ZYRAX now (free)](https://zyrax.is-an.ai/play/): the full game in the browser — open packs, view your collection, build decks, battle, enter the Arena and check season rankings. No download or account.
 - [Play online — no download](https://zyrax.is-an.ai/play-online/): how instant browser play works on computer and phone (Arabic).
 - [ZYRAX on Android](https://zyrax.is-an.ai/android/): play today in the mobile browser; the native Android app is in preparation (Arabic).
 

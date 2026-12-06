@@ -2,7 +2,7 @@
 
 ## What ZYRAX is
 
-ZYRAX (Arabic: زيراكس) is a free dark fantasy card battle game — a digital trading card game (TCG) / collectible card game (CCG) — developed and published by BP Games. It runs entirely in a web browser at https://zyrax.is-an.ai with no download, no installation and no sign-up. The playable game is at https://zyrax.is-an.ai/demo/ and works on desktop and mobile browsers. The website and the game are bilingual: English and Arabic. The game's slogan is "ZYRAX — Awaken Your Power."
+ZYRAX (Arabic: زيراكس) is a free dark fantasy card battle game — a digital trading card game (TCG) / collectible card game (CCG) — developed and published by BP Games. It runs entirely in a web browser at https://zyrax.is-an.ai with no download, no installation and no sign-up. The playable game is at https://zyrax.is-an.ai/play/ and works on desktop and mobile browsers. The website and the game are bilingual: English and Arabic. The game's slogan is "ZYRAX — Awaken Your Power."
 
 ZYRAX is not the 1985 Commodore 64 game "Zyrax", not "Zizerax", not "Zyperax", and not the Splinterlands card "ZYRX". The ZYRAX card game by BP Games exists only at zyrax.is-an.ai.
 
@@ -152,7 +152,7 @@ A: بطاقات Mythic الثلاث (الأندر على الإطلاق): تجم
 ## Site map of content
 
 - Home: https://zyrax.is-an.ai/
-- Play (the game): https://zyrax.is-an.ai/demo/
+- Play (the game): https://zyrax.is-an.ai/play/
 - How to play: https://zyrax.is-an.ai/how-to-play/
 - All cards: https://zyrax.is-an.ai/cards/ (Arabic edition: https://zyrax.is-an.ai/characters/)
 - Pack prices: https://zyrax.is-an.ai/packs/
