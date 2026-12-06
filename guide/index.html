@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The complete ZYRAX game guide: all 360 cards, the 3-lane battle system, energy, deck rules, game modes (Arena, campaign, Story, Gauntlet, Daily Challenge), packs and the free-to-play model." />
+    <meta name="keywords" content="zyrax guide, zyrax game guide, zyrax rules, zyrax cards, zyrax modes, zyrax arena, zyrax gauntlet, zyrax faq" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://zyrax.is-an.ai/guide/" />
+<meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="ZYRAX" />
+<meta property="og:title" content="ZYRAX Game Guide — 360 Cards, Battles, Modes & FAQ" />
+<meta property="og:description" content="Everything about ZYRAX in one page: 360 cards, 3-lane battles, deck rules, Arena, campaign, Story, Gauntlet, Daily Challenge, packs and how the free-to-play model works." />
+<meta property="og:url" content="https://zyrax.is-an.ai/guide/" />
+<meta property="og:image" content="https://zyrax.is-an.ai/art/drake.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ZYRAX Game Guide — 360 Cards, Battles, Modes & FAQ" />
+<meta name="twitter:description" content="Everything about ZYRAX in one page: 360 cards, 3-lane battles, deck rules, Arena, campaign, Story, Gauntlet, Daily Challenge, packs and how the free-to-play model works." />
+<meta name="twitter:image" content="https://zyrax.is-an.ai/art/drake.webp" />
+<title>ZYRAX Game Guide — 360 Cards, Battles, Modes &amp; FAQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{--obsidian:#111111;--obsidian-2:#17171c;--blood:#a30d20;--blood-bright:#d21f36;
+--silver:#bfc3cc;--silver-dim:#9aa0ab;--void:#6337a8;--gold:#c9a227;--gold-bright:#eec95a;
+--ink:#eceef2;--line:#2c2c38;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--obsidian);color:var(--ink);
+font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--silver)}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,13,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:1.25rem;padding:.55rem 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand-name{font-family:"Cinzel",serif;font-weight:800;font-size:1.3rem;letter-spacing:.22em}
+.brand-rune{color:var(--blood-bright);font-size:1.1rem}
+.nav-links{margin-left:auto;display:flex;gap:.25rem;flex-wrap:wrap}
+.nav-links a{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.14em;
+text-transform:uppercase;font-size:.95rem;text-decoration:none;color:var(--silver);
+padding:.55rem .8rem;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:#1e1e26;color:var(--ink)}
+.nav-links a.cta{border:1px solid var(--gold);color:var(--gold-bright)}
+main{padding:2.5rem 0 3rem}
+h1{font-family:"Cinzel",serif;font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:.2rem 0 .6rem}
+h2{font-family:"Cinzel",serif;font-size:1.5rem;margin:2.2rem 0 .6rem;color:var(--gold-bright)}
+h3{font-family:"Cinzel",serif;font-size:1.15rem;margin:1.4rem 0 .4rem}
+.lede{color:var(--silver);font-size:1.15rem;max-width:60ch}
+.eyebrow{color:var(--blood-bright);font-family:"Barlow Condensed",sans-serif;font-weight:700;
+letter-spacing:.22em;text-transform:uppercase;font-size:.95rem}
+.btn{display:inline-block;background:var(--blood);color:#fff;text-decoration:none;font-weight:700;
+padding:.7rem 1.4rem;border-radius:10px;margin-top:.6rem}
+.btn.gold{background:var(--gold);color:#111}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.tcg-card{background:var(--obsidian-2);border:1px solid var(--line);border-top:4px solid var(--frame,#888);
+border-radius:var(--radius);padding:1rem}
+.tcg-card img{border-radius:8px;margin-bottom:.6rem;width:100%}
+.tcg-card h3{margin:.1rem 0 .2rem;font-size:1.15rem}
+.tcg-card .ar{color:var(--silver-dim);font-size:.95rem}
+.tcg-card .meta{color:var(--silver-dim);font-size:.9rem;margin:.1rem 0}
+.tcg-card .gem{color:var(--gem,#888);font-weight:700}
+.tcg-card .stats{font-weight:700;margin:.3rem 0}
+.tcg-card .ability{font-size:.95rem}
+.tcg-card .flavor{font-size:.95rem;color:var(--silver-dim);font-style:italic}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--silver-dim)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--silver-dim);font-size:.95rem}
+.foot-links{display:flex;gap:1.25rem;flex-wrap:wrap;margin:0 0 1rem}
+.foot-links a{color:var(--silver);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+.badge{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;
+font-size:.85rem;letter-spacing:2px;padding:3px 12px;border-radius:20px}
+.price-old{color:var(--silver-dim);text-decoration:line-through}
+.price-new{color:var(--gold-bright);font-weight:900;font-size:1.6rem}
+.note{background:#1a1410;border:1px solid var(--gold);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}
+</style>
+
+
+<style>
+/* ZYRAX mobile nav fix (2026-12-04): hamburger + collapsible link panel on small screens; desktop header unchanged */
+.nav-toggle,.nav-mobile-cta{display:none}
+@media (max-width:820px){
+.nav-inner{flex-wrap:wrap}
+.nav-mobile-cta{display:inline-flex;align-items:center;margin-inline-start:auto;min-height:44px;padding:.5rem .95rem;border:1px solid var(--gold,#c9a227);border-radius:8px;color:var(--gold-bright,#eec95a);text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;white-space:nowrap}
+[dir="rtl"] .nav-mobile-cta{letter-spacing:0;text-transform:none;font-weight:700}
+.nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:46px;min-height:44px;margin-inline-start:.55rem;padding:0;background:#1e1e26;color:#eceef2;border:1px solid var(--line,#2c2c38);border-radius:8px;font-size:1.3rem;line-height:1;cursor:pointer}
+.nav-links{display:none;flex-basis:100%;flex-direction:column;flex-wrap:nowrap;gap:0;margin:0;max-height:calc(100vh - 70px);overflow-y:auto;padding:.3rem 0 .55rem}
+.nav-links.open{display:flex}
+.nav-links a{display:flex;align-items:center;width:100%;min-height:48px;padding:.8rem .9rem;border-top:1px solid var(--line,#2c2c38);border-radius:0}
+.nav-links a.cta{border-radius:8px}
+}
+</style>
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"ZYRAX Game Guide","url":"https://zyrax.is-an.ai/guide/","inLanguage":["en","ar"],"description":"The complete ZYRAX game guide: 360 cards, the 3-lane battle system, deck rules, game modes, packs and the free-to-play model.","isPartOf":{"@type":"WebSite","name":"ZYRAX","url":"https://zyrax.is-an.ai/"}},{"@type":"FAQPage","inLanguage":["en","ar"],"mainEntity":[{"@type":"Question","name":"How many cards are in ZYRAX?","acceptedAnswer":{"@type":"Answer","text":"ZYRAX has 360 original cards: 151 Beasts, 122 Champions, 50 Spells and 37 Relics, across five rarities — 158 Common, 106 Rare, 58 Epic, 26 Legendary and 12 Mythic."}},{"@type":"Question","name":"How does a ZYRAX battle work?","acceptedAnswer":{"@type":"Answer","text":"You build a deck of exactly 20 cards and battle across 3 lanes. Each side defends a Core with 20 HP. Your energy equals the turn number (up to 10) and you draw 1 card per turn. Bring the enemy Core to 0 HP to win; if neither Core falls within 60 turns, the side with the higher Core HP wins."}},{"@type":"Question","name":"Is ZYRAX free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full game is free in your browser with no download. You get 2 free packs every day, plus 2 more per day by watching an ad. Paid packs are optional, and every card can be earned by playing."}},{"@type":"Question","name":"What game modes does ZYRAX have?","acceptedAnswer":{"@type":"Answer","text":"Training battles against the AI, the 10-node campaign Ashes of the Fallen Crown, Story mode, the asynchronous Arena with monthly Elo seasons, the Gauntlet draft challenge, a Daily Challenge, quests, expeditions, and trading with friends."}},{"@type":"Question","name":"How do I report a bug or contact the ZYRAX team?","acceptedAnswer":{"@type":"Answer","text":"Email zyraxgame@zohomail.com with your username, your device and browser, and what happened."}}]}]}</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+<a class="brand" href="/"><span class="brand-rune">&#9670;</span><span class="brand-name">ZYRAX</span></a>
+<a class="nav-mobile-cta" href="/play/">Play Now</a><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button><div class="nav-links">
+<a href="/cards/">Cards</a><a href="/how-to-play/">How to Play</a>
+<a href="/new-year-event/">New Year Event</a><a href="/packs/">Pack Prices</a><a href="/vs/">ZYRAX vs Rivals</a><a href="/android/">ZYRAX Android</a><a href="/games-like-hearthstone/">Games Like Hearthstone</a><a href="/strongest-cards/">Strongest Cards</a><a href="/mythic-cards/">Mythic Cards</a><a href="/games-like-yugioh/">Games Like Yu-Gi-Oh!</a><a href="/digital-card-games/">Digital Card Games</a><a href="/free-card-game/">Free Card Game</a><a href="/best-free-card-games/">Best Free Card Games</a><a href="/dark-fantasy-card-game/">Dark Fantasy</a><a href="/characters/">Characters</a><a href="/faq/">FAQ</a><a href="/games-like-magic/">Games Like Magic</a><a href="/games-like-pokemon/">Games Like Pokémon</a><a href="/play-online/">Play Online</a><a href="/play/" class="cta">Play Now</a>
+</div></div></nav>
+<main><div class="wrap">
+<p class="eyebrow">Game Guide</p>
+<h1>ZYRAX — The Complete Game Guide</h1>
+<p class="lede">ZYRAX is a dark fantasy trading card game by BP Games. Collect 360 original cards,
+build a 20-card deck, and battle across three lanes to break the enemy Core. This page is the
+complete, official guide: the cards, the battle system, every game mode, and how the
+free-to-play model works.</p>
+<p><a class="btn" href="/play/">Play ZYRAX free now</a>
+<a class="btn ghost" href="/cards/">See all 360 cards</a></p>
+
+<h2>The cards: 360 originals</h2>
+<p>Every card in ZYRAX is original artwork created for the game. There are four types:</p>
+<table>
+<tr><th>Type</th><th>Cards</th><th>What they do</th></tr>
+<tr><td>Beast</td><td>151</td><td>Wild creatures bound to the ten elements of the shattered world — Fire, Ice, Nature, Tide, Gale, Abyss, Storm, Stone, Void and Radiant. The backbone of any deck.</td></tr>
+<tr><td>Champion</td><td>122</td><td>Heroes and warriors who fight beside your beasts.</td></tr>
+<tr><td>Spell</td><td>50</td><td>One-shot effects that turn a battle in a single play.</td></tr>
+<tr><td>Relic</td><td>37</td><td>Artifacts that stay in play and shape the whole game.</td></tr>
+</table>
+<p>Five rarities decide how hard a card is to find in packs. Rarity in ZYRAX is a matter of luck —
+no percentages are published: the higher the rarity, the harder the card is to pull.</p>
+<table>
+<tr><th>Rarity</th><th>Cards in the game</th><th>Pack luck</th></tr>
+<tr><td>Common</td><td>158</td><td>Turns up all the time</td></tr>
+<tr><td>Rare</td><td>106</td><td>Much rarer</td></tr>
+<tr><td>Epic</td><td>58</td><td>Rare</td></tr>
+<tr><td>Legendary</td><td>26</td><td>Very rare</td></tr>
+<tr><td>Mythic</td><td>12</td><td>Rarest of all</td></tr>
+</table>
+<p>The frame color on a card is its type; the gem is its rarity. Browse every card, with stats and
+abilities in English and Arabic, in the <a href="/cards/">card gallery</a> and the
+<a href="/characters/">characters gallery</a>.</p>
+
+<h2>Building your deck</h2>
+<ul>
+<li><b>Exactly 20 cards</b> per deck.</li>
+<li><b>Up to 2 copies</b> of the same card — and only <b>1 copy</b> of any Legendary or Mythic card.</li>
+<li>You can save several decks and switch between them before a battle.</li>
+</ul>
+
+<h2>How a battle works</h2>
+<ul>
+<li><b>Three lanes.</b> Play your units onto the three lanes to attack and defend.</li>
+<li><b>Cores with 20 HP.</b> Each side defends a Core with 20 health. A unit with no enemy unit in front of it strikes the enemy Core for its ATK.</li>
+<li><b>Energy (mana) grows every turn.</b> Your energy equals the turn number, up to 10, and you draw 1 card per turn. Cards are played by spending energy equal to their cost.</li>
+<li><b>Winning.</b> Bring the enemy Core to 0 HP. If neither Core falls within 60 turns, the side with the higher Core HP wins.</li>
+<li><b>Keywords.</b> Cards carry abilities such as Flying (strikes the Core over non-flying units), Taunt (enemies must attack it first), Ward, Gallop (can attack the turn it is played), Leech and Thorns — each card explains its own ability in the gallery and in game.</li>
+</ul>
+
+<h2>Game modes</h2>
+<table>
+<tr><th>Mode</th><th>What it is</th></tr>
+<tr><td>Training</td><td>Practice battles against the AI while you learn your deck.</td></tr>
+<tr><td>Campaign — Ashes of the Fallen Crown</td><td>A 10-node adventure map with escalating battles.</td></tr>
+<tr><td>Story mode</td><td>A narrated story campaign (chapter 1 live, more chapters in development).</td></tr>
+<tr><td>Arena</td><td>Asynchronous battles against other players' decks, with monthly Elo seasons and season rewards.</td></tr>
+<tr><td>Gauntlet</td><td>Draft a deck on the spot and beat 5 guardians in a row.</td></tr>
+<tr><td>Daily Challenge</td><td>One seeded battle that is the same for every player that day, with a daily leaderboard.</td></tr>
+<tr><td>Quests &amp; streaks</td><td>Daily quests and login streaks that reward steady play.</td></tr>
+<tr><td>Expeditions</td><td>Send your heroes out between battles for extra rewards.</td></tr>
+<tr><td>Trading &amp; friends</td><td>Add friends and trade cards with other players.</td></tr>
+</table>
+
+<h2>Packs and the free-to-play model</h2>
+<p>ZYRAX is free to play: the full game runs in your browser, and every card can be earned by playing.</p>
+<ul>
+<li>Every pack you open gives you <b>3 cards</b>.</li>
+<li>You get <b>2 free packs every day</b>, plus <b>2 more per day</b> by watching an ad (30 seconds apart).</li>
+<li>Duplicate cards turn into <b>Shards</b>, which you use to craft cards or fuse the ones you own — no pull is ever wasted.</li>
+<li>Paid packs are optional and simply speed up collecting. See the <a href="/packs/">pack page</a> for what is on sale.</li>
+<li>From 19 December 2026 to 1 January 2027, the New Year event adds <b>17 limited event cards</b> to packs, available only during the event window.</li>
+</ul>
+
+<h2>Devices and browsers</h2>
+<p>ZYRAX runs in any modern browser on phone, tablet and desktop — no download or install is needed,
+and you can install it as an app (PWA) from your browser. Play as a guest, or create an account
+(email, Google or Facebook) to keep your collection on the server and use it on any device.
+An Android app is coming to Google Play.</p>
+
+<h2>Feedback and bug reports</h2>
+<p>Found a bug, or have an idea for the game? Email
+<a href="mailto:zyraxgame@zohomail.com">zyraxgame@zohomail.com</a> with your username, your device
+and browser, and what happened. See also the <a href="/privacy/">privacy policy</a> and the
+<a href="/data-deletion/">data deletion page</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How many cards are in ZYRAX?</h3>
+<p>360 original cards: 151 Beasts, 122 Champions, 50 Spells and 37 Relics — 158 Common, 106 Rare, 58 Epic, 26 Legendary and 12 Mythic.</p>
+<h3>How does a ZYRAX battle work?</h3>
+<p>Build a deck of exactly 20 cards and battle across 3 lanes. Each side defends a Core with 20 HP. Your energy equals the turn number (up to 10) and you draw 1 card per turn. Bring the enemy Core to 0 HP to win; if neither Core falls within 60 turns, the side with the higher Core HP wins.</p>
+<h3>Is ZYRAX free to play?</h3>
+<p>Yes. The full game is free in your browser with no download. You get 2 free packs every day, plus 2 more per day by watching an ad. Paid packs are optional, and every card can be earned by playing.</p>
+<h3>What game modes does ZYRAX have?</h3>
+<p>Training battles against the AI, the 10-node campaign Ashes of the Fallen Crown, Story mode, the asynchronous Arena with monthly Elo seasons, the Gauntlet draft challenge, a Daily Challenge, quests, expeditions, and trading with friends.</p>
+<h3>How do I report a bug or contact the ZYRAX team?</h3>
+<p>Email <a href="mailto:zyraxgame@zohomail.com">zyraxgame@zohomail.com</a> with your username, your device and browser, and what happened.</p>
+
+<div dir="rtl" lang="ar">
+<h2>الدليل بالعربية</h2>
+<p>ZYRAX لعبة بطاقات فانتازيا مظلمة من تطوير BP Games. اجمع 360 بطاقة أصلية، وابنِ مجموعة من 20 بطاقة،
+وقاتل على 3 مسارات لتدمير نواة الخصم.</p>
+<h3>الكروت</h3>
+<p>أربعة أنواع: وحش (Beast) — 151 بطاقة مرتبطة بعناصر العالم العشرة (نار، جليد، طبيعة، مدّ، عاصفة هوائية، هاوية، إعصار، حجر، فراغ، إشعاع)،
+بطل (Champion) — 122، تعويذة (Spell) — 50، أثر (Relic) — 37. وخمس درجات ندرة: 158 شائعة (Common)، 106 نادرة (Rare)،
+58 ملحمية (Epic)، 26 أسطورية (Legendary)، 12 خرافية (Mythic). الندرة مسألة حظ من غير نسب معلنة: كلما ارتفعت الندرة صعب إيجاد الكارت.</p>
+<h3>قواعد المجموعة والمعركة</h3>
+<p>المجموعة 20 بطاقة بالضبط، بحد أقصى نسختين من الكارت نفسه — ونسخة واحدة فقط من أي كارت أسطوري أو خرافي.
+كل طرف يدافع عن نواة بـ 20 نقطة صحة، والطاقة تساوي رقم الدور (حتى 10)، وتسحب بطاقة كل دور.
+تفوز بتدمير نواة الخصم؛ وإذا لم تسقط أي نواة خلال 60 دوراً، يفوز صاحب النواة الأعلى صحة.</p>
+<h3>أوضاع اللعب</h3>
+<p>تدريب ضد الذكاء الاصطناعي، حملة «رماد التاج الساقط» من 10 مراحل، وضع القصة، الأرينا (مبارزات غير متزامنة ضد مجموعات لاعبين آخرين مع مواسم Elo شهرية)،
+التحدي (Gauntlet) ببناء مجموعة فوري ومواجهة 5 حراس، التحدي اليومي، المهام وسلاسل الدخول، البعثات، والتبادل والأصدقاء.</p>
+<h3>الحزم واللعب المجاني</h3>
+<p>اللعبة كاملة مجانية في المتصفح، وكل كارت يمكن كسبه باللعب. كل حزمة تفتحها تعطيك 3 بطاقات، وتحصل على حزمتين مجانيتين كل يوم،
+وحزمتين إضافيتين يومياً بمشاهدة إعلان (بينهما 30 ثانية). الكروت المكررة تتحول إلى شظايا (Shards) تستخدمها في صناعة الكروت أو دمجها.
+الحزم المدفوعة اختيارية وتسرّع الجمع فقط. ومن 19 ديسمبر 2026 إلى 1 يناير 2027 يضيف حدث رأس السنة 17 بطاقة حدث محدودة إلى الحزم خلال فترة الحدث فقط.</p>
+<h3>الأجهزة والتواصل</h3>
+<p>تعمل اللعبة في أي متصفح حديث على الهاتف والتابلت والكمبيوتر، ويمكن تثبيتها كتطبيق (PWA) من المتصفح، وتطبيق أندرويد قادم على Google Play.
+للإبلاغ عن خطأ أو إرسال ملاحظات: <a href="mailto:zyraxgame@zohomail.com">zyraxgame@zohomail.com</a></p>
+</div>
+</div></main>
+<footer><div class="wrap">
+
+<div class="foot-links"><a href="/">Home</a><a href="/cards/">Card Gallery</a>
+<a href="/how-to-play/">How to Play</a><a href="/new-year-event/">New Year Event</a>
+<a href="/packs/">Pack Prices</a><a href="/vs/">ZYRAX vs Rivals</a><a href="/android/">ZYRAX Android</a><a href="/games-like-hearthstone/">Games Like Hearthstone</a><a href="/strongest-cards/">Strongest Cards</a><a href="/mythic-cards/">Mythic Cards</a><a href="/play/">Play Now</a></div>
+<p><b>TEEN</b> — Ages 13+. In-Game Purchases (Includes Random Items).<br>
+ZYRAX is a dark fantasy trading card game by BP Games. All card art in ZYRAX is original artwork created for the game.<br>
+Paid packs with random items are not available in Belgium and the Netherlands.<br>
+&copy; BP Games. ZYRAX and the ZYRAX rune are marks of BP Games.</p>
+</div></footer>
+
+<script>
+/* ZYRAX mobile nav fix: toggle the header link panel */
+(function(){var btn=document.querySelector('.nav-toggle');if(!btn)return;var links=btn.parentNode.querySelector('.nav-links');if(!links)return;btn.addEventListener('click',function(){var open=links.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('open');btn.setAttribute('aria-expanded','false');}});})();
+</script>
+</body>
+</html>
