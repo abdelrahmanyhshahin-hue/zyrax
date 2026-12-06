@@ -34,17 +34,26 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 // prestige/frame products charge USD via PayPal only. Keys are the
 // CLIENT product ids the game sends in custom_id (this also fixes a
 // latent mismatch: the old cos-*/frame-* keys never matched the
-// client's cosmetic-*/frame-gloss-royal ids). The New Year 2027 frame
-// is NOT sold at all (event gift + quests) — it has no entry here.
-const PRODUCTS: Record<string, { price: number; currency: string }> = {
-  "pack-basic": { price: 7.50, currency: "AED" },
-  "pack-big": { price: 15.00, currency: "AED" },
-  "pack-super": { price: 18.50, currency: "AED" },
-  "pack-legendary": { price: 37.00, currency: "AED" },
-  "bundle-firedrake": { price: 7.50, currency: "AED" },
+// client's cosmetic-*/frame-gloss-royal ids). build37 (owner decision
+// 2026-12-06): the New Year 2027 frame IS sold — "frame-event-newyear"
+// at $4.99 USD; a purchased copy is permanent (the 30-day expiry
+// applies to the event GIFT copy only).
+// build37 (PayPal audit 2026-12-06): PayPal's Orders API does not
+// support AED, so pack orders arrive in USD at the game's static rate
+// (1 AED = 0.2723 USD — the "≈ USD" figure printed on each card). The
+// `paypal` sub-entry is what verifyPaypal checks; the top-level
+// price/currency stays AED for the Ziina branch. Amounts must match
+// payments.js paypalPrice exactly.
+const PRODUCTS: Record<string, { price: number; currency: string; paypal?: { price: number; currency: string } }> = {
+  "pack-basic": { price: 7.50, currency: "AED", paypal: { price: 2.04, currency: "USD" } },
+  "pack-big": { price: 15.00, currency: "AED", paypal: { price: 4.08, currency: "USD" } },
+  "pack-super": { price: 18.50, currency: "AED", paypal: { price: 5.04, currency: "USD" } },
+  "pack-legendary": { price: 37.00, currency: "AED", paypal: { price: 10.08, currency: "USD" } },
+  "bundle-firedrake": { price: 7.50, currency: "AED", paypal: { price: 2.04, currency: "USD" } },
   "cosmetic-mythic-sovereign": { price: 8.49, currency: "USD" },
   "cosmetic-ashen-throne": { price: 14.99, currency: "USD" },
   "frame-gloss-royal": { price: 19.99, currency: "USD" },
+  "frame-event-newyear": { price: 4.99, currency: "USD" },
   "cosmetic-crown-of-embers": { price: 29.88, currency: "USD" },
 };
 
@@ -94,7 +103,11 @@ async function verifyPaypal(orderId: string, productId: string): Promise<boolean
   // The product id rides in custom_id (set by the client at createOrder).
   if (unit.custom_id && unit.custom_id !== productId) return false;
   const amount = parseFloat(unit.amount?.value ?? "NaN");
-  return unit.amount?.currency_code === entry.currency && Math.abs(amount - entry.price) < 0.005;
+  // build37: PayPal orders for packs are placed in USD (AED is not a
+  // PayPal currency) — check against the per-provider expectation
+  // when one is configured; Ziina keeps the AED expectation above.
+  const expect = entry.paypal ?? entry;
+  return unit.amount?.currency_code === expect.currency && Math.abs(amount - expect.price) < 0.005;
 }
 
 async function ziinaCreateIntent(productId: string, successUrl: string, userId: string, admin: ReturnType<typeof createClient>) {
