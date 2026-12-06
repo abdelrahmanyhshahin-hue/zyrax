@@ -21039,5 +21039,75 @@ try {
   }
 } catch (e) {}
 </script>
+<!-- =====================================================================
+     ZYRAX — first-party play counter (Traffic Experiments, bet B0)
+     ---------------------------------------------------------------------
+     Paste this whole block into a page just before </body>.
+     Counted pages: the landing page (page = "/") and /play/
+     (page = "/play/") — the page value is taken from location.pathname
+     at runtime, so the SAME snippet works unchanged on both.
+
+     Design (fixed):
+       • Cookieless and aggregate-only — sets no cookies, stores no
+         user id, no IP, no fingerprint. One row per page load.
+       • Sends exactly: page, referrer HOST only (path/query stripped
+         client-side, so no full URLs ever leave the browser),
+         utm_source / utm_medium / utm_campaign from this page's URL.
+       • Fire-and-forget via fetch(keepalive) — chosen over
+         navigator.sendBeacon because sendBeacon cannot set the
+         apikey / Authorization headers PostgREST requires. keepalive
+         lets the request finish even if the visitor navigates away.
+         Wrapped in try/catch with a swallowed .catch — if Supabase
+         is down, the table doesn't exist yet, or the network fails,
+         the page is completely unaffected.
+       • Uses the project's publishable (anon) key — the same key the
+         game already ships in config.js (…Mxu1gD). The play_hits
+         table's RLS allows this key to INSERT only; it can never
+         read rows back.
+     ===================================================================== -->
+<script>
+/* ZYRAX play counter (B0) — insert-only, fire-and-forget */
+(function () {
+  try {
+    var SUPABASE_URL = "https://lrhmcpuegwhwhdhlzlmk.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_3nFk4X_hQwnRKpWGdM3SSQ_OoMxu1gD";
+
+    /* Referrer: keep ONLY the host (e.g. "www.google.com").
+       document.referrer is a full URL — its path/query may contain
+       anything, so it is never sent. Empty/invalid → null (direct). */
+    var referrerHost = null;
+    try {
+      if (document.referrer) referrerHost = new URL(document.referrer).host || null;
+    } catch (e) { referrerHost = null; }
+
+    /* UTM tags from THIS page's URL query string. */
+    var q = new URLSearchParams(location.search);
+    function utm(name) {
+      var v = q.get(name);
+      return v ? v.slice(0, 120) : null; /* cap length, keep rows tidy */
+    }
+
+    var payload = JSON.stringify({
+      page: location.pathname,
+      referrer: referrerHost,
+      utm_source: utm("utm_source"),
+      utm_medium: utm("utm_medium"),
+      utm_campaign: utm("utm_campaign")
+    });
+
+    fetch(SUPABASE_URL + "/rest/v1/play_hits", {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: payload
+    }).catch(function () { /* counter must never break the page */ });
+  } catch (e) { /* counter must never break the page */ }
+})();
+</script>
 </body>
 </html>
