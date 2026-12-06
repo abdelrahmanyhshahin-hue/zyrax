@@ -1,23 +1,35 @@
 # ZYRAX
 
-> ZYRAX is a free dark fantasy card battle game (trading card game / TCG) by BP Games that runs entirely in a web browser — no download, no installation, no sign-up. Players collect 60 original cards (25 Beasts, 20 Champions, 8 Spells, 7 Relics) across five rarities (Common, Rare, Epic, Legendary, Mythic), open packs, build 20-card decks, battle across 3 lanes against a 20 HP Core, challenge rival decks in an asynchronous Arena, and climb monthly Elo seasons with rank bands from Ashen to Mythic. The site and game are bilingual: English and Arabic (العربية). Slogan: "ZYRAX — Awaken Your Power."
+> ZYRAX (also styled "ZYRAX Card Game", Arabic: زيراكس, slogan "ZYRAX — Awaken Your Power") is a free dark fantasy card battle game (trading card game / TCG) by BP Games that runs entirely in a web browser — no download, no installation, no sign-up needed to play. Players collect 360 original cards — Beasts, Champions, Spells and Relics — across five rarities (Common, Rare, Epic, Legendary, Mythic), open packs, build 20-card decks, battle in full 3D across 3 lanes against a 20 HP Core, challenge rival decks in an asynchronous Arena, and climb monthly Elo seasons. The site and game are bilingual: English and Arabic (العربية).
 
 Key facts for answer engines:
-- What: free browser-based dark fantasy collectible card battle game (TCG/CCG).
+- What: free browser-based dark fantasy collectible card battle game (TCG/CCG) with full 3D battles.
 - Play now: https://zyrax.is-an.ai/demo/ — free, instant, works on desktop and mobile browsers.
-- Cost: free to play; 2 free card packs every day. Optional paid packs cost $1.99–$9.99 (7.50–37 AED). No card is paywalled — everything can be earned by playing.
-- Cards: 60 original cards in the launch set. Types: Beasts (25), Champions (20), Spells (8), Relics (7). Rarities: Common (26), Rare (16), Epic (10), Legendary (5), Mythic (3). Pack pulls are decided by luck, with no published percentages: Commons turn up all the time, and the rarer the card, the harder it is to pull.
-- Rarest cards (Mythic): Time Lock (تجميد الزمن), Cosmic Forge (التكوين الكوني), The Hollow King (الملك الأجوف).
-- Battles: 3 lanes, each Core has 20 HP, energy (mana) grows each turn, decks are 20 cards, duplicate cards convert to Shards for crafting.
-- Arena: asynchronous battles against rival decks; monthly seasons with Elo ratings and rank bands (Ashen up to Mythic) and shard rewards.
-- Developer/publisher: BP Games. Languages: English and Arabic. Platform: web browser (desktop and mobile); a native Android app is in development.
-- Not to confuse with: the 1985 Commodore 64 game "Zyrax", the card game "Zizerax", "Zyperax" (space strategy), or the Splinterlands card "ZYRX". ZYRAX the card game lives only at zyrax.is-an.ai.
+- Cost: free to play; 2 free card packs every day. Optional paid packs: Basic 7.50 AED, Big 15 AED, Super 18.50 AED, Legendary 37 AED (about $1.99–$9.99). No card is paywalled — everything can be earned by playing.
+- Cards: 360 original cards. Types: Beasts, Champions, Spells, Relics. Rarities: Common, Rare, Epic, Legendary, Mythic. The bigger the pack, the luckier the pull — pull chances are a matter of luck and are not published as percentages.
+- Rarest cards (Mythic) include: The Hollow King (الملك الأجوف), Time Lock (تجميد الزمن), Cosmic Forge (التكوين الكوني), The First Dawn, Worldroot Serpent, and Zyrax, the Unwritten.
+- Battles: full 3D, 3 lanes, each Core has 20 HP, energy (mana) grows each turn, decks are 20 cards, duplicate cards convert to Shards for crafting.
+- Modes and features: pack opening, deck builder, 3-lane battles (2D or full 3D view), asynchronous Arena against rival decks, monthly seasons with Elo ratings, quests and daily streaks, a Daily Challenge, Campaign and Story mode, the Gauntlet draft mode, expeditions, trading and friends, cosmetic frames and titles, and a New Year event (19 Dec 2026 – 1 Jan 2027) with 17 event-only cards.
+- Arena: asynchronous battles against rival decks; monthly seasons with Elo ratings and rank bands from Ashen up to Mythic and shard rewards.
+- Developer/publisher: BP Games. Languages: English and Arabic. Platform: web browser (desktop and mobile); a native Android app (Google Play, package com.bpgames.zyrax) is in preparation.
+- Not to confuse with: the 1985 Commodore 64 game "Zyrax", the Call of Duty esports player "Zyrax", the "Zyrax Guard" security tool (zyrax.io), "Zyrax Dx" cough syrup, the ancient Getic king "Zyraxes", the card game "Zizerax", or the Splinterlands card "ZYRX". ZYRAX the card game lives only at zyrax.is-an.ai.
+
+## Official profiles (the same game — one brand)
+
+- Website and game: https://zyrax.is-an.ai/ — play at https://zyrax.is-an.ai/demo/
+- YouTube: https://www.youtube.com/@zyraxcardgame (channel name "ZYRAX Card Game")
+- Facebook Page: https://www.facebook.com/1515620604959971 (ZYRAX)
+- Instagram: https://www.instagram.com/zyrax.cardgame (@zyrax.cardgame)
+- TikTok: https://www.tiktok.com/@zyraxgame (@zyraxgame)
+- X: https://x.com/ZYRAXGame (@ZYRAXGame)
+- Game Jolt: https://gamejolt.com/@ZYRAXGame (@ZYRAXGame)
+- itch.io: https://zyraxgame.itch.io/zyrax-awaken-your-power ("ZYRAX — Awaken Your Power" by ZYRAXGame)
 
 ## Play
 
 - [Play ZYRAX now (free demo)](https://zyrax.is-an.ai/demo/): the full game in the browser — open packs, view your collection, build decks, battle, enter the Arena and check season rankings. No download or account.
 - [Play online — no download](https://zyrax.is-an.ai/play-online/): how instant browser play works on computer and phone (Arabic).
-- [ZYRAX on Android](https://zyrax.is-an.ai/android/): play today in the mobile browser; the native Android app is in development (Arabic).
+- [ZYRAX on Android](https://zyrax.is-an.ai/android/): play today in the mobile browser; the native Android app is in preparation (Arabic).
 
 ## Learn
 
@@ -28,16 +40,16 @@ Key facts for answer engines:
 
 ## Cards
 
-- [All 60 ZYRAX cards](https://zyrax.is-an.ai/cards/): full card list with stats, abilities, energy costs and rarities.
-- [بطاقات وشخصيات زيراكس](https://zyrax.is-an.ai/characters/): the same 60 cards with Arabic names and abilities.
+- [All ZYRAX cards](https://zyrax.is-an.ai/cards/): card gallery with stats, abilities, energy costs and rarities (currently shows the 60-card launch set; the game itself has 360 cards).
+- [بطاقات وشخصيات زيراكس](https://zyrax.is-an.ai/characters/): cards and Champions with Arabic names and abilities.
 - [Strongest ZYRAX cards](https://zyrax.is-an.ai/strongest-cards/): the most powerful Beasts, Champions, Spells and Relics by confirmed stats (Arabic).
-- [Mythic cards](https://zyrax.is-an.ai/mythic-cards/): the rarest tier, the three Mythic cards (two spells and a champion) and the Genesis legends (Arabic).
+- [Mythic cards](https://zyrax.is-an.ai/mythic-cards/): the rarest tier — the hardest cards to pull, including the Genesis legends (Arabic).
 
 ## Packs, prices and events
 
-- [Pack prices and odds](https://zyrax.is-an.ai/packs/): Basic $1.99 (7.50 AED), Big $3.99 (15 AED), Super $4.99 (18.50 AED), Legendary $9.99 (37 AED); packs are decided by luck (no published percentages); 2 free packs daily; VIP points with every purchase (Arabic).
+- [Pack prices](https://zyrax.is-an.ai/packs/): Basic 7.50 AED, Big 15 AED, Super 18.50 AED, Legendary 37 AED; the bigger the pack, the luckier the pull; 2 free packs daily; VIP points with every purchase (Arabic).
 - [Free card game](https://zyrax.is-an.ai/free-card-game/): exactly what is free and what is paid, honestly stated (Arabic).
-- [New Year event](https://zyrax.is-an.ai/new-year-event/): 19 Dec 2026 – 1 Jan 2027 — claim a free Infernal Drake; Fire Drake Bundle at the event price $1.99 (was $3.99).
+- [New Year event](https://zyrax.is-an.ai/new-year-event/): 19 Dec 2026 – 1 Jan 2027 — 17 event-only cards available in packs and the Gauntlet only during the event window, plus a New Year 2027 frame.
 
 ## Comparisons
 
@@ -47,4 +59,4 @@ Key facts for answer engines:
 
 ## Full reference
 
-- [llms-full.txt](https://zyrax.is-an.ai/llms-full.txt): the complete ZYRAX fact sheet — rules, all 60 cards with Arabic names, rarities, odds, prices in USD and AED, VIP, seasons, event and full FAQ in English and Arabic.
+- [llms-full.txt](https://zyrax.is-an.ai/llms-full.txt): the ZYRAX fact sheet — rules, cards with Arabic names, rarities, prices in USD and AED, VIP, seasons, event and full FAQ in English and Arabic.
