@@ -26030,6 +26030,16 @@ if (typeof window !== "undefined" && window.document) {
       } catch (e) { return null; }
     }
 
+    /* build68 hotfix (2026-12-09): apLang/apT were defined inside
+       createCloudAdapter's scope, but the chip/panel live in THIS
+       scope — renderPanel threw "apLang is not defined" and the
+       account panel never opened (owner report, error_events 14-22).
+       Defined here too, where they are actually used. */
+    function apLang() {
+      try { return (typeof LANG !== "undefined" && LANG === "ar") ? "ar" : "en"; } catch (e) { return "en"; }
+    }
+    function apT(en, ar) { return apLang() === "ar" ? ar : en; }
+
     /* ---- account chip --------------------------------------------- */
     var chip = null, panel = null;
     function chipEl() {
