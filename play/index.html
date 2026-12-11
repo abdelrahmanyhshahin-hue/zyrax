@@ -1413,6 +1413,17 @@ body.cxt-ashen-throne .resultbox h3{color:#d7dbe2; text-shadow:0 0 12px rgba(200
   padding: 0 12px; font-size: 14px;
 }
 
+/* Suggested-players giant-section repair: social.js asks identity.js
+   for avatar class "small", but identity.css only sizes
+   .avatar.sm/.med/.big — "small" matched nothing, so suggested
+   players' avatars rendered at natural image size and filled the
+   page. Size it here (social scope) and cap the suggested list. */
+#socialSection .avatar.small, .soc-modal .avatar.small { width: 34px; height: 34px; }
+#socialSection .soc-person .avatar { flex: none; }
+#socialSection .soc-suggested { max-height: 420px; overflow-y: auto; }
+.paypal-fallback { width: 100%; min-height: 44px; }
+.paypal-host { min-height: 36px; }
+
 </style>
 <!-- build16: art-true 3D battle view (board swap + view toggle) -->
 <style>
@@ -8209,9 +8220,9 @@ var I18N = {
     profileBtn: "الملف", addFriendBtn: "أضف صديق",
     secondWindSkip: "اقبل الهزيمة",
     arenaTitle: "الأرينا",
-    arenaSub: "تحدَّ تشكيلات لاعبين آخرين — الذكاء الاصطناعي بيقود تشكيلتهم ضدك. الفوز والخسارة بيحرّكوا تصنيفك الشهري.",
+    arenaSub: "العب ضد لاعب حقيقي حي أونلاين، أو تحدَّ تشكيلة خصم شبح يقودها الذكاء الاصطناعي. الفوز والخسارة بيحرّكوا تصنيفك الشهري.",
     arenaNote: "المنافسون الحاليون تشكيلات مزروعة بتمثل لاعبين آخرين؛ مع إطلاق الحسابات، تشكيلات اللاعبين الحقيقيين هتظهر هنا بنفس الشكل بالظبط.",
-    arenaNoteLive: "الأرينا متصلة الآن: المنافسون اللي عليهم علامة 🌐 تشكيلات لاعبين حقيقيين، والذكاء الاصطناعي بيقودها ضدك. باقي المنافسين تشكيلات الدار.",
+    arenaNoteLive: "الأرينا متصلة الآن: دوّر على ماتش حي ضد لاعب حقيقي، ولو مفيش حد بيدوّر هتدخل تشكيلة خصم شبح. المنافسون اللي عليهم علامة 🌐 تشكيلات لاعبين حقيقيين يقودها الذكاء الاصطناعي.",
     arenaRealTag: "لاعب حقيقي",
     challenge: "تحدَّ", nearYou: "قريب من مستواك",
     diffWeaker: "أضعف منك", diffStronger: "أقوى منك",
@@ -8362,9 +8373,9 @@ var I18N = {
     profileBtn: "Profile", addFriendBtn: "Add friend",
     secondWindSkip: "Accept defeat",
     arenaTitle: "Arena",
-    arenaSub: "Challenge other players' decks — an AI pilots their deck against you. Wins and losses move your monthly rating.",
+    arenaSub: "Play a real player live online, or challenge a ghost rival's deck piloted by AI. Wins and losses move your monthly rating.",
     arenaNote: "Current rivals are seeded decks standing in for other players; when accounts launch, real player decks will appear here in exactly the same shape.",
-    arenaNoteLive: "The Arena is online: rivals marked 🌐 are real players' decks, piloted by an AI against you. The rest are house decks.",
+    arenaNoteLive: "The Arena is online: find a live match vs a real player, or a ghost rival steps in if nobody is searching. Rivals marked 🌐 are real players' decks, piloted by an AI.",
     arenaRealTag: "Real player",
     challenge: "Challenge", nearYou: "Near your level",
     diffWeaker: "Weaker than you", diffStronger: "Stronger than you",
@@ -10097,7 +10108,7 @@ function applyBattleRewards(){
      own +25-shard welcome gift (guide.js) is its only reward. Show
      the plain result panel and hand control back to the guide; win
      or lose completes the guide's battle step. */
-  if (B.mode === "guide" || B.mode === "pvp") {
+  if (B.mode === "guide" || (B.mode === "pvp" && !B.pvpArena)) {
     document.getElementById("resultTitle").textContent = won ? t("resultWon") : t("resultLost");
     document.getElementById("resultSub").textContent = won ? t("winSub") : t("loseSub");
     document.getElementById("resultReward").textContent = t("rewardNone");
@@ -10134,13 +10145,13 @@ function applyBattleRewards(){
   if (window.ZYRAX_STORY) ZYRAX_STORY.onBattleSettled({ won: won, mode: B.mode });
   var rEl = document.getElementById("resultRating");
   rEl.style.display = "none";
-  document.getElementById("arenaBackBtn").style.display = B.mode === "arena" ? "" : "none";
+  document.getElementById("arenaBackBtn").style.display = (B.mode === "arena" || B.pvpArena) ? "" : "none";
   document.getElementById("mapBackBtn").style.display = B.mode === "campaign" ? "" : "none";
   var campOutro = null;
   /* Track C: in a Gauntlet battle the result panel offers "Continue to
      the Gauntlet" (wired in gauntlet.js) instead of Play Again — a run
      deck exists only inside its run. */
-  document.getElementById("rematchBtn").style.display = (B.mode === "gauntlet" || B.mode === "story") ? "none" : "";
+  document.getElementById("rematchBtn").style.display = (B.mode === "gauntlet" || B.mode === "story" || B.pvpArena) ? "none" : "";
   var gNextBtn = document.getElementById("gauntletNextBtn");
   if (gNextBtn) gNextBtn.style.display = B.mode === "gauntlet" ? "" : "none";
   var sNextBtn = document.getElementById("storyNextBtn");
@@ -10153,7 +10164,11 @@ function applyBattleRewards(){
     var gParts = (window.ZYRAX_GAUNTLET && ZYRAX_GAUNTLET.onBattleEnd)
       ? ZYRAX_GAUNTLET.onBattleEnd(won) : [];
     parts = parts.concat(gParts || []);
-  } else if (B.mode === "arena") {
+  } else if (B.mode === "arena" || B.pvpArena) {
+    /* build81: live PvP rival entry (rating seeded from pvp_ratings) */
+    if (B.pvpArena && seasonState && seasonState.rivals && !seasonState.rivals[B.rival.id]) {
+      seasonState.rivals[B.rival.id] = { rating: B.rival.rating || seasonState.player.rating, wins: 0, losses: 0 };
+    }
     var res = recordArenaResult(seasonState, B.rival.id, won, GAME_CONFIG.elo.k);
     Backend.saveSeason(seasonState);
     var shards = won ? GAME_CONFIG.rewards.arenaWinShards : GAME_CONFIG.rewards.arenaLossShards;
@@ -10166,7 +10181,7 @@ function applyBattleRewards(){
        player's deck). build46 integrity rule: the record is never
        applied to the defender — a player's rating, stats and record
        change only through his own play. */
-    if (window.ZYRAX_CLOUD && ZYRAX_CLOUD.enabled && B.rival.real) {
+    if (B.mode === "arena" && window.ZYRAX_CLOUD && ZYRAX_CLOUD.enabled && B.rival.real) {
       ZYRAX_CLOUD.reportArenaResult({
         rival: B.rival, won: won,
         myRatingBefore: B.ratingBefore, myRatingAfter: seasonState.player.rating,
@@ -16316,7 +16331,7 @@ function renderIdentity() {
   var cloudOn = !!(window.ZYRAX_BACKEND && window.ZYRAX_BACKEND.url && window.ZYRAX_BACKEND.anonKey);
   if (cloudOn) {
     h += '<div class="id-block"><div class="id-lbl">' + esc(idT("linkLbl")) + '</div>'
-      + '<div class="id-row">' + idProviderControl("google") + idProviderControl("facebook") + '</div>'
+      + '<div class="id-row">' + idProviderControl("google") /* Facebook login UI removed (owner): provider code stays dormant */ + '</div>'
       + '<p class="id-hint">' + esc(idT(idSessionIsAnon() ? "signInNote" : "linkNote")) + '</p></div>';
   }
 
@@ -17874,7 +17889,9 @@ var PAY_STR = {
     granted: "Payment verified — {name} is yours!",
     alreadyGranted: "This payment was already delivered.",
     verifyFailed: "We couldn't verify that payment yet. If money left your account, reopen the game in a moment — verified payments deliver automatically.",
-    needCloud: "PayPal checkout needs the online account — connect to the cloud first (guest sign-in is automatic when the game is online)."
+    needCloud: "PayPal checkout needs the online account — connect to the cloud first (guest sign-in is automatic when the game is online).",
+    loading: "Loading PayPal…",
+    unavailable: "PayPal could not load — check your connection and tap the button again."
   },
   ar: {
     paypalBtn: "PayPal",
@@ -17882,7 +17899,9 @@ var PAY_STR = {
     granted: "اتأكد الدفع — {name} بقى بتاعك!",
     alreadyGranted: "الدفعة دي اتسلّمت قبل كده.",
     verifyFailed: "مش قادرين نتحقق من الدفعة دي دلوقتي. لو الفلوس اتخصمت، افتح اللعبة كمان شوية — الدفعات المتأكدة بتتسلّم تلقائيًا.",
-    needCloud: "دفع PayPal محتاج الحساب الأونلاين — اتصل بالسحابة الأول (دخول الضيف تلقائي لما اللعبة تكون أونلاين)."
+    needCloud: "دفع PayPal محتاج الحساب الأونلاين — اتصل بالسحابة الأول (دخول الضيف تلقائي لما اللعبة تكون أونلاين).",
+    loading: "بنحمّل PayPal…",
+    unavailable: "PayPal ما اتحمّلش — اتأكد من النت ودوس على الزرار تاني."
   }
 };
 function payT(key) {
@@ -18009,12 +18028,37 @@ function loadPaypalSdk(currency) {
   return paypalSdkPromises[currency];
 }
 
+/* Purchase-button repair (owner report: buttons not working).
+   Root causes fixed here:
+   1. renderShop() runs at boot while the shop section is hidden
+      (navshell view-home), so every PayPal button was rendered into
+      a 0x0 display:none container and navigation never re-rendered
+      it — the SDK iframe stayed collapsed/unclickable. Buttons now
+      render only once their anchor is actually visible
+      (IntersectionObserver fires when the shop view opens).
+   2. If the PayPal SDK was blocked/unreachable the slot stayed
+      silently empty (and CSS hides empty slots): no button at all.
+      Every anchor now carries a visible fallback buy button from
+      the first paint; tapping it (re)tries the SDK load and reports
+      failure in the shop notice instead of doing nothing. The real
+      PayPal button replaces the fallback once it renders.
+   3. dataset.paypalDone was set BEFORE render() settled, so a
+      failed render was never retried for that slot. It is now set
+      only after render() resolves. */
+function paypalAnchorVisible(el) {
+  return !!(el && el.isConnected && el.getClientRects && el.getClientRects().length);
+}
 function renderPaypalButton(container, info) {
+  if (!container || container.dataset.paypalDone || container.dataset.paypalBusy) return;
+  container.dataset.paypalBusy = "1";
   var charge = paypalChargeFor(info);
   loadPaypalSdk(charge.currency).then(function (paypal) {
-    if (!paypal || !paypal.Buttons || container.dataset.paypalDone) return;
-    container.dataset.paypalDone = "1";
-    paypal.Buttons({
+    if (!paypal || !paypal.Buttons) throw new Error("paypal sdk unavailable");
+    if (!container.isConnected) { delete container.dataset.paypalBusy; return; }
+    var host = document.createElement("div");
+    host.className = "paypal-host";
+    container.appendChild(host);
+    return paypal.Buttons({
       style: { layout: "horizontal", height: 36, label: "paypal", tagline: false },
       createOrder: function (data, actions) {
         return actions.order.create({
@@ -18031,8 +18075,45 @@ function renderPaypalButton(container, info) {
         });
       },
       onError: function () { payNotice(esc(payT("verifyFailed"))); }
-    }).render(container);
-  }).catch(function () { /* SDK unreachable — the shop stays browsable; buying resumes when PayPal loads */ });
+    }).render(host).then(function () {
+      container.dataset.paypalDone = "1";
+      delete container.dataset.paypalBusy;
+      var fb = container.querySelector(".paypal-fallback");
+      if (fb) fb.remove();
+    });
+  }).catch(function () {
+    delete container.dataset.paypalBusy;
+    /* SDK unreachable/blocked: the fallback button stays visible and
+       tappable for a retry — never a silent empty slot. */
+    var fb = container.querySelector(".paypal-fallback");
+    if (fb) { fb.disabled = false; fb.textContent = paypalFallbackLabel(info); }
+    if (container.dataset.paypalWanted) {
+      delete container.dataset.paypalWanted;
+      payNotice(esc(payT("unavailable")));
+    }
+  });
+}
+function paypalFallbackLabel(info) {
+  var charge = paypalChargeFor(info);
+  return payT("paypalBtn") + " — $" + charge.price.toFixed(2);
+}
+var paypalVisibilityObserver = null;
+function watchPaypalAnchor(anchor, slot, info) {
+  if (paypalAnchorVisible(anchor)) { renderPaypalButton(slot, info); return; }
+  if (typeof IntersectionObserver === "undefined") { renderPaypalButton(slot, info); return; }
+  if (!paypalVisibilityObserver) {
+    paypalVisibilityObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var a = en.target;
+        paypalVisibilityObserver.unobserve(a);
+        var sl = a.querySelector(".paypal-slot");
+        var inf = sl && paymentProduct(a.getAttribute("data-paypal-only"));
+        if (sl && inf) renderPaypalButton(sl, inf);
+      });
+    }, { threshold: 0.01, rootMargin: "1500px" });
+  }
+  paypalVisibilityObserver.observe(anchor);
 }
 
 /* Called from app.js renderShop() (guarded hook, same pattern as the
@@ -18054,8 +18135,20 @@ function renderPaymentButtons(grid) {
       var slot = document.createElement("div");
       slot.className = "paypal-slot";
       slot.setAttribute("data-paypal-for", id);
+      var fb = document.createElement("button");
+      fb.type = "button";
+      fb.className = "btn gold paypal-fallback";
+      fb.textContent = paypalFallbackLabel(info);
+      fb.addEventListener("click", function () {
+        if (slot.dataset.paypalDone) return;
+        slot.dataset.paypalWanted = "1";
+        fb.disabled = true;
+        fb.textContent = payT("loading");
+        renderPaypalButton(slot, info);
+      });
+      slot.appendChild(fb);
       a.appendChild(slot);
-      renderPaypalButton(slot, info);
+      watchPaypalAnchor(a, slot, info);
     }
   });
 }
@@ -18843,7 +18936,8 @@ function suggestionsList(st) {
 function renderSuggestions(st) {
   var list = suggestionsList(st);
   if (!list.length) return "";
-  var h = "<h3>" + esc(socT("suggestedTitle")) + '</h3><div class="soc-list">';
+  list = list.slice(0, 10); /* cap: the full directory filled the page */
+  var h = "<h3>" + esc(socT("suggestedTitle")) + '</h3><div class="soc-list soc-suggested">';
   list.forEach(function (sg) {
     var pub, sub, addBtn, chalBtn;
     if (sg.kind === "house") {
@@ -19277,10 +19371,12 @@ window.ZYRAX_SOCIAL = {
    A coach-mark tour that teaches the REAL game (no fake state):
    welcome -> open a real free pack -> read a card in the collection
    (with a data-generated "why this card is good" line) -> the ready
-   starter deck -> a scripted TRAINING battle (mode "guide": weakest
-   house rival at low skill, coach overlays for Cores / mana / playing
-   a card / ending the turn, then free fight to the finish) -> a quick
-   tour of Arena / Quests / Adventure / Story / Shop -> a one-time
+   starter deck -> a scripted TRAINING battle (mode "guide": a weak
+   scripted rival, coach overlays for Cores / mana / playing a card /
+   ending the turn, then free fight to the finish) -> a guided tour of
+   the whole game (account, name, packs, collection, deck, battle,
+   Arena, leaderboard, quests, Adventure, Hero Mode, Gauntlet, Shop,
+   Vault, profile, friends, settings) -> a one-time
    +25-shard welcome gift.
 
    Rules it lives by:
@@ -19302,11 +19398,29 @@ window.ZYRAX_SOCIAL = {
      line are GENERATED from live state / real card data by
      recommendPlay() and whyForCard() — deterministic for a given
      state, valid for all 60 cards, never hand-written per card.
+   - The training battle is a GUARANTEED WIN: the rival deck is all
+     1-ATK vanilla units behind a weakened 10-HP Core, the player's
+     Core is floored every turn, and from round 2 the rival Core
+     cracks for escalating damage each player turn — even passing
+     every turn wins by round 5. Concede is disabled in guide mode
+     (app.js) and a loss, if one ever slipped through, restarts the
+     training battle instead of advancing the tour.
+   - Hand guarantee: every player turn starts with at least TWO
+     playable options, and turn 1 always offers 1-mana plays (two of
+     them). ensureGuideHand() swaps from the player's own deck first
+     (the engine's ensureTwoPlayable) and only then lends a real
+     card from the pool for this battle — the collection is never
+     touched. Mid-turn, the tick tops the hand back up to two
+     affordable options (never raising mana) while mana remains.
    - engine.js is untouched; all state goes through Backend
      (key zyrax_p11_guide_v1, see store.js).
    ===================================================================== */
 
 var GUIDE_GIFT = 25;
+/* post-battle guided tour: the whole game, in walking order */
+var GUIDE_TOUR_ORDER = ["account", "name", "packs", "collection", "deck",
+  "battle", "arena", "leader", "quests", "adventure", "story", "gauntlet",
+  "shop", "vault", "profile", "social", "settings"];
 
 var GUIDE_I18N = {
   en: {
@@ -19327,9 +19441,9 @@ var GUIDE_I18N = {
     deckTitle: "Your starter deck is ready",
     deckText: "We built you a legal 20-card deck from your starter cards, so you can battle right away. Edit it here any time — add what you pull, cut what underperforms.",
     foeCoreTitle: "Break their Core",
-    foeCoreText: "That crystal is the enemy Core: 20 HP. Get it to zero and you win the battle — their units will try to stop you.",
+    foeCoreText: "That crystal is the enemy Core. In a real battle it has 20 HP; this training rival starts weakened at 10. Get it to zero and you win — their units will try to stop you.",
     myCoreTitle: "Protect your Core",
-    myCoreText: "This one is yours. If it falls, you lose — sometimes the best play is a defender, not an attacker.",
+    myCoreText: "This one is yours. In a real battle, if it falls you lose, so sometimes the best play is a defender. In this training battle your Core is protected and cannot fall.",
     manaTitle: "Mana crystals",
     manaText: "You start with 1 crystal and gain one more every turn, and mana refills each turn. A card's cost is its top-corner circle — you can only play what you can pay for.",
     playTitle: "Play a card",
@@ -19337,13 +19451,13 @@ var GUIDE_I18N = {
     endTurnTitle: "End your turn",
     endTurnText: "Press End Turn: your units attack first, then the enemy plays their turn. Watch how the board changes.",
     fightTitle: "Finish the fight",
-    fightText: "First Core to fall loses. Keep playing your turns — the tip updates with the board. Win or lose, you complete this step.",
+    fightText: "Keep playing your turns — the tip updates with the board. Your hand always offers at least two playable cards, your Core is protected, and the rival Core cracks a little more each round: this first battle always ends in your win.",
     tourArenaTitle: "The Arena",
     tourArenaText: "Battle decks built by real players (piloted by AI) and climb the monthly rankings.",
     tourQuestsTitle: "Daily quests",
     tourQuestsText: "Three fresh quests every day, plus a login streak — a steady income of shards, tokens and shine.",
-    tourAdvTitle: "Adventure",
-    tourAdvText: "A ten-node campaign across the Ashen Kingdom, with elite fights and a fallen king at the end.",
+    tourAdventureTitle: "Adventure",
+    tourAdventureText: "A ten-node campaign across the Ashen Kingdom, with elite fights and a fallen king at the end.",
     tourStoryTitle: "Hero Mode",
     tourStoryText: "A cinematic chapter that awakens your Hero — collect and equip heroes, and unlock Expeditions.",
     tourShopTitle: "The Shop",
@@ -19352,6 +19466,30 @@ var GUIDE_I18N = {
     finishText: "That's the whole loop: packs, collection, deck, battle. One last thing before you go:",
     giftLine: "Welcome gift: +25 shards are now in your wallet. Spend them in the Vault on card backs, themes and castles.",
     giftDone: "Your +25-shard welcome gift was already claimed on an earlier run — enjoy the game.",
+    tourAccountTitle: "Your account",
+    tourAccountText: "Tap the account button at the top to register or sign in. A registered account saves your collection, decks and progress in the cloud, so nothing is lost if you change phones. Playing as a guest works too, but only on this device.",
+    tourNameTitle: "Choose your name",
+    tourNameText: "This is the name other players see in the Arena and on the leaderboard. Type a name here and save it — you can change it later from this same place.",
+    tourPacksTitle: "Packs",
+    tourPacksText: "You get 2 free packs every day, and wins can earn more. Each pack holds 3 cards for your collection; duplicates turn into shards you can spend.",
+    tourCollectionTitle: "Collection",
+    tourCollectionText: "Every card you own lives here. Filter by type or rarity, and tap any card to read its cost, attack, health and ability in full.",
+    tourDeckTitle: "Your decks",
+    tourDeckText: "Build a legal deck of exactly 20 cards here, name it, and set it as your battle deck. The automatic builder can make a legal deck for you from your collection.",
+    tourBattleTitle: "Training battles",
+    tourBattleText: "Practise here against a computer rival whenever you like. Training wins earn shards, and your first win of the day earns a bonus pack.",
+    tourLeaderTitle: "Leaderboard",
+    tourLeaderText: "The monthly Arena rankings live here. Win Arena battles to raise your rating and climb past other players.",
+    tourGauntletTitle: "The Gauntlet",
+    tourGauntletText: "Draft a temporary deck from the full card pool and fight a ladder of rivals. The further you climb, the better the rewards.",
+    tourVaultTitle: "The Vault",
+    tourVaultText: "Spend shards here on card backs, board themes, castles and titles. Cosmetics change how your game looks, never how strong your cards are.",
+    tourProfileTitle: "Your profile",
+    tourProfileText: "Your level, avatar, frame, showcase cards and battle record live here. This is also where you link your account and change your name.",
+    tourSocialTitle: "Friends and trading",
+    tourSocialText: "Add friends, visit their profiles and trade cards with them here. A duplicate you do not need can become the card a friend is missing.",
+    tourSettingsTitle: "Settings",
+    tourSettingsText: "The buttons at the top switch the whole game between English and Arabic and turn the sound on or off. The language button changes every screen, not just this guide.",
     /* --- generated why lines (battle) --- */
     wMana: "Play {name} now — it costs {cost} and you have exactly {mana} mana, so nothing is wasted.",
     wTaunt: "{name} has Taunt: their {atk}-ATK attacker must hit it first — that buys your Core a turn.",
@@ -19409,7 +19547,7 @@ var GUIDE_I18N = {
     whyHead: "ليه؟", whyCardHead: "ليه الكارت ده قوي:",
     tagWelcome: "أهلًا بك", tagPack: "الباكات", tagCollection: "المجموعة",
     tagDeck: "تشكيلتك", tagBattle: "أول معركة", tagTour: "اكتشف", tagDone: "تمام",
-    welcomeTitle: "أهلًا بك في ZYRAX",
+    welcomeTitle: "أهلًا بك في اللعبة",
     welcomeText: "لعبة كروت خيال مظلم: افتح باكات، اجمع ٣٦٠ كارت، ابنِ تشكيلة من ٢٠ كارت واكسر قلوب منافسيك في معارك من ٣ مسارات. الدليل القصير ده بيلعب اللعبة الحقيقية معاك.",
     packTitle: "افتح أول باك",
     packText: "ليك باكين مجانًا كل يوم. دوس على الباك — ٣ كروت حقيقية هينزلوا في مجموعتك، والمكرر بيتحول لشظايا.",
@@ -19420,9 +19558,9 @@ var GUIDE_I18N = {
     deckTitle: "تشكيلتك الأولى جاهزة",
     deckText: "بنينالك تشكيلة قانونية من ٢٠ كارت من كروت البداية، عشان تحارب على طول. عدّلها من هنا في أي وقت — ضيف اللي يجيلك واقطع اللي بيخذلك.",
     foeCoreTitle: "اكسر قلب العدو",
-    foeCoreText: "الكريستالة دي هي قلب العدو: ٢٠ صحة. وصّلها لصفر وتكسب المعركة — ووحداته هتحاول توقفك.",
+    foeCoreText: "الكريستالة دي هي قلب العدو. في المعركة الحقيقية صحته ٢٠، لكن خصم التدريب ده بيبدأ ضعيف بصحة ١٠. وصّلها لصفر وتكسب — ووحداته هتحاول توقفك.",
     myCoreTitle: "احمِ قلبك",
-    myCoreText: "ودي بتاعتك. لو وقعت، تخسر — أحيانًا أحسن لعبة هي مدافع مش مهاجم.",
+    myCoreText: "ودي بتاعتك. في المعركة الحقيقية لو وقعت تخسر، فأحيانًا أحسن لعبة هي مدافع مش مهاجم. أما في معركة التدريب دي فقلبك محمي ومش هيقع أبدًا.",
     manaTitle: "بلورات المانا",
     manaText: "بتبدأ ببلورة واحدة وبتكسب واحدة زيادة كل دور، والمانا بتتملي كل دور. تكلفة الكارت هي الدايرة اللي في ركنه — ما تقدرش تلعب غير اللي تقدر تدفع تمنه.",
     playTitle: "العب كارت",
@@ -19430,13 +19568,13 @@ var GUIDE_I18N = {
     endTurnTitle: "انهِ دورك",
     endTurnText: "دوس «إنهاء الدور»: وحداتك بتهاجم الأول، وبعدين العدو بيلعب دوره. راقب اللوحة وهي بتتغير.",
     fightTitle: "كمّل المعركة",
-    fightText: "أول قلب يقع يخسر. كمّل لعب أدوارك — والنصيحة اللي تحت بتتحدث مع اللوحة. تكسب أو تخسر، الخطوة دي بتكمل.",
+    fightText: "كمّل لعب أدوارك — والنصيحة اللي تحت بتتحدث مع اللوحة. إيدك دايمًا فيها كارتين على الأقل تقدر تلعبهم، وقلبك محمي، وقلب الخصم بيتصدع أكتر كل جولة: المعركة الأولى دي هتخلص بفوزك دايمًا.",
     tourArenaTitle: "الأرينا",
     tourArenaText: "حارب تشكيلات بناها لاعبون حقيقيون (الذكاء الاصطناعي بيقودها) واطلع في الترتيب الشهري.",
     tourQuestsTitle: "المهام اليومية",
     tourQuestsText: "ثلاث مهام جديدة كل يوم، وسلسلة دخول يومية — دخل ثابت من الشظايا واللمعان.",
-    tourAdvTitle: "المغامرة",
-    tourAdvText: "حملة من عشر محطات عبر مملكة الرماد، فيها معارك نخبة وملك ساقط في النهاية.",
+    tourAdventureTitle: "المغامرة",
+    tourAdventureText: "حملة من عشر محطات عبر مملكة الرماد، فيها معارك نخبة وملك ساقط في النهاية.",
     tourStoryTitle: "وضع البطل",
     tourStoryText: "فصل سينمائي بيوقظ بطلك — اجمع الأبطال وجهزهم، وافتح البعثات.",
     tourShopTitle: "المتجر",
@@ -19445,6 +19583,30 @@ var GUIDE_I18N = {
     finishText: "دي الدايرة كلها: باكات، مجموعة، تشكيلة، معركة. وحاجة أخيرة قبل ما تبدأ:",
     giftLine: "هدية الترحيب: +٢٥ شظية نزلوا في محفظتك. اصرفهم في الخزنة على ظهور كروت وثيمات وقلاع.",
     giftDone: "هدية الترحيب الـ+٢٥ شظية اتاخدت قبل كده في جولة سابقة — استمتع باللعبة.",
+    tourAccountTitle: "حسابك",
+    tourAccountText: "دوس على زرار الحساب اللي فوق عشان تسجل أو تدخل بحسابك. الحساب المسجل بيحفظ مجموعتك وتشكيلاتك وتقدمك سحابيًا، فمش هتخسر حاجة لو غيرت موبايلك. اللعب كضيف شغال برضه، بس على الجهاز ده بس.",
+    tourNameTitle: "اختار اسمك",
+    tourNameText: "ده الاسم اللي باقي اللاعبين هيشوفوه في الأرينا وفي الترتيب. اكتب اسم هنا واحفظه — وتقدر تغيره بعدين من نفس المكان.",
+    tourPacksTitle: "الباكات",
+    tourPacksText: "ليك باكين مجانًا كل يوم، والفوز ممكن يكسبك أكتر. كل باك فيه ٣ كروت لمجموعتك، والمكرر بيتحول لشظايا تقدر تصرفها.",
+    tourCollectionTitle: "المجموعة",
+    tourCollectionText: "كل كارت تملكه عايش هنا. صفّي حسب النوع أو الندرة، ودوس على أي كارت عشان تقرا تكلفته وهجومه وصحته وقدرته بالكامل.",
+    tourDeckTitle: "تشكيلاتك",
+    tourDeckText: "ابنِ هنا تشكيلة قانونية من ٢٠ كارت بالظبط، سمّيها، وخليها تشكيلة معاركك. والبناء التلقائي يقدر يعملك تشكيلة قانونية من مجموعتك.",
+    tourBattleTitle: "معارك التدريب",
+    tourBattleText: "اتدرب هنا ضد خصم بيقوده الكمبيوتر في أي وقت. الفوز في التدريب بيكسبك شظايا، وأول فوز في اليوم بيكسبك باك إضافي.",
+    tourLeaderTitle: "الترتيب",
+    tourLeaderText: "ترتيب الأرينا الشهري عايش هنا. اكسب معارك الأرينا عشان ترفع تصنيفك وتعدي باقي اللاعبين.",
+    tourGauntletTitle: "التحدي",
+    tourGauntletText: "اختار تشكيلة مؤقتة من كل الكروت وحارب سلم من الخصوم. كل ما تطلع أكتر، المكافآت تبقى أحسن.",
+    tourVaultTitle: "الخزنة",
+    tourVaultText: "اصرف الشظايا هنا على ظهور كروت وثيمات لوحات وقلاع وألقاب. الشكليات بتغير شكل لعبتك بس، عمرها ما بتغير قوة كروتك.",
+    tourProfileTitle: "ملفك",
+    tourProfileText: "مستواك وصورتك وإطارك وكروت العرض وسجل معاركك عايشين هنا. ومن هنا برضه بتربط حسابك وبتغير اسمك.",
+    tourSocialTitle: "الأصدقاء والتبادل",
+    tourSocialText: "ضيف أصدقاء وزور ملفاتهم وبادل الكروت معاهم من هنا. المكرر اللي مش محتاجه ممكن يبقى الكارت الناقص عند صاحبك.",
+    tourSettingsTitle: "الإعدادات",
+    tourSettingsText: "الزرارات اللي فوق بتبدل اللعبة كلها بين العربي والإنجليزي وبتشغل الصوت أو بتقفله. زرار اللغة بيغير كل الشاشات، مش الدليل ده بس.",
     wMana: "العب {name} دلوقتي — تكلفته {cost} وعندك {mana} مانا بالظبط، فمش هيضيع منك حاجة.",
     wTaunt: "{name} عنده استفزاز: المهاجم بتاعهم اللي هجومه {atk} هيضطر يضربه هو الأول — وده بيكسب قلبك دور كامل.",
     wSpellKill: "العب {name} دلوقتي — بيعمل {dmg} ضرر، كفاية يشيل {foe} بتاعهم ({hp} صحة) قبل ما يهاجم أصلًا.",
@@ -19662,6 +19824,147 @@ function recommendPlay() {
   return null;
 }
 
+
+/* ============ training-battle guarantees (tutorial only) ============ */
+/* Scripted rival: ten vanilla 1-ATK units, two copies each, no spells
+   or relics — its whole board can never hit the player's Core for
+   more than 3 in a turn. Behind a weakened 10-HP Core. */
+var GUIDE_FOE_CORE_HP = 10;
+var GUIDE_FOE_DECK = ["ember-cub","ember-cub","ash-rat","ash-rat",
+  "mire-toad","mire-toad","pearlscale-fry","pearlscale-fry",
+  "silt-crab","silt-crab","deckhand-of-the-reaches","deckhand-of-the-reaches",
+  "drowned-choirboy","drowned-choirboy","halo-sparrow","halo-sparrow",
+  "page-of-the-ninth-stair","page-of-the-ninth-stair","woolcloud-sheep","woolcloud-sheep"];
+var GUIDE_CORE_FLOOR = 12; /* player Core is restored to at least this each turn */
+var GUIDE_LOANERS_PER_TURN = 6;
+
+function guidePlayableIdx(st) {
+  var out = [];
+  st.players[0].hand.forEach(function (id, i) {
+    if (typeof canPlay === "function" && canPlay(st, 0, i).ok) out.push(i);
+  });
+  return out;
+}
+/* A real card lent for this battle only (never added to the
+   collection): the strongest unit the player can afford right now,
+   or — lanes full — an affordable spell/relic with no mana or draw
+   refund, so topping the hand up can never loop. maxCost caps the
+   pick (turn 1 lends only 1-mana cards). */
+function guideLoanerId(st, maxCost) {
+  var me = st.players[0], cap = Math.min(me.mana, maxCost);
+  var lanesFree = me.lanes.indexOf(null) >= 0;
+  var best = null, bestScore = -Infinity;
+  Object.keys(st.byId).forEach(function (id) {
+    if (st.collectibleIds && !st.collectibleIds[id]) return;
+    var c = st.byId[id];
+    if (!c || effCost(st, 0, c) > cap) return;
+    var score = null;
+    if ((c.type === "beast" || c.type === "champion") && lanesFree) {
+      score = 100 + (c.atk || 0) * 2 + (c.hp || 0) - effCost(st, 0, c);
+    } else if (c.type === "spell" && !/mana|draw/i.test(c.ability_en || "")) {
+      score = 50 - effCost(st, 0, c);
+    } else if (c.type === "relic" && me.relics.length < st.config.maxRelics &&
+               !/mana|draw/i.test(c.ability_en || "")) {
+      score = 40 - effCost(st, 0, c);
+    }
+    if (score !== null && score > bestScore) { bestScore = score; best = id; }
+  });
+  return best;
+}
+function guideAddLoaner(st, maxCost) {
+  var me = st.players[0];
+  var id = guideLoanerId(st, maxCost);
+  if (!id) return false;
+  if (me.hand.length >= st.config.maxHand) {
+    /* full hand of (mostly) unplayable cards: park the priciest
+       unplayable one at the bottom of the deck to make room */
+    var hi = -1, hiCost = -1;
+    me.hand.forEach(function (hid, i) {
+      if (canPlay(st, 0, i).ok) return;
+      var hc = st.byId[hid], cost = hc ? effCost(st, 0, hc) : 99;
+      if (cost > hiCost) { hiCost = cost; hi = i; }
+    });
+    if (hi < 0) return false;
+    me.deck.unshift(me.hand.splice(hi, 1)[0]);
+  }
+  me.hand.push(id);
+  return true;
+}
+/* At least two playable options. Turn 1 (firstTurn): at least two
+   1-mana plays, mana untouched — a 1-mana option is guaranteed even
+   if the player's deck holds no cheap card at all. Later turns: the
+   engine's own guarantee first (swaps within the player's deck),
+   loaners only for what it cannot fix (empty hand, full lanes,
+   exhausted deck). Mid-turn top-ups pass affordableOnly so mana is
+   never raised after the player has started spending it.
+   Returns the number of adjustments. */
+function ensureGuideHand(st, opts) {
+  opts = opts || {};
+  if (!st || st.over || st.turn !== 0) return 0;
+  var me = st.players[0], actions = 0;
+  function cheapPlayable() {
+    return guidePlayableIdx(st).filter(function (i) {
+      return effCost(st, 0, st.byId[me.hand[i]]) <= 1;
+    }).length;
+  }
+  if (opts.firstTurn) {
+    /* swap cheap cards in from the deck before lending any */
+    var guard = 0;
+    while (cheapPlayable() < 2 && guard++ < 4) {
+      var di = -1;
+      for (var i = 0; i < me.deck.length; i++) {
+        var dc = st.byId[me.deck[i]];
+        if (dc && effCost(st, 0, dc) <= 1 &&
+            (dc.type === "spell" || dc.type === "relic" || me.lanes.indexOf(null) >= 0)) { di = i; break; }
+      }
+      if (di < 0) break;
+      var hi = -1, hiCost = 1;
+      me.hand.forEach(function (hid, j) {
+        var hc = st.byId[hid], cost = hc ? effCost(st, 0, hc) : 99;
+        if (cost > hiCost) { hiCost = cost; hi = j; }
+      });
+      if (hi < 0) break;
+      var tmp = me.hand[hi]; me.hand[hi] = me.deck[di]; me.deck[di] = tmp;
+      actions++;
+    }
+    while (cheapPlayable() < 2 && guideAddLoaner(st, 1)) actions++;
+    return actions;
+  }
+  if (!opts.affordableOnly && typeof ensureTwoPlayable === "function") {
+    actions += ensureTwoPlayable(st, 0);
+  }
+  var lent = 0;
+  while (guidePlayableIdx(st).length < 2 && me.mana >= 1 &&
+         lent < GUIDE_LOANERS_PER_TURN && guideAddLoaner(st, me.mana)) {
+    lent++; actions++;
+  }
+  return actions;
+}
+/* Opening hand of the training battle (app.js startBattle hook). */
+function guideEnsureOpening(st) {
+  if (st && st.players[0].core < GUIDE_CORE_FLOOR) st.players[0].core = GUIDE_CORE_FLOOR;
+  return ensureGuideHand(st, { firstTurn: true });
+}
+/* Every later player turn (app.js turn-chain hook, after startTurn):
+   floor the player's Core, crack the rival Core for escalating
+   damage from round 2 (1, 2, 3, 4 — a weakened 10-HP Core falls at
+   the start of round 5 even if the player only ever passes), then
+   the two-playable hand guarantee. */
+function guideOnPlayerTurnStart(st) {
+  if (!st || st.over) return 0;
+  var me = st.players[0];
+  if (me.core < GUIDE_CORE_FLOOR) me.core = GUIDE_CORE_FLOOR;
+  var round = Math.ceil(st.turnSeq / 2);
+  if (round >= 2 && typeof damageCore === "function") {
+    var dmg = round - 1;
+    st.log.push({ en: "The training rival's Core cracks for " + dmg + ".",
+                  ar: "قلب خصم التدريب بيتصدع بقوة " + dmg + ".", kind: "core" });
+    damageCore(st, 1, dmg);
+    if (st.over) return 0;
+  }
+  return ensureGuideHand(st, {});
+}
+
 /* build63: never auto-start or auto-resume the tour over a player who
    is already playing. On 2026-12-08 the boot render died before
    onRenderAll could run, so the first successful renderAll was the
@@ -19671,10 +19974,12 @@ function recommendPlay() {
    persisted tour waits for the Guide nav entry (or the next visit,
    where the boot render runs first). Deliberate starts are unaffected. */
 var userInteracted63 = false;
-["pointerdown", "keydown", "touchstart"].forEach(function (evtName) {
-  window.addEventListener(evtName, function () { userInteracted63 = true; },
-    { capture: true, passive: true });
-});
+if (typeof window !== "undefined") {
+  ["pointerdown", "keydown", "touchstart"].forEach(function (evtName) {
+    window.addEventListener(evtName, function () { userInteracted63 = true; },
+      { capture: true, passive: true });
+  });
+}
 
 /* ================= runtime ================= */
 var G = {
@@ -19846,13 +20151,29 @@ function enter() {
     enterBattle();
   } else if (step === "tour") {
     var tourMap = {
+      account: { tag: "tourAccountTitle", text: "tourAccountText",
+                 target: function () { var c = gel("accountChip");
+                   return (c && c.style.display !== "none") ? c : sectionH2("#profileSection h2", "profileSection")(); } },
+      name:    { tag: "tourNameTitle", text: "tourNameText",
+                 target: function () { return gel("idNameInput") || sectionH2("#profileSection h2", "profileSection")(); } },
+      packs:   { tag: "tourPacksTitle", text: "tourPacksText", target: sectionH2("#packSection h2", "packSection") },
+      collection: { tag: "tourCollectionTitle", text: "tourCollectionText", target: sectionH2("#collectionSection h2", "collectionSection") },
+      deck:    { tag: "tourDeckTitle", text: "tourDeckText", target: sectionH2("#deckSection h2", "deckSection") },
+      battle:  { tag: "tourBattleTitle", text: "tourBattleText", target: sectionH2("#battleSection h2", "battleSection") },
       arena:   { tag: "tourArenaTitle", text: "tourArenaText", target: sectionH2("#arenaSection h2", "arenaSection") },
+      leader:  { tag: "tourLeaderTitle", text: "tourLeaderText", target: sectionH2("#leaderSection h2", "leaderSection") },
       quests:  { tag: "tourQuestsTitle", text: "tourQuestsText", target: function () { return gel("questTitle") || gel("questSection"); } },
-      adventure: { tag: "tourAdvTitle", text: "tourAdvText", target: sectionH2("#adventureSection h2", "adventureSection") },
+      adventure: { tag: "tourAdventureTitle", text: "tourAdventureText", target: sectionH2("#adventureSection h2", "adventureSection") },
       story:   { tag: "tourStoryTitle", text: "tourStoryText", target: function () { return gel("storyTitle") || gel("storySection"); } },
-      shop:    { tag: "tourShopTitle", text: "tourShopText", target: sectionH2("#shopSection h2", "shopSection") }
+      gauntlet: { tag: "tourGauntletTitle", text: "tourGauntletText", target: sectionH2("#gauntletSection h2", "gauntletSection") },
+      shop:    { tag: "tourShopTitle", text: "tourShopText", target: sectionH2("#shopSection h2", "shopSection") },
+      vault:   { tag: "tourVaultTitle", text: "tourVaultText", target: sectionH2("#vaultSection h2", "vaultSection") },
+      profile: { tag: "tourProfileTitle", text: "tourProfileText", target: sectionH2("#profileSection h2", "profileSection") },
+      social:  { tag: "tourSocialTitle", text: "tourSocialText", target: sectionH2("#socialSection h2", "socialSection") },
+      settings: { tag: "tourSettingsTitle", text: "tourSettingsText",
+                  target: function () { return document.querySelector(".lang-toggle") || gel("sfxToggle"); } }
     };
-    var tc = tourMap[sub] || tourMap.arena;
+    var tc = tourMap[sub] || tourMap[GUIDE_TOUR_ORDER[0]];
     show({ tag: gt("tagTour"), title: gt(tc.tag), text: gt(tc.text),
            next: true, back: true, target: tc.target });
   } else if (step === "finish") {
@@ -19895,7 +20216,7 @@ function onNext() {
     else if (sub === "mana") go("battle", "play");
   }
   else if (step === "tour") {
-    var order = ["arena", "quests", "adventure", "story", "shop"];
+    var order = GUIDE_TOUR_ORDER;
     var i = order.indexOf(sub);
     if (i >= 0 && i < order.length - 1) go("tour", order[i + 1]);
     else go("finish");
@@ -19913,7 +20234,9 @@ function onBack() {
 function guideRival() {
   var r = RIVALS[0];
   for (var i = 1; i < RIVALS.length; i++) if (RIVALS[i].skill < r.skill) r = RIVALS[i];
-  return { id: r.id, name_en: r.name_en, name_ar: r.name_ar, deck: r.deck.slice(), skill: 0.3 };
+  /* scripted training deck (all 1-ATK vanilla units), weakest pilot */
+  return { id: r.id, name_en: r.name_en, name_ar: r.name_ar,
+           deck: GUIDE_FOE_DECK.slice(), skill: 0 };
 }
 function startGuideBattle() {
   var b = liveBattle();
@@ -19921,7 +20244,7 @@ function startGuideBattle() {
     var cb = gel("closeBattleBtn");
     if (cb) cb.click();
   }
-  startBattle("guide", guideRival());
+  startBattle("guide", guideRival(), { coreHpFoe: GUIDE_FOE_CORE_HP });
 }
 function enterBattle() {
   var sub = G.sub;
@@ -19972,23 +20295,27 @@ function updateBattleWhy() {
   whyEl.style.display = "block";
   place();
 }
-/* app.js applyBattleRewards hook (mode "guide" branch): win or lose,
-   the battle step is complete. The result panel stays up briefly so
-   the player sees the outcome before the tour moves on. */
+/* app.js applyBattleRewards hook (mode "guide" branch). The result
+   panel stays up briefly so the player sees the win before the
+   post-battle tour moves on. */
 function onGuideBattleEnd(won) {
+  /* the training battle is built to be won; if a loss ever slipped
+     through, the tour does NOT advance — training restarts */
   if (G.active && G.step === "battle") {
     G.battleEnding = true;
     setTimeout(function () {
       G.battleEnding = false;
       var cb = gel("closeBattleBtn");
       if (cb) cb.click();
-      if (G.active && G.step === "battle") go("tour", "arena");
+      if (!G.active || G.step !== "battle") return;
+      if (won) go("tour", GUIDE_TOUR_ORDER[0]);
+      else go("battle", "start", { replace: true });
     }, 1500);
     return;
   }
   var s = Backend.getGuideState();
-  if (s && s.started && !s.done && !s.dismissed && s.step === "battle") {
-    s.step = "tour"; s.sub = "arena";
+  if (won && s && s.started && !s.done && !s.dismissed && s.step === "battle") {
+    s.step = "tour"; s.sub = GUIDE_TOUR_ORDER[0];
     Backend.saveGuideState(s);
   }
 }
@@ -20147,6 +20474,14 @@ function battleTick(sub) {
   if (!b || b.mode !== "guide") { pause(); return; }
   if (b.st.over || G.battleEnding) return;
   if (sub === "play" || sub === "fight") updateBattleWhy();
+  /* keep at least two affordable options in hand while mana remains
+     (never raises mana; the turn-start guarantee is in app.js) */
+  if (!b.busy && b.st.turn === 0 && b.st.players[0].mana >= 1 &&
+      guidePlayableIdx(b.st).length < 2) {
+    if (ensureGuideHand(b.st, { affordableOnly: true }) &&
+        typeof renderBattle === "function") renderBattle();
+  }
+  if (b.st.players[0].core < 6) b.st.players[0].core = 6;
   if (sub === "play") {
     var hasUnit = b.st.players[0].lanes.some(function (u) { return !!u; });
     if (b.played > 0 || hasUnit) go("battle", "endturn");
@@ -20193,6 +20528,9 @@ function renderNavLabel() {
 
 var ZYRAX_GUIDE = {
   onRenderAll: onRenderAll,
+  ensureOpening: guideEnsureOpening,
+  onPlayerTurnStart: guideOnPlayerTurnStart,
+  ensureHand: ensureGuideHand,
   onLangChange: onLangChange,
   onGuideBattleEnd: onGuideBattleEnd,
   start: function () { startGuide({ fromNav: true }); },
@@ -20211,10 +20549,17 @@ var ZYRAX_GUIDE = {
   }
 };
 if (typeof window !== "undefined") window.ZYRAX_GUIDE = ZYRAX_GUIDE;
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { GUIDE_I18N: GUIDE_I18N, GUIDE_TOUR_ORDER: GUIDE_TOUR_ORDER,
+    GUIDE_FOE_DECK: GUIDE_FOE_DECK, GUIDE_FOE_CORE_HP: GUIDE_FOE_CORE_HP,
+    ensureGuideHand: ensureGuideHand, guideEnsureOpening: guideEnsureOpening,
+    guideOnPlayerTurnStart: guideOnPlayerTurnStart,
+    guidePlayableIdx: guidePlayableIdx };
+}
 
 /* nav entry wiring (the element sits above this script in the page) */
 (function () {
-  var a = gel("navGuide");
+  var a = (typeof document !== "undefined") ? gel("navGuide") : null;
   if (a) {
     renderNavLabel();
     a.addEventListener("click", function (e) {
@@ -27029,7 +27374,7 @@ if (typeof window !== "undefined" && window.document) {
       var usr = cloud.getUser();
       var linked = apLinkedProviders(usr);
       var anon = !!(usr && usr.is_anonymous);
-      var btns = apProviderControl("google", linked, anon) + apProviderControl("facebook", linked, anon);
+      var btns = apProviderControl("google", linked, anon) /* Facebook login UI removed (owner): provider code stays dormant */;
       var divider = state === "signedin" ? "" :
         '<div class="ap-divider">' + apT("or link an account", "أو اربط حسابك") + '</div>';
       return divider + '<div class="ap-providers">' + btns + '</div>';
@@ -28350,7 +28695,7 @@ var Pvp = {
   st: null,              /* engine state */
   lastSeq: -1,           /* last move seq applied to st */
   callbacks: {},         /* set by the wiring layer — see ../client/README.md */
-  ENGINE_REV: "build80",
+  ENGINE_REV: "build81",
   CARDS_HASH: "cards360-v1",
   _unwatchMatch: null,
   _unwatchQueue: null,
@@ -28758,7 +29103,7 @@ function say(s){statusEl.textContent=s;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var client=null,timerInt=null,chip=null,started=false,lastResync=0;
 function transport(){return{
- ENGINE_REV:"build80",CARDS_HASH:"cards360-v1",
+ ENGINE_REV:"build81",CARDS_HASH:"cards360-v1",
  rpc:function(n,a){return client.rpc(n,a);},
  select:function(t,eq,o){var q=client.from(t).select("*");Object.keys(eq||{}).forEach(function(k){q=q.eq(k,eq[k]);});
   if(o&&o.order){var p=o.order.split(".");q=q.order(p[0],{ascending:p[1]!=="desc"});}
@@ -28864,6 +29209,366 @@ function boot(tries){tries=tries||0;var cloud=window.ZYRAX_CLOUD;
     say(T("Copied ✓ waiting…","اتنسخ ✓ مستني صاحبك…"));};
    say(T("Waiting for your friend…","مستني صاحبك يدخل…"));});}}
 boot(0);
+})();
+
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   build81 — Arena live PvP matchmaking.
+   Arena tab: "Find Live Match" joins the Supabase queue
+   (pvp_find_match, casual). A second searching player pairs instantly
+   into a real-time match rendered by the normal battle scene
+   (B mode "pvp" + B.pvpArena, perspective-mirrored, 60s turns,
+   3 timeouts = lose — same rules as the private test).
+   Nobody found within WAIT_S -> queue cancelled -> async ghost rival
+   (nearest-rating Arena deck, AI-piloted) via the existing Arena flow,
+   so Arena always starts a battle. Presence: pvp_queue_status count
+   of other fresh waiters; heartbeat = pvp_find_match re-call every 5s
+   (pvp.js) refreshing last_seen_at; stale waiters purged server-side.
+   The private hash test (#pvp-test / #pvp=CODE) keeps owning Pvp
+   there; this module stands down on those hashes.
+   ===================================================================== */
+(function () {
+var hash = location.hash || "";
+if (hash.indexOf("#pvp-test") >= 0 || /#pvp=/.test(hash)) return;
+
+var WAIT_S = 20;                 /* short wait, then ghost fallback */
+var REV = "build81";
+var state = "idle";              /* idle|searching|matched|fallback */
+var client = null, myDeckCards = null, queuedAtMs = 0, deadlineMs = 0;
+var tickInt = null, presenceInt = null, chip = null, started = false;
+var lastResync = 0, errCount = 0, presenceN = null, lastLang = null;
+var card = null, statusEl = null, findBtn = null, cancelBtn = null, ghostBtn = null;
+
+function ar() { return (typeof LANG !== "undefined" && LANG === "ar"); }
+function T(en, a) { return ar() ? a : en; }
+function escA(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+  return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function foeName() {
+  var m = Pvp.match; if (!m) return T("Rival", "الخصم");
+  return (Pvp.side === 0 ? m.p1_name : m.p0_name) || T("Rival", "الخصم");
+}
+function myRating() {
+  return (typeof seasonState !== "undefined" && seasonState && seasonState.player)
+    ? seasonState.player.rating : GAME_CONFIG.elo.startRating;
+}
+
+/* ---------------- transport (poll doorbells, log is truth) ---------------- */
+function transport() { return {
+  ENGINE_REV: REV, CARDS_HASH: "cards360-v1",
+  rpc: function (n, a) { return client.rpc(n, a); },
+  select: function (t, eq, o) { var q = client.from(t).select("*");
+    Object.keys(eq || {}).forEach(function (k) { q = q.eq(k, eq[k]); });
+    if (o && o.order) { var p = o.order.split("."); q = q.order(p[0], { ascending: p[1] !== "desc" }); }
+    if (o && o.single) q = q.single(); return q; },
+  referee: function () { return Promise.resolve({ data: { validated: false }, error: null }); },
+  watchMatch: function (id, h) { var lastSeq = -1, lastJ = "", stop = false;
+    var t = setInterval(function () { if (stop) return;
+      client.from("pvp_moves").select("*").eq("match_id", id).order("seq", { ascending: true })
+      .then(function (r) { if (stop || !r.data) return;
+        r.data.forEach(function (x) { if (x.seq > lastSeq) { lastSeq = x.seq; h.onMove(x); } });
+        return client.from("pvp_matches").select("*").eq("id", id).single();
+      }).then(function (r) { if (stop || !r || !r.data) return;
+        var j = JSON.stringify(r.data); if (j !== lastJ) { lastJ = j; h.onMatch(r.data); }
+      }).catch(function () {}); }, 700);
+    return function () { stop = true; clearInterval(t); }; },
+  /* I was the waiter: the pairer's RPC created our match — poll for an
+     active arena match of mine created since I queued. */
+  watchQueue: function (userId, cb, queuedAtIso) { var stop = false, fired = false;
+    var since = new Date(new Date(queuedAtIso || Date.now()).getTime() - 15000).toISOString();
+    var t = setInterval(function () { if (stop || fired) return;
+      client.from("pvp_matches").select("*").eq("source", "arena").eq("status", "active")
+        .or("p0.eq." + userId + ",p1.eq." + userId)
+        .gte("created_at", since).order("created_at", { ascending: false }).limit(1)
+      .then(function (r) { if (stop || fired || !r.data || !r.data.length) return;
+        fired = true; cb(r.data[0]); }).catch(function () {}); }, 1000);
+    return function () { stop = true; clearInterval(t); }; },
+  watchChallenge: function () { return function () {}; }
+}; }
+
+/* ---------------- battle scene sync (mirrored view, me = side 0) ---------------- */
+function viewState() { var st = Pvp.st, me = Pvp.side, foe = 1 - me, v = {};
+  Object.keys(st).forEach(function (k) { v[k] = st[k]; });
+  function wrap(p, en, a) { var w = {}; Object.keys(p).forEach(function (k) { w[k] = p[k]; });
+    w.name_en = en; w.name_ar = a; return w; }
+  v.players = [wrap(st.players[me], "You", "أنت"), wrap(st.players[foe], foeName(), foeName())];
+  v.turn = st.turn === me ? 0 : 1;
+  v.winner = st.winner == null ? null : (st.winner === me ? 0 : 1);
+  if (st.movedAt) v.movedAt = [st.movedAt[me], st.movedAt[foe]];
+  return v; }
+
+function syncBattle() { if (!Pvp.st) return;
+  if (!started) { started = true; state = "matched"; renderCard();
+    var foeId = Pvp.side === 0 ? Pvp.match.p1 : Pvp.match.p0;
+    B = { st: viewState(), mode: "pvp", pvp: true, pvpArena: true,
+      rival: { id: "pvp-live", name_en: foeName(), name_ar: foeName(), deck: [],
+               skill: 0.7, real: true, ownerId: foeId, rating: myRating() },
+      skill: 0.7, busy: false, selected: -1, rewarded: false, conceded: false,
+      stats: { coreDmg: [0, 0], felled: [0, 0], dmgByCard: {} }, exchTurnSeq: -1, exchBattle: 0,
+      secondWindUsed: true, swSnap: null, swSnapSeq: -1, played: 0, prev: null,
+      playerDeck: (myDeckCards || []).slice(), ratingBefore: myRating(),
+      campaign: null, story: null, heroTurn: null, heroTurnEvery: 1, heroTurnCap: 0,
+      heroTurnTotal: 0, heroTurnCount: 0, heroName: null };
+    document.getElementById("battleSetup").style.display = "none";
+    document.getElementById("battleArea").style.display = "block";
+    if (typeof hideResultBox === "function") hideResultBox();
+    try { castleBgState54 = ""; } catch (e) {}
+    try { themeBgTheme68 = null; } catch (e) {}
+    chip = document.createElement("div");
+    chip.style.cssText = "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99998;background:rgba(13,10,20,.88);color:#f2ead8;padding:6px 14px;border-radius:999px;font:600 13px sans-serif;border:1px solid #a8842c;pointer-events:none";
+    document.body.appendChild(chip);
+    if (window.ZYRAX_NAV) ZYRAX_NAV.go("battleSection");
+    else document.getElementById("battleSection").scrollIntoView({ behavior: "smooth" });
+    /* opponent's PvP rating for the Elo settlement (public read) */
+    client.from("pvp_ratings").select("rating").eq("user_id", foeId).maybeSingle()
+      .then(function (r) { if (r && r.data && B && B.pvpArena) B.rival.rating = r.data.rating; })
+      .catch(function () {});
+  } else if (B && B.pvp) { var sel = B.selected; B.st = viewState();
+    B.selected = (B.st.turn === 0 && !B.st.over) ? sel : -1;
+    if (B.st.turn !== 0) B.played = 0; }
+  if (B && B.pvp) { renderBattle(); if (B.st.over) finishIfOver(); }
+  tickChip(); }
+
+function tickChip() { if (!chip || !Pvp.st) return;
+  var st = Pvp.st, my = st.turn === Pvp.side && !st.over;
+  var dl = Pvp.match && Pvp.match.turn_deadline
+    ? Math.max(0, Math.round((new Date(Pvp.match.turn_deadline) - Date.now()) / 1000)) : null;
+  chip.textContent = st.over
+    ? (st.winner === Pvp.side ? T("🏆 You win!", "🏆 كسبت!") : T("Defeat", "خسارة"))
+    : (my ? T("Your turn", "دورك") : T(foeName() + "'s turn…", "دور " + foeName() + "…"))
+      + (dl != null ? " · ⏱ " + dl + "s" : "")
+      + " · " + T("3 timeouts = lose", "٣ انتهاء وقت = خسارة");
+  var warn = my && dl != null && dl <= 10;
+  chip.style.color = warn ? "#ff5a5a" : "#f2ead8";
+  if (warn && window.__pvpWarnSec !== dl) { window.__pvpWarnSec = dl;
+    try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} } }
+
+function tick() {
+  /* player left the battle (Close / Back to Arena): clean up session */
+  if (started && (!B || B.mode !== "pvp")) { cleanupSession(); return; }
+  if (state === "searching") {
+    var left = Math.ceil((deadlineMs - Date.now()) / 1000);
+    if (left <= 0) { fallbackToGhost(); return; }
+    setStatus(T("🔎 Searching for a live rival… " + left + "s — no rival in time? A ghost rival steps in.",
+                "🔎 بندوّر على خصم حي… " + left + " ث — لو مفيش خصم، خصم شبح هيدخل مكانُه."));
+  }
+  tickChip();
+  var st = Pvp.st; if (!st || st.over || !Pvp.match) return;
+  if (Pvp.match.last_seq != null && Pvp.match.last_seq > Pvp.lastSeq && Date.now() - lastResync > 3000) {
+    lastResync = Date.now(); Pvp.resync(); return; }
+  if (st.turn !== Pvp.side && Pvp.match.status === "active" && Pvp.match.turn_deadline
+      && Date.now() > new Date(Pvp.match.turn_deadline).getTime() + 4000 && !window.__pvpClaiming) {
+    window.__pvpClaiming = true;
+    Pvp.claimTimeout().then(function () { window.__pvpClaiming = false; lastResync = 0; },
+      function () { window.__pvpClaiming = false; }); }
+}
+
+function cleanupSession() {
+  started = false; state = "idle";
+  if (chip) { chip.remove(); chip = null; }
+  try { Pvp.leaveMatch(); } catch (e) {}
+  renderCard();
+}
+
+window.ZYRAX_PVP_PLAY = function (idx, choice) {
+  if (!Pvp.st || Pvp.st.turn !== Pvp.side) return false;
+  B.busy = true; renderBattle();
+  Pvp.play(idx, choice || {}).then(function (ok) { B.busy = false; B.played++; syncBattle();
+    if (!ok) { lastResync = Date.now(); Pvp.resync(); } },
+    function () { B.busy = false; Pvp.resync(); });
+  return true; };
+window.ZYRAX_PVP_END = function () {
+  if (!Pvp.st || Pvp.st.turn !== Pvp.side) return;
+  B.busy = true; B.selected = -1; renderBattle();
+  Pvp.endTurn().then(function (ok) { B.busy = false; B.played = 0; syncBattle();
+    if (!ok) { lastResync = Date.now(); Pvp.resync(); } },
+    function () { B.busy = false; Pvp.resync(); }); };
+window.ZYRAX_PVP_RESIGN = function () { Pvp.resign().then(function () {
+  if (Pvp.st) { Pvp.st.over = true; Pvp.st.winner = 1 - Pvp.side; }
+  if (B) B.conceded = true; syncBattle(); }); };
+
+Pvp.callbacks = {
+  onMatchStart: syncBattle, onMoveAccepted: syncBattle, onOpponentMove: syncBattle,
+  onResync: syncBattle, onResumed: syncBattle, onGameOver: syncBattle,
+  onQueued: function () {},
+  onMatchEnd: function (row) { if (row && row.winner != null && Pvp.st && !Pvp.st.over) {
+    Pvp.st.over = true; Pvp.st.winner = row.winner; } syncBattle(); },
+  onError: function (e) {
+    if (state === "searching") { errCount++;
+      if (errCount >= 2) { fallbackToGhost(T("Live queue unreachable — ghost rival instead.",
+                                             "طابور اللعب الحي مش متاح — خصم شبح بدلُه.")); } }
+    else if (started) { lastResync = Date.now(); Pvp.resync(); } },
+  onDesync: function () { lastResync = Date.now(); }
+};
+
+/* ---------------- queue flow ---------------- */
+function cloudReady() { var c = window.ZYRAX_CLOUD;
+  return !!(c && c.ready && c.user && c.cloud && c.cloud.getClient && c.cloud.getClient()); }
+
+function findLive() {
+  if (state === "searching" || state === "matched") return;
+  var deck = (typeof activeDeck === "function") ? activeDeck() : null;
+  if (!deck || !deckValidation(deck).ok) {
+    if (typeof renderRivals === "function") renderRivals(); /* shows deck notice */
+    setStatus(T("Your battle deck must be a legal 20-card deck first.",
+                "لازم تشكيلة المعركة تكون ٢٠ كارت قانوني الأول."));
+    return;
+  }
+  myDeckCards = deck.cards.slice();
+  state = "searching"; errCount = 0; started = false;
+  queuedAtMs = Date.now(); deadlineMs = queuedAtMs + WAIT_S * 1000;
+  renderCard();
+  setStatus(T("🔎 Searching for a live rival…", "🔎 بندوّر على خصم حي…"));
+  var tries = 0;
+  (function waitCloud() {
+    if (state !== "searching") return;
+    if (cloudReady()) {
+      client = window.ZYRAX_CLOUD.cloud.getClient();
+      Pvp.connect(transport(), window.ZYRAX_CLOUD.user);
+      Pvp.findMatch("casual", myDeckCards);
+      return;
+    }
+    if (++tries > 40) return; /* tick() fallback fires at deadline */
+    setTimeout(waitCloud, 400);
+  })();
+}
+
+function cancelSearch() {
+  if (state !== "searching") return;
+  state = "idle"; renderCard();
+  setStatus(T("Search cancelled.", "اتلغى البحث."));
+  if (!client) return;
+  Pvp.cancelQueue().then(function (res) {
+    /* pairing beat the cancel: join that match, don't abandon them */
+    var mid = res && res.data && res.data.match_id;
+    if (mid && state === "idle") { state = "matched"; Pvp.joinMatch(mid); }
+  }).catch(function () {});
+}
+
+function pickGhost() {
+  var rivals = (typeof arenaRivals === "function") ? arenaRivals() : [];
+  if (!rivals.length) return null;
+  var mine = myRating(), best = null, bestScore = 1e9;
+  rivals.forEach(function (r) {
+    var s = (typeof seasonState !== "undefined" && seasonState && seasonState.rivals[r.id])
+      ? seasonState.rivals[r.id].rating : r.rating;
+    var score = Math.abs(s - mine) - (r.real ? 40 : 0); /* prefer real decks */
+    if (score < bestScore) { bestScore = score; best = r; }
+  });
+  return best;
+}
+
+function fallbackToGhost(msg) {
+  if (state !== "searching") return;
+  state = "fallback"; renderCard();
+  var note = msg || T("No live rival right now — a ghost rival steps in!",
+                      "مفيش خصم حي دلوقتي — خصم شبح دخل مكانُه!");
+  setStatus(note);
+  if (window.ZYRAX_TOAST) ZYRAX_TOAST(note);
+  var go = function () {
+    if (state !== "fallback") return;
+    var ghost = pickGhost();
+    state = "idle"; renderCard();
+    if (ghost) startBattle("arena", ghost);
+  };
+  if (!client) { go(); return; }
+  /* leave the queue first; if pairing raced us, join the live match */
+  Pvp.cancelQueue().then(function (res) {
+    var mid = res && res.data && res.data.match_id;
+    if (mid && state === "fallback") { state = "matched"; Pvp.joinMatch(mid); return; }
+    go();
+  }).catch(go);
+}
+
+/* ---------------- Arena card UI ---------------- */
+function setStatus(s) { if (statusEl) statusEl.textContent = s; }
+
+function renderCard() {
+  if (!card) return;
+  var searching = state === "searching";
+  card.querySelector(".pva-title").textContent =
+    T("⚔️ Live Arena — real player vs real player", "⚔️ الأرينا الحية — لاعب حقيقي ضد لاعب حقيقي");
+  card.querySelector(".pva-sub").textContent = T(
+    "Find a live rival online now (60s per turn, 3 timeouts = lose). No one searching? After " +
+      WAIT_S + "s a ghost rival's deck steps in, piloted by AI — Arena always starts.",
+    "دوّر على خصم حي أونلاين دلوقتي (٦٠ ثانية لكل دور، ٣ انتهاء وقت = خسارة). مفيش حد بيدوّر؟ بعد " +
+      WAIT_S + " ثانية تشكيلة خصم شبح هتدخل والذكاء الاصطناعي هيقودها — الأرينا دايماً بتبدأ.");
+  findBtn.textContent = searching ? T("Searching…", "بندوّر…") : T("⚔️ Find Live Match", "⚔️ دوّر على ماتش حي");
+  findBtn.disabled = searching || state === "matched";
+  cancelBtn.textContent = T("Cancel search", "إلغاء البحث");
+  cancelBtn.style.display = searching ? "" : "none";
+  ghostBtn.textContent = T("Play ghost rival now", "العب ضد خصم شبح دلوقتي");
+  ghostBtn.style.display = searching ? "" : "none";
+  var pres = card.querySelector(".pva-presence");
+  pres.textContent = (presenceN != null && presenceN > 0 && !searching)
+    ? T("🟢 " + presenceN + (presenceN === 1 ? " player is" : " players are") + " searching right now!",
+        "🟢 " + presenceN + " لاعب بيدوّر دلوقتي!")
+    : "";
+  if (!searching && state === "idle" && !statusEl.textContent) setStatus("");
+}
+
+function buildCard() {
+  var section = document.getElementById("arenaSection");
+  if (!section || document.getElementById("pvpArenaCard")) return;
+  card = document.createElement("div");
+  card.id = "pvpArenaCard";
+  card.style.cssText = "background:var(--obsidian2,#1a1426);border:1px solid var(--gold,#c9a227);border-radius:12px;padding:16px;margin:14px 0;text-align:center";
+  card.innerHTML =
+    '<div class="pva-title" style="font-weight:900;font-size:18px"></div>' +
+    '<p class="pva-sub" style="opacity:.88;font-size:14px;margin:8px 0"></p>' +
+    '<div class="pva-presence" style="font-weight:700;margin:4px 0"></div>' +
+    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
+      '<button class="btn gold" id="pvaFind" type="button"></button>' +
+      '<button class="btn ghost" id="pvaCancel" type="button" style="display:none"></button>' +
+      '<button class="btn ghost" id="pvaGhost" type="button" style="display:none"></button>' +
+    '</div>' +
+    '<div id="pvaStatus" style="margin-top:10px;font-size:14px;min-height:20px"></div>';
+  var rivals = document.getElementById("rivals");
+  section.insertBefore(card, rivals || null);
+  statusEl = card.querySelector("#pvaStatus");
+  findBtn = card.querySelector("#pvaFind");
+  cancelBtn = card.querySelector("#pvaCancel");
+  ghostBtn = card.querySelector("#pvaGhost");
+  findBtn.addEventListener("click", findLive);
+  cancelBtn.addEventListener("click", cancelSearch);
+  ghostBtn.addEventListener("click", function () { fallbackToGhost(
+    T("Ghost rival it is!", "تمام، خصم شبح!")); });
+  renderCard();
+}
+
+function pollPresence() {
+  if (!cloudReady() || state === "searching" || state === "matched") return;
+  var c = window.ZYRAX_CLOUD.cloud.getClient();
+  c.rpc("pvp_queue_status", { p_mode: "casual", p_engine_rev: REV })
+    .then(function (r) { if (r && r.data) { presenceN = r.data.waiting; renderCard(); } })
+    .catch(function () {});
+}
+
+function boot() {
+  buildCard();
+  if (!card) { setTimeout(boot, 500); return; }
+  lastLang = ar() ? "ar" : "en";
+  tickInt = setInterval(function () {
+    var l = ar() ? "ar" : "en";
+    if (l !== lastLang) { lastLang = l; renderCard(); }
+    tick();
+  }, 500);
+  presenceInt = setInterval(pollPresence, 5000);
+  pollPresence();
+  window.addEventListener("beforeunload", function () {
+    if (state === "searching" && client) { try { Pvp.cancelQueue(); } catch (e) {} }
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+
+window.ZYRAX_PVP_ARENA = {
+  findLive: findLive, cancelSearch: cancelSearch,
+  fallbackNow: function () { fallbackToGhost(); },
+  state: function () { return state; },
+  WAIT_S: WAIT_S, REV: REV
+};
 })();
 
 </script>
