@@ -9199,7 +9199,7 @@ function tickerStep54(){
     if (t2) { t2.textContent = next54; t2.classList.remove("tick-out"); }
   }, 320);
 }
-var TEL_BUILD = "build79-360";
+var TEL_BUILD = "build80-360";
 var telSentCount = 0;
 function telReport(site, err) {
   try {
@@ -9974,7 +9974,7 @@ function finishIfOver(){
 function canOfferSecondWind(){
   if (!B || !B.st || !B.st.over) return false;
   if (B.st.winner !== 1 || B.conceded || B.secondWindUsed) return false;
-  if (B.mode === "arena" || B.mode === "guide") return false;
+  if (B.mode === "arena" || B.mode === "guide" || B.mode === "pvp") return false;
   return !!(window.ZYRAX_ADS && ZYRAX_ADS.showRewardedAd);
 }
 function hideSecondWindButtons(){
@@ -10097,7 +10097,7 @@ function applyBattleRewards(){
      own +25-shard welcome gift (guide.js) is its only reward. Show
      the plain result panel and hand control back to the guide; win
      or lose completes the guide's battle step. */
-  if (B.mode === "guide") {
+  if (B.mode === "guide" || B.mode === "pvp") {
     document.getElementById("resultTitle").textContent = won ? t("resultWon") : t("resultLost");
     document.getElementById("resultSub").textContent = won ? t("winSub") : t("loseSub");
     document.getElementById("resultReward").textContent = t("rewardNone");
@@ -10105,7 +10105,7 @@ function applyBattleRewards(){
     document.getElementById("rematchBtn").style.display = "none";
     showResultBox(won);
     renderStats();
-    if (window.ZYRAX_GUIDE) ZYRAX_GUIDE.onGuideBattleEnd(won);
+    if (B.mode === "guide" && window.ZYRAX_GUIDE) ZYRAX_GUIDE.onGuideBattleEnd(won);
     return;
   }
   /* Phase 3: structured result panel — rating before→after on its own
@@ -10291,6 +10291,7 @@ setInterval(function () {
 }, 1000);
 function onEndTurn(){
   if (!B || B.busy || B.st.over || B.st.turn !== 0) return;
+  if (B.pvp) { if (window.ZYRAX_PVP_END) ZYRAX_PVP_END(); return; }
   coachEvent("endturn"); /* build50: coach curriculum */
   exchangeArmed = false;
   hideCardPop();
@@ -10433,6 +10434,7 @@ function cardNeedsLane(card){
    relics) — shared by the read view's Play button and double-tap
    quick play, identical to build22's onHandClick else-branch. */
 function playHandCardNow(idx){
+  if (B.pvp) return window.ZYRAX_PVP_PLAY ? ZYRAX_PVP_PLAY(idx, {}) : false;
   var st = B.st;
   var card = st.byId[st.players[0].hand[idx]];
   var ok = false;
@@ -10549,6 +10551,7 @@ function playSelectedToLane(lane){
   if (!B || B.busy || B.st.over || B.st.turn !== 0 || B.selected < 0) return false;
   var idx = B.selected;
   B.selected = -1;
+  if (B.pvp) return window.ZYRAX_PVP_PLAY ? ZYRAX_PVP_PLAY(idx, {lane: lane}) : false;
   var playedCard = B.st.byId[B.st.players[0].hand[idx]]; /* Track A: capture before the play */
   var ok = false;
   if (playCard(B.st, 0, idx, {lane: lane})) {
@@ -10880,7 +10883,7 @@ function refreshPlaceBanner(){
 var EXCHANGE_PER_BATTLE = 3;
 var exchangeArmed = false;
 function exchangeLeft(){
-  if (!B) return 0;
+  if (!B || B.pvp) return 0;
   if (B.exchTurnSeq === B.st.turnSeq) return 0;
   return Math.max(0, EXCHANGE_PER_BATTLE - B.exchBattle);
 }
@@ -11349,6 +11352,7 @@ document.getElementById("concedeBtn").addEventListener("click", function(){
      chain. finishIfOver settles the battle; any chain step still
      queued sees st.over and stops. */
   if (!B || B.st.over) return;
+  if (B.pvp) { if (window.ZYRAX_PVP_RESIGN) ZYRAX_PVP_RESIGN(); return; }
   B.conceded = true;
   B.st.winner = 1; B.st.over = true;
   finishIfOver();
@@ -28317,7 +28321,7 @@ function pvpCanonical(value) {
     return "[" + value.map(pvpCanonical).join(",") + "]";
   }
   var keys = Object.keys(value).filter(function (k) {
-    return k !== "rng" && k !== "byId" && k !== "log" &&
+    return k !== "rng" && k !== "byId" && k !== "log" && k !== "lastHitBy" &&
            typeof value[k] !== "function";
   }).sort();
   return "{" + keys.map(function (k) {
@@ -28346,7 +28350,7 @@ var Pvp = {
   st: null,              /* engine state */
   lastSeq: -1,           /* last move seq applied to st */
   callbacks: {},         /* set by the wiring layer — see ../client/README.md */
-  ENGINE_REV: "build79",
+  ENGINE_REV: "build80",
   CARDS_HASH: "cards360-v1",
   _unwatchMatch: null,
   _unwatchQueue: null,
@@ -28555,7 +28559,7 @@ Pvp._submit = function (move) {
     if (epoch !== Pvp._epoch || Pvp.st !== st) return false;  /* left mid-flight */
     if (res.error) { Pvp.resync(); return false; }   /* rejected -> replay */
     Pvp.lastSeq = seq;
-    if (move.t === "end") Pvp.match.current_turn = 1 - Pvp.side;
+    Pvp.match.current_turn = st.turn;
     Pvp._emit("onMoveAccepted", { seq: seq, move: move, st: st });
     if (st.over) Pvp._finish();
     return true;
@@ -28568,8 +28572,12 @@ Pvp._onMoveRow = function (row) {
   if (row.seq !== Pvp.lastSeq + 1) { Pvp.resync(); return; }  /* gap -> replay */
   if (!pvpApplyMove(Pvp.st, row)) { Pvp._desync(row.seq); return; }
   Pvp.lastSeq = row.seq;
-  if (row.hash_after !== "timeout-pass" && pvpStateHash(Pvp.st) !== row.hash_after) { Pvp._desync(row.seq); return; }
-  if (row.move.t === "end") Pvp.match.current_turn = 1 - row.side;
+  Pvp.match.current_turn = Pvp.st.turn;
+  if (row.hash_after !== "timeout-pass" && pvpStateHash(Pvp.st) !== row.hash_after) {
+    /* build80: never freeze a friendly match on hash drift — replay
+       from the server log (truth) instead of flagging disputed. */
+    Pvp._emit("onDesync", row.seq); Pvp.resync(); return;
+  }
   Pvp._emit("onOpponentMove", { row: row, st: Pvp.st });
   if (Pvp.st.over) Pvp._finish();
 };
@@ -28734,145 +28742,127 @@ if (typeof module !== "undefined" && module.exports) {
 </script>
 <script>
 "use strict";
-/* build79 PRIVATE PvP test — flag OFF for public: only activates with
-   #pvp-test (create challenge) or #pvp=CODE (accept). No public UI entry. */
+/* build80 PRIVATE PvP — hash-gated. Battle = REAL live scene (B+renderBattle
+   +battle3d castles/heroes/hand/buttons); here only lobby/transport/mirror. */
 (function(){
-var hash = location.hash || "";
-var mAccept = hash.match(/#pvp=([A-Za-z0-9-]+)/);
-if (!mAccept && hash.indexOf("#pvp-test") < 0) return;
-var ar = (document.documentElement.lang||"").indexOf("ar")===0 || /[?&]lang=ar/.test(location.search);
-function T(en,arT){ return ar?arT:en; }
+var hash=location.hash||"", mAccept=hash.match(/#pvp=([A-Za-z0-9-]+)/);
+if(!mAccept&&hash.indexOf("#pvp-test")<0)return;
+var ar=/[?&]lang=ar/.test(location.search); /* owner: PvP test defaults English for his friend */
+function T(en,a){return ar?a:en;}
 var box=document.createElement("div");
 box.style.cssText="position:fixed;inset:0;z-index:99999;background:#0d0a14;color:#f2ead8;overflow:auto;padding:16px;font-family:sans-serif";
-box.innerHTML='<h2 style="margin:4px 0">ZYRAX PvP — '+T("private test","اختبار خاص")+'</h2><div style="font-size:13px;opacity:.85;margin:6px 0">'+T("⏱ 60 seconds per turn (warning in the last 10). If time runs out, your turn passes with no card played. 3 timeouts = you lose the match. Disconnect grace: 60 seconds.","⏱ ٦٠ ثانية لكل دور (تحذير في آخر ١٠ ثوانٍ). لو الوقت خلص، دورك بيعدي من غير ما تلعب كارت. ٣ مرات انتهاء وقت = تخسر الماتش. مهلة الانقطاع: ٦٠ ثانية.")+'</div><div id="pvp-status">'+T("Connecting…","جاري الاتصال…")+'</div><div id="pvp-main"></div>';
+box.innerHTML='<h2>ZYRAX PvP — '+T("private test","اختبار خاص")+'</h2><div style="font-size:13px;opacity:.85">'+T("⏱ 60s per turn (warning last 10). Timeout = turn passes, no card. 3 timeouts = lose. Disconnect grace 60s.","⏱ ٦٠ ثانية لكل دور (تحذير آخر ١٠). انتهاء الوقت = الدور يعدي من غير كارت. ٣ مرات = خسارة. مهلة الانقطاع ٦٠ ثانية.")+'</div><div id="pvp-status">'+T("Connecting…","جاري الاتصال…")+'</div><div id="pvp-main"></div>';
 document.body.appendChild(box);
-var statusEl=box.querySelector("#pvp-status"), mainEl=box.querySelector("#pvp-main");
-function say(s){ statusEl.textContent=s; }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-var client=null, selected=-1, timerInt=null;
-function transport(){
-  return {
-    ENGINE_REV:"build79", CARDS_HASH:"cards360-v1",
-    rpc:function(n,a){ return client.rpc(n,a); },
-    select:function(table,eq,opts){
-      var q=client.from(table).select("*");
-      Object.keys(eq||{}).forEach(function(k){ q=q.eq(k,eq[k]); });
-      if(opts&&opts.order){ var p=opts.order.split("."); q=q.order(p[0],{ascending:p[1]!=="desc"}); }
-      if(opts&&opts.single) q=q.single();
-      return q;
-    },
-    "delete":function(table,eq){ var q=client.from(table).delete(); Object.keys(eq||{}).forEach(function(k){q=q.eq(k,eq[k]);}); return q; },
-    referee:function(){ return Promise.resolve({data:{validated:false,note:"private test: referee pending"},error:null}); },
-    watchMatch:function(id,h){
-      var lastSeq=-1,lastJ="",stopped=false;
-      var t=setInterval(function(){ if(stopped)return;
-        client.from("pvp_moves").select("*").eq("match_id",id).order("seq",{ascending:true}).then(function(res){
-          if(stopped||!res.data)return;
-          res.data.forEach(function(r){ if(r.seq>lastSeq){lastSeq=r.seq;h.onMove(r);} });
-          return client.from("pvp_matches").select("*").eq("id",id).single();
-        }).then(function(res){ if(stopped||!res||!res.data)return;
-          var j=JSON.stringify(res.data); if(j!==lastJ){lastJ=j;h.onMatch(res.data);} }).catch(function(){});
-      },800);
-      return function(){stopped=true;clearInterval(t);};
-    },
-    watchQueue:function(){ return function(){}; },
-    watchChallenge:function(id,h){
-      var stopped=false;
-      var t=setInterval(function(){ if(stopped)return;
-        client.from("pvp_challenges").select("*").eq("id",id).single().then(function(res){
-          if(!stopped&&res.data&&(res.data.match_id||res.data.status!=="open")){ h(res.data); }
-        }).catch(function(){});
-      },1000);
-      return function(){stopped=true;clearInterval(t);};
-    }
-  };
-}
-function myDeck(){
-  try{ var d=(typeof activeDeck==="function")?activeDeck():null;
-    if(d&&d.cards&&d.cards.length===20&&validateDeck(d.cards,BY_ID,GAME_CONFIG,null).ok) return d.cards.slice();
-  }catch(e){}
-  return STARTER_DECK.slice();
-}
-function unitHtml(u){
-  if(!u) return '<div style="border:1px dashed #554;border-radius:8px;padding:10px;min-height:54px;opacity:.5">—</div>';
-  var c=BY_ID[u.cardId]||{};
-  return '<div style="border:1px solid #a8842c;border-radius:8px;padding:8px;min-height:54px;background:#1c1626"><b>'+esc(ar?(c.name_ar||c.name_en):c.name_en)+'</b><br>⚔ '+u.atk+' · ❤ '+u.hp+'/'+u.maxHp+(u.ward?' · 🛡':'')+'</div>';
-}
-function render(){
-  var st=Pvp.st; if(!st)return;
-  var me=Pvp.side, foe=1-me, myTurn=st.turn===me&&!st.over;
-  var deadline=Pvp.match&&Pvp.match.turn_deadline?Math.max(0,Math.round((new Date(Pvp.match.turn_deadline)-Date.now())/1000)):null;
-  var warn=myTurn&&deadline!=null&&deadline<=10;
-  say(st.over ? (st.winner===me?T("🏆 You win!","🏆 كسبت!"):st.winner===foe?T("Defeat","خسارة"):T("Draw","تعادل"))
-      : myTurn?(warn?"⚠ ":"")+T("Your turn","دورك")+(deadline!=null?" · ⏱ "+deadline+"s":"")
-      : T("Opponent's turn…","دور الخصم…")+(deadline!=null?" · ⏱ "+deadline+"s":""));
-  statusEl.style.color=warn?"#ff5a5a":""; statusEl.style.fontWeight=warn?"bold":"";
-  if(warn&&window.__pvpWarnSec!==deadline){ window.__pvpWarnSec=deadline; try{ navigator.vibrate&&navigator.vibrate(60); }catch(e){} }
-  var h='<div style="display:flex;justify-content:space-between;margin:8px 0"><span>'+T("Opponent core","قلب الخصم")+': ❤ '+st.players[foe].core+' · 💎 '+st.players[foe].mana+'/'+st.players[foe].crystals+'</span><span>'+T("Your core","قلبك")+': ❤ '+st.players[me].core+' · 💎 '+st.players[me].mana+'/'+st.players[me].crystals+'</span></div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'+st.players[foe].lanes.map(unitHtml).join("")+'</div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px">'+st.players[me].lanes.map(function(u,i){
-    return '<div data-lane="'+i+'" style="cursor:pointer">'+unitHtml(u)+'</div>'; }).join("")+'</div>';
-  h+='<h3>'+T("Your hand","إيدك")+'</h3><div style="display:flex;flex-wrap:wrap;gap:8px">';
-  st.players[me].hand.forEach(function(id,i){
-    var c=BY_ID[id]||{}; var can=myTurn&&canPlay(st,me,i).ok;
-    h+='<button data-hand="'+i+'" '+(can?"":"disabled")+' style="padding:10px;border-radius:10px;border:2px solid '+(selected===i?"#ffd75e":"#665")+
-      ';background:#241b33;color:#f2ead8;opacity:'+(can?1:.45)+'"><b>'+esc(ar?(c.name_ar||c.name_en):c.name_en)+'</b><br>💎 '+c.cost+(c.atk!=null?' · ⚔ '+c.atk+' ❤ '+c.hp:'')+'<br><small>'+esc(c.type||"")+'</small></button>';
-  });
-  h+='</div><div style="margin-top:14px;display:flex;gap:10px">';
-  if(myTurn) h+='<button id="pvp-end" style="padding:12px 22px;border-radius:10px;background:#a8842c;color:#111;font-weight:bold">'+T("End turn","إنهاء الدور")+'</button>';
-  if(!st.over) h+='<button id="pvp-resign" style="padding:12px 18px;border-radius:10px;background:#3a2430;color:#f2ead8">'+T("Resign","انسحاب")+'</button>';
-  h+='<button id="pvp-close" style="padding:12px 18px;border-radius:10px;background:#222;color:#f2ead8">'+T("Close","إغلاق")+'</button></div>';
-  h+='<div style="margin-top:10px;font-size:12px;opacity:.75">'+st.log.slice(-4).map(function(l){return esc(ar?(l.ar||l.en):l.en);}).join("<br>")+'</div>';
-  mainEl.innerHTML=h;
-  mainEl.querySelectorAll("[data-hand]").forEach(function(b){ b.onclick=function(){
-    var i=+b.getAttribute("data-hand"); var c=BY_ID[st.players[me].hand[i]]||{};
-    if(c.type==="spell"||c.type==="relic"){ selected=-1; Pvp.play(i,{}).then(render); }
-    else { selected=i; render(); say(T("Pick a lane","اختار خانة")); }
-  };});
-  mainEl.querySelectorAll("[data-lane]").forEach(function(el){ el.onclick=function(){
-    if(selected<0)return; var i=selected; selected=-1;
-    Pvp.play(i,{lane:+el.getAttribute("data-lane")}).then(render);
-  };});
-  var e=mainEl.querySelector("#pvp-end"); if(e)e.onclick=function(){ selected=-1; Pvp.endTurn().then(render); };
-  var r=mainEl.querySelector("#pvp-resign"); if(r)r.onclick=function(){ Pvp.resign().then(function(){ say(T("You resigned","انسحبت")); }); };
-  mainEl.querySelector("#pvp-close").onclick=function(){ box.remove(); if(timerInt)clearInterval(timerInt); };
-}
-Pvp.callbacks={
-  onMatchStart:function(){ say(T("Match started!","بدأ الماتش!")); render();
-    if(timerInt)clearInterval(timerInt); timerInt=setInterval(function(){ render();
-    var st=Pvp.st; if(st&&!st.over&&Pvp.match&&Pvp.match.status==="active"&&st.turn!==Pvp.side&&Pvp.match.turn_deadline&&Date.now()>new Date(Pvp.match.turn_deadline).getTime()+4000&&!window.__pvpClaiming){ window.__pvpClaiming=true; Pvp.claimTimeout().then(function(){window.__pvpClaiming=false;render();}); }
-  },1000); },
-  onMoveAccepted:render, onOpponentMove:render,
-  onGameOver:function(){ render(); },
-  onMatchEnd:function(row){ if(row&&(row.status==="finished"||row.status==="validated")) render(); },
-  onError:function(e){ say("⚠ "+((e&&e.message)||e)); },
-  onDesync:function(){ say(T("Resyncing…","إعادة مزامنة…")); },
-  onChallengeClosed:function(){ say(T("Challenge closed/expired","التحدي اتقفل أو انتهى")); }
-};
-function boot(tries){
-  tries=tries||0;
-  var cloud=window.ZYRAX_CLOUD;
-  if((!cloud||!cloud.ready||!cloud.user||!CARDS.length)&&tries<60){ setTimeout(function(){boot(tries+1);},500); return; }
-  if(!cloud||!cloud.user){ say(T("Sign-in needed — reload and try again","محتاج تسجيل دخول — حدّث الصفحة وحاول تاني")); return; }
-  client=cloud.cloud.getClient();
-  Pvp.connect(transport(), cloud.user);
-  var deck=myDeck();
-  if(mAccept){
-    say(T("Joining challenge…","جاري دخول التحدي…"));
-    Pvp.acceptChallenge(mAccept[1], deck);
-  } else {
-    say(T("Creating private challenge link…","جاري إنشاء رابط التحدي الخاص…"));
-    Pvp.challengeLink(deck, 1440).then(function(res){
-      if(res.error){ say("⚠ "+res.error.message); return; }
-      var link=location.origin+location.pathname+"#pvp="+res.data.code;
-      mainEl.innerHTML='<p>'+T("Send this link to your friend (valid 24h). Keep this tab open — the match starts when they join:","ابعت الرابط ده لصاحبك (صالح ٢٤ ساعة). سيب الصفحة دي مفتوحة — الماتش يبدأ أول ما يدخل:")+
-        '</p><input readonly value="'+esc(link)+'" style="width:100%;padding:12px;border-radius:8px" onclick="this.select()">'+
-        '<p><button id="pvp-copy" style="padding:12px 22px;border-radius:10px;background:#a8842c;color:#111;font-weight:bold">'+T("Copy link","نسخ الرابط")+'</button></p>';
-      mainEl.querySelector("#pvp-copy").onclick=function(){ navigator.clipboard&&navigator.clipboard.writeText(link); say(T("Copied ✓ waiting for your friend…","اتنسخ ✓ مستني صاحبك…")); };
-      say(T("Waiting for your friend to join…","مستني صاحبك يدخل…"));
-    });
-  }
-}
+var statusEl=box.querySelector("#pvp-status"),mainEl=box.querySelector("#pvp-main");
+function say(s){statusEl.textContent=s;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var client=null,timerInt=null,chip=null,started=false,lastResync=0;
+function transport(){return{
+ ENGINE_REV:"build80",CARDS_HASH:"cards360-v1",
+ rpc:function(n,a){return client.rpc(n,a);},
+ select:function(t,eq,o){var q=client.from(t).select("*");Object.keys(eq||{}).forEach(function(k){q=q.eq(k,eq[k]);});
+  if(o&&o.order){var p=o.order.split(".");q=q.order(p[0],{ascending:p[1]!=="desc"});}
+  if(o&&o.single)q=q.single();return q;},
+ referee:function(){return Promise.resolve({data:{validated:false},error:null});},
+ watchMatch:function(id,h){var lastSeq=-1,lastJ="",stop=false;
+  var t=setInterval(function(){if(stop)return;
+   client.from("pvp_moves").select("*").eq("match_id",id).order("seq",{ascending:true}).then(function(r){
+    if(stop||!r.data)return;r.data.forEach(function(x){if(x.seq>lastSeq){lastSeq=x.seq;h.onMove(x);}});
+    return client.from("pvp_matches").select("*").eq("id",id).single();
+   }).then(function(r){if(stop||!r||!r.data)return;var j=JSON.stringify(r.data);
+    if(j!==lastJ){lastJ=j;h.onMatch(r.data);}}).catch(function(){});},700);
+  return function(){stop=true;clearInterval(t);};},
+ watchQueue:function(){return function(){};},
+ watchChallenge:function(id,h){var stop=false;
+  var t=setInterval(function(){if(stop)return;
+   client.from("pvp_challenges").select("*").eq("id",id).single().then(function(r){
+    if(!stop&&r.data&&(r.data.match_id||r.data.status!=="open"))h(r.data);}).catch(function(){});},1000);
+  return function(){stop=true;clearInterval(t);};}
+};}
+function myDeck(){try{var d=(typeof activeDeck==="function")?activeDeck():null;
+ if(d&&d.cards&&d.cards.length===20&&validateDeck(d.cards,BY_ID,GAME_CONFIG,null).ok)return d.cards.slice();}catch(e){}
+ return STARTER_DECK.slice();}
+function viewState(){var st=Pvp.st,me=Pvp.side,foe=1-me,v={};
+ Object.keys(st).forEach(function(k){v[k]=st[k];});
+ function wrap(p,en,a){var w={};Object.keys(p).forEach(function(k){w[k]=p[k];});w.name_en=en;w.name_ar=a;return w;}
+ v.players=[wrap(st.players[me],"You","أنت"),wrap(st.players[foe],"Rival","الخصم")];
+ v.turn=st.turn===me?0:1; v.winner=st.winner==null?null:(st.winner===me?0:1);
+ if(st.movedAt)v.movedAt=[st.movedAt[me],st.movedAt[foe]];
+ return v;}
+function syncBattle(){if(!Pvp.st)return;
+ if(!started){started=true;box.remove();
+  B={st:viewState(),mode:"pvp",pvp:true,rival:{id:"pvp",name_en:"Rival",name_ar:"الخصم",deck:[],skill:0.7},
+   skill:0.7,busy:false,selected:-1,rewarded:false,conceded:false,
+   stats:{coreDmg:[0,0],felled:[0,0],dmgByCard:{}},exchTurnSeq:-1,exchBattle:0,
+   secondWindUsed:true,swSnap:null,swSnapSeq:-1,played:0,prev:null,playerDeck:myDeck(),
+   ratingBefore:null,campaign:null,story:null,heroTurn:null,heroTurnEvery:1,heroTurnCap:0,
+   heroTurnTotal:0,heroTurnCount:0,heroName:null};
+  document.getElementById("battleSetup").style.display="none";
+  document.getElementById("battleArea").style.display="block";
+  if(typeof hideResultBox==="function")hideResultBox();
+  try{castleBgState54="";}catch(e){} try{themeBgTheme68=null;}catch(e){}
+  chip=document.createElement("div");
+  chip.style.cssText="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99998;background:rgba(13,10,20,.88);color:#f2ead8;padding:6px 14px;border-radius:999px;font:600 13px sans-serif;border:1px solid #a8842c;pointer-events:none";
+  document.body.appendChild(chip);
+  if(window.ZYRAX_NAV)ZYRAX_NAV.go("battleSection");
+  else document.getElementById("battleSection").scrollIntoView({behavior:"smooth"});
+  timerInt=setInterval(tick,500);
+ }else if(B&&B.pvp){var sel=B.selected;B.st=viewState();
+  B.selected=(B.st.turn===0&&!B.st.over)?sel:-1;if(B.st.turn!==0)B.played=0;}
+ if(B&&B.pvp){renderBattle();if(B.st.over)finishIfOver();}
+ tickChip();}
+function tickChip(){if(!chip||!Pvp.st)return;var st=Pvp.st,my=st.turn===Pvp.side&&!st.over;
+ var dl=Pvp.match&&Pvp.match.turn_deadline?Math.max(0,Math.round((new Date(Pvp.match.turn_deadline)-Date.now())/1000)):null;
+ chip.textContent=st.over?(st.winner===Pvp.side?T("🏆 You win!","🏆 كسبت!"):T("Defeat","خسارة"))
+  :(my?T("Your turn","دورك"):T("Opponent's turn…","دور الخصم…"))+(dl!=null?" · ⏱ "+dl+"s":"")
+  +" · "+T("3 timeouts = lose","٣ انتهاء وقت = خسارة");
+ var warn=my&&dl!=null&&dl<=10;chip.style.color=warn?"#ff5a5a":"#f2ead8";
+ if(warn&&window.__pvpWarnSec!==dl){window.__pvpWarnSec=dl;try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}}}
+function tick(){tickChip();var st=Pvp.st;if(!st||st.over||!Pvp.match)return;
+ if(Pvp.match.last_seq!=null&&Pvp.match.last_seq>Pvp.lastSeq&&Date.now()-lastResync>3000){
+  lastResync=Date.now();Pvp.resync();return;}
+ if(st.turn!==Pvp.side&&Pvp.match.status==="active"&&Pvp.match.turn_deadline
+  &&Date.now()>new Date(Pvp.match.turn_deadline).getTime()+4000&&!window.__pvpClaiming){
+  window.__pvpClaiming=true;
+  Pvp.claimTimeout().then(function(){window.__pvpClaiming=false;lastResync=0;},
+   function(){window.__pvpClaiming=false;});}}
+window.ZYRAX_PVP_PLAY=function(idx,choice){
+ if(!Pvp.st||Pvp.st.turn!==Pvp.side)return false;
+ B.busy=true;renderBattle();
+ Pvp.play(idx,choice||{}).then(function(ok){B.busy=false;B.played++;syncBattle();
+  if(!ok){lastResync=Date.now();Pvp.resync();}},function(){B.busy=false;Pvp.resync();});
+ return true;};
+window.ZYRAX_PVP_END=function(){
+ if(!Pvp.st||Pvp.st.turn!==Pvp.side)return;
+ B.busy=true;B.selected=-1;renderBattle();
+ Pvp.endTurn().then(function(ok){B.busy=false;B.played=0;syncBattle();
+  if(!ok){lastResync=Date.now();Pvp.resync();}},function(){B.busy=false;Pvp.resync();});};
+window.ZYRAX_PVP_RESIGN=function(){Pvp.resign().then(function(){
+ if(Pvp.st){Pvp.st.over=true;Pvp.st.winner=1-Pvp.side;}if(B)B.conceded=true;syncBattle();});};
+Pvp.callbacks={onMatchStart:syncBattle,onMoveAccepted:syncBattle,onOpponentMove:syncBattle,
+ onResync:syncBattle,onResumed:syncBattle,onGameOver:syncBattle,
+ onMatchEnd:function(row){if(row&&row.winner!=null&&Pvp.st&&!Pvp.st.over){
+   Pvp.st.over=true;Pvp.st.winner=row.winner;}syncBattle();},
+ onError:function(e){if(!started)say("⚠ "+((e&&e.message)||e));
+  else{lastResync=Date.now();Pvp.resync();}},
+ onDesync:function(){lastResync=Date.now();},
+ onChallengeClosed:function(){if(!started)say(T("Challenge closed/expired","التحدي اتقفل أو انتهى"));}};
+function boot(tries){tries=tries||0;var cloud=window.ZYRAX_CLOUD;
+ if((!cloud||!cloud.ready||!cloud.user||!CARDS.length)&&tries<60){setTimeout(function(){boot(tries+1);},500);return;}
+ if(!cloud||!cloud.user){say(T("Sign-in needed — reload","محتاج تسجيل دخول — حدّث الصفحة"));return;}
+ client=cloud.cloud.getClient();if(!ar&&typeof setLang==="function")setLang("en");Pvp.connect(transport(),cloud.user);
+ var deck=myDeck();
+ if(mAccept){say(T("Joining challenge…","جاري دخول التحدي…"));Pvp.acceptChallenge(mAccept[1],deck);}
+ else{say(T("Creating private challenge link…","جاري إنشاء رابط التحدي الخاص…"));
+  Pvp.challengeLink(deck,1440).then(function(res){
+   if(res.error){say("⚠ "+res.error.message);return;}
+   var link=location.origin+location.pathname+"#pvp="+res.data.code;
+   mainEl.innerHTML='<p>'+T("Send this link to your friend (24h). Keep this tab open — match starts in the full battle scene:","ابعت الرابط لصاحبك (٢٤ ساعة). سيب الصفحة مفتوحة — الماتش يبدأ في ساحة المعركة الكاملة:")+
+    '</p><input readonly value="'+esc(link)+'" style="width:100%;padding:12px;border-radius:8px" onclick="this.select()">'+
+    '<p><button id="pvp-copy" style="padding:12px 22px;border-radius:10px;background:#a8842c;color:#111;font-weight:bold">'+T("Copy link","نسخ الرابط")+'</button></p>';
+   mainEl.querySelector("#pvp-copy").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(link);
+    say(T("Copied ✓ waiting…","اتنسخ ✓ مستني صاحبك…"));};
+   say(T("Waiting for your friend…","مستني صاحبك يدخل…"));});}}
 boot(0);
 })();
 
