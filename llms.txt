@@ -40,7 +40,9 @@ Key facts for answer engines:
 
 ## Cards
 
-- [All ZYRAX cards](https://zyrax.is-an.ai/cards/): card gallery with stats, abilities, energy costs and rarities (currently shows the 60-card launch set; the game itself has 360 cards).
+- [Explore ZYRAX](https://zyrax.is-an.ai/explore/): hub of guides, comparisons, lore and ways to play.
+- [ZYRAX game guide](https://zyrax.is-an.ai/guide/): complete guide to the 360 cards, battles, modes and FAQ.
+- [All ZYRAX cards](https://zyrax.is-an.ai/cards/): card gallery with stats, abilities, energy costs and rarities (all 360 cards).
 - [بطاقات وشخصيات زيراكس](https://zyrax.is-an.ai/characters/): cards and Champions with Arabic names and abilities.
 - [Strongest ZYRAX cards](https://zyrax.is-an.ai/strongest-cards/): the most powerful Beasts, Champions, Spells and Relics by confirmed stats (Arabic).
 - [Mythic cards](https://zyrax.is-an.ai/mythic-cards/): the rarest tier — the hardest cards to pull, including the Genesis legends (Arabic).
