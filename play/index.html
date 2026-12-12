@@ -9210,7 +9210,7 @@ function tickerStep54(){
     if (t2) { t2.textContent = next54; t2.classList.remove("tick-out"); }
   }, 320);
 }
-var TEL_BUILD = "build80-360";
+var TEL_BUILD = "build82-360";
 var telSentCount = 0;
 function telReport(site, err) {
   try {
@@ -23386,8 +23386,12 @@ window.ZYRAX_BATTLE3D = (function () {
       tw.t += dt;
       if (tw.t < 0) continue;
       var k = Math.min(tw.t / tw.dur, 1);
-      tw.onUpdate(tw.ease(k));
-      if (k >= 1) { S.tweens.splice(i, 1); if (tw.done) tw.done(); }
+      /* build82: one throwing tween must never freeze every other
+         animation (units stuck mid-descent, floating) — drop it and
+         still run its done() so state settles. */
+      try { tw.onUpdate(tw.ease(k)); }
+      catch (e) { k = 1; }
+      if (k >= 1) { S.tweens.splice(i, 1); if (tw.done) { try { tw.done(); } catch (e) {} } }
     }
   }
   function lerp(a, b, k) { return a + (b - a) * k; }
@@ -24659,8 +24663,23 @@ window.ZYRAX_BATTLE3D = (function () {
   function addShake(a) { S.shake = Math.min(S.shake + a, .8); }
 
   /* ================= unit animations ============================== */
+  /* build82 (owner: monsters float high above board, many slots):
+     every unit, every slot/side, must END grounded at rec.home.
+     landUnit is the single grounding path; descend arms a wall-clock
+     failsafe (RAF/tween dt freezes when the WebView is hidden or
+     throttled, setTimeout does not), lunge returns to rec.home (never
+     to a mid-descent position it happened to capture), and the loop
+     watchdog re-grounds any idle unit found off home. */
+  function landUnit(rec) {
+    if (!rec || !rec.alive || rec.state === "dead") return;
+    rec.state = "idle";
+    rec.group.position.set(rec.home.x, rec.home.y, rec.home.z);
+    rec.group.scale.y = rec.scale;
+    if (rec.pivot) rec.pivot.rotation.y = 0;
+  }
   function descend(rec, done) {
     rec.state = "entering";
+    rec.enterBy = Date.now() + 4000;
     var prof = descentProfileOf(rec.card);
     var home = rec.home;
     rec.group.position.set(home.x, home.y + 13.5, home.z);
@@ -24682,8 +24701,7 @@ window.ZYRAX_BATTLE3D = (function () {
         rec.group.position.x = home.x + Math.sin(k * Math.PI * 2) * 0.6 * (1 - k);
       }
     }, { ease: "in", done: function () {
-      rec.state = "idle";
-      rec.group.position.set(home.x, home.y, home.z);
+      landUnit(rec);
       burst(new T.Vector3(home.x, .25, home.z), { color: 0xb09a72,
         n: Math.round(30 * prof.dust), speed: 3 * prof.dust + 1, up: 2.2, size: .2, ttl: .7 });
       addShake(.1 * prof.shake);
@@ -24696,6 +24714,9 @@ window.ZYRAX_BATTLE3D = (function () {
         rec.group.scale.y = rec.scale * sq;
       }, { ease: "out", done: function () { rec.group.scale.y = rec.scale; if (done) done(); } });
     }});
+    setTimeout(function () {
+      if (rec.alive && rec.state === "entering") landUnit(rec);
+    }, Math.round(prof.dur * 1000) + 1200);
   }
   function flashUnit(rec, hex) {
     if (!rec.alive) return;
@@ -24711,7 +24732,8 @@ window.ZYRAX_BATTLE3D = (function () {
   }
   function lunge(rec, targetPos, done) {
     if (!rec.alive) { if (done) done(); return; }
-    var home = rec.group.position.clone();
+    if (rec.state === "entering") landUnit(rec);
+    var home = rec.home.clone();
     var dir = targetPos.clone().sub(home); dir.y = 0;
     var dist = dir.length(); dir.normalize();
     var strike = home.clone().add(dir.multiplyScalar(Math.max(dist - 1.7, .5)));
@@ -24746,12 +24768,12 @@ window.ZYRAX_BATTLE3D = (function () {
     if (rec.card.cost >= 6) {          /* heavy: tip over, sink, fade */
       tween(.55, function (k) { rec.pivot.rotation.x = -1.3 * k; }, { ease: "in" });
       tween(1.1, function (k) {
-        rec.group.position.y = -k * k * 1.5;
+        rec.group.position.y = rec.home.y - k * k * 1.5;
         rec.artMat.opacity = 1 - k;
       }, { ease: "in", delay: .3, done: function () { disposeUnit(rec); if (done) done(); } });
     } else {                            /* dissolve: rise, spin, fade */
       tween(.95, function (k) {
-        rec.group.position.y = k * 1.4;
+        rec.group.position.y = rec.home.y + k * 1.4;
         rec.pivot.rotation.y = k * 1.3;
         rec.artMat.opacity = 1 - k;
       }, { ease: "out", done: function () { disposeUnit(rec); if (done) done(); } });
@@ -25207,6 +25229,13 @@ window.ZYRAX_BATTLE3D = (function () {
     var t = S.time;
     stepTweens(dt);
     stepFx(dt);
+    Object.keys(S.units).forEach(function (uid) {
+      var r82 = S.units[uid];
+      if (r82.alive && r82.state === "idle" &&
+          Math.abs(r82.group.position.y - r82.home.y) > 0.01) landUnit(r82);
+      else if (r82.alive && r82.state === "entering" && r82.enterBy &&
+               Date.now() > r82.enterBy) landUnit(r82);
+    });
     Object.keys(S.units).forEach(function (uid) { tickUnit(S.units[uid], t, dt); });
     if (S.embers && S.embers.visible) {
       var arr = S.embers.geometry.attributes.position.array, seed = S.embers.geometry.userData.seed;
