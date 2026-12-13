@@ -29756,5 +29756,10 @@ try {
   }
 } catch (e) {}
 </script>
-</body>
+<script>/*build86 analytics privacy-safe: no IP/email/name, random anon id, UTM only*/
+(function(){try{var q=new URLSearchParams(location.search);var id=localStorage.getItem('zy_anon')||(Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem('zy_anon',id);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))localStorage.setItem('zy_'+k,q.get(k).slice(0,80))});
+var seen={};window.zyTrack=function(ev,meta){if(seen[ev])return;seen[ev]=1;try{var c=window.ZYRAX_SUPABASE||{};var url=c.url||'https://lrhmcpuegwhwhdhlzlmk.supabase.co';var key=c.anonKey||c.key||window.SUPABASE_ANON_KEY;if(!key){var m=document.documentElement.innerHTML.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);key=m&&m[0]}if(!key)return;fetch(url+'/rest/v1/analytics_events',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({event:ev,anon_id:id,source:localStorage.getItem('zy_utm_source')||(document.referrer?new URL(document.referrer).hostname:'direct'),medium:localStorage.getItem('zy_utm_medium'),campaign:localStorage.getItem('zy_utm_campaign'),page:location.pathname,meta:meta||{}}),keepalive:true}).catch(function(){})}catch(e){}};
+zyTrack('visit');document.addEventListener('click',function(e){var t=(e.target.innerText||'').toLowerCase();if(/google|sign in|تسجيل/.test(t))zyTrack('signup_click');if(/tutorial|learn|تعل/.test(t))zyTrack('tutorial_start');if(/attack|arena|battle|معركة|هجوم/.test(t))zyTrack('battle_start');if(/buy|purchase|شراء|اشتر/.test(t))zyTrack('purchase_click')},true);
+new MutationObserver(function(){var t=document.body.innerText||'';if(/you won|you lost|فزت|خسرت/i.test(t))zyTrack('battle_end');if(/tutorial complete|أكملت/i.test(t))zyTrack('tutorial_complete')}).observe(document.body,{childList:true,subtree:true});
+}catch(e){}})();</script></body>
 </html>
