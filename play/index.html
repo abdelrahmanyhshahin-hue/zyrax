@@ -2921,6 +2921,19 @@ body.in-battle .vtbtn { padding: 3px 12px; }
 }
 
 </style>
+<style id="mobile-overflow-fix">
+@media(max-width:640px){
+html,body{overflow-x:hidden!important}
+.resultcard{max-width:94vw!important}
+.resultcard .turnbar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;justify-content:center!important}
+.resultcard .turnbar .btn{flex:1 1 28%!important;min-width:0!important;white-space:normal!important;padding:8px 4px!important;font-size:13px!important}
+.turnbar.in-scene{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;max-width:96vw!important;left:2vw!important;right:2vw!important;transform:none!important}
+.turnbar.in-scene .btn{flex:1 1 0!important;min-width:0!important;white-space:normal!important;padding:8px 2px!important;font-size:13px!important}
+.hand.in-scene{max-width:98vw!important;overflow-x:auto!important}
+.hand.in-scene>*{flex:0 0 auto!important}
+[class*=prestige],[class*=rankstrip],[class*=rank-strip]{max-width:94vw!important;white-space:normal!important;height:auto!important;overflow:visible!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
