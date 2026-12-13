@@ -205,6 +205,7 @@
   .product .pprice-fx{font-size:13px; color:var(--muted); font-weight:700;}
   .fx-note{max-width:640px; margin:12px auto 0;}
   .product .ppromise{color:var(--silver); font-size:13px; flex:1;}
+  .product .podds{color:var(--muted);font-size:9px;line-height:1.35;opacity:.85;}
   .product .pvip{color:var(--violet); filter:brightness(1.65); font-size:12.5px; font-weight:800;}
   .product a.btn{margin-top:8px; min-height:44px; display:flex; align-items:center; justify-content:center; text-decoration:none;}
   .err{max-width:640px; margin:40px auto; background:#2a0a0f; border:1px solid var(--blood); border-radius:12px; padding:18px; text-align:center; font-size:14.5px; display:none;}
@@ -9067,6 +9068,17 @@ function renderOffersBar(){
     if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
+function oddsLine(p){
+  var rows=[];
+  function row(key,label){ var w=PACK_ODDS[key]; if(!w) return;
+    rows.push((label?label+" ":"")+"C "+w.common+"% · R "+w.rare+"% · E "+w.epic+"% · L "+w.legendary+"% · M "+w.mythic+"%"); }
+  if(p.odds) row(p.odds,"");
+  if(p.packRolls) p.packRolls.forEach(function(id){ var q=SHOP_PRODUCTS.filter(function(x){return x.id===id;})[0]; if(q) row(q.odds, LANG==="ar"?q.name_ar:q.name_en); });
+  if(p.substitutePack){ var q2=SHOP_PRODUCTS.filter(function(x){return x.id===p.substitutePack;})[0]; if(q2) row(q2.odds, LANG==="ar"?q2.name_ar:q2.name_en); }
+  if(!rows.length) return "";
+  var head = LANG==="ar" ? "نسب كل بطاقة: عادي/نادر/ملحمي/أسطوري/Mythic" : "Per-card odds: Common/Rare/Epic/Legendary/Mythic";
+  return '<div class="podds">'+esc(head)+"<br>"+rows.map(esc).join("<br>")+"</div>";
+}
 function renderShop(){
   var grid = document.getElementById("shopGrid");
   if (!grid) return;
@@ -9082,7 +9094,7 @@ function renderShop(){
       (p.event ? '<div class="pevent">' + esc(t("shopEvent")) + '</div>' : '')
       + '<div class="pname2">' + esc(productName(p)) + '</div>'
       + '<div class="pprice">$' + Number(p.priceUSD).toFixed(2) + ' <span>USD</span></div>'
-      + '<div class="ppromise">' + esc(productPromise(p)) + '</div>'
+      + '<div class="ppromise">' + esc(productPromise(p)) + '</div>' + oddsLine(p)
       + '<div class="pvip">' + fill(t("vipEarn"), {n: p.vip}) + '</div>'
       /* build64: PayPal-only — payments.js fills this anchor with the
          PayPal button charged at exactly the USD price above. */
@@ -9270,7 +9282,7 @@ function tickerStep54(){
     if (t2) { t2.textContent = next54; t2.classList.remove("tick-out"); }
   }, 320);
 }
-var TEL_BUILD = "build84-360";
+var TEL_BUILD = "build85-360";
 var telSentCount = 0;
 function telReport(site, err) {
   try {
