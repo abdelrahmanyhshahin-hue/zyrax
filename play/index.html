@@ -205,7 +205,6 @@
   .product .pprice-fx{font-size:13px; color:var(--muted); font-weight:700;}
   .fx-note{max-width:640px; margin:12px auto 0;}
   .product .ppromise{color:var(--silver); font-size:13px; flex:1;}
-  .product .podds{color:var(--muted);font-size:9px;line-height:1.35;opacity:.85;}
   .product .pvip{color:var(--violet); filter:brightness(1.65); font-size:12.5px; font-weight:800;}
   .product a.btn{margin-top:8px; min-height:44px; display:flex; align-items:center; justify-content:center; text-decoration:none;}
   .err{max-width:640px; margin:40px auto; background:#2a0a0f; border:1px solid var(--blood); border-radius:12px; padding:18px; text-align:center; font-size:14.5px; display:none;}
@@ -2920,19 +2919,31 @@ body.in-battle .vtbtn { padding: 3px 12px; }
   .cpop-fullimg { height: 56px; }
 }
 
-</style>
-<style id="mobile-overflow-fix">
-@media(max-width:640px){
-html,body{overflow-x:hidden!important}
-.resultcard{max-width:94vw!important}
-.resultcard .turnbar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;justify-content:center!important}
-.resultcard .turnbar .btn{flex:1 1 28%!important;min-width:0!important;white-space:normal!important;padding:8px 4px!important;font-size:13px!important}
-.turnbar.in-scene{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;max-width:96vw!important;left:2vw!important;right:2vw!important;transform:none!important}
-.turnbar.in-scene .btn{flex:1 1 0!important;min-width:0!important;white-space:normal!important;padding:8px 2px!important;font-size:13px!important}
-.hand.in-scene{max-width:98vw!important;overflow-x:auto!important}
-.hand.in-scene>*{flex:0 0 auto!important}
-[class*=prestige],[class*=rankstrip],[class*=rank-strip]{max-width:94vw!important;white-space:normal!important;height:auto!important;overflow:visible!important}
+/* build87 battle layout (owner 2026-12-18): shrink text/panels on
+   phones, use top/bottom edges, keep battle + castles uncovered.
+   Player chip capped to the left 40% so it never covers the castle. */
+@media (max-width: 759px) {
+  #battleArea .hudchip { font-size: 10.5px; padding: 2px 7px; gap: 5px; row-gap: 0; border-radius: 9px; background: rgba(10,10,18,.55); }
+  #battleArea .hud-foe, #battleArea.view-3d .hud-foe { top: 4px; inset-inline-start: 4px; max-width: calc(100% - 46px); }
+  #battleArea .hud-foe .hudmeta { flex-basis: auto; font-size: 9.5px; }
+  #battleArea .hud-me { bottom: 138px; inset-inline-start: 4px; max-width: 40%; }
+  #battleArea .hudhero { font-size: 9.5px; }
+  #battleArea .hudchip .hudmeta { font-size: 9.5px; }
+  #battleArea .handtoggle { top: 4px; inset-inline-end: 4px; width: 32px; height: 42px; }
+  .turnmsg { top: 30px; width: max-content; max-width: 94%; font-size: 11px; padding: 2px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticker { top: 56px; width: max-content; max-width: 94%; height: 20px; padding: 1px 10px; }
+  .ticker-inner { font-size: 10px; line-height: 1.25; -webkit-line-clamp: 1; }
+  body.in-battle .viewtoggle { top: 82px; inset-inline-end: 4px; }
+  #battleArea .btoasts, #battleArea.view-3d .btoasts { top: 80px; }
+  #battleArea .placebanner { top: 116px; }
+  #battleArea:not(.view-3d) #foeLanes { padding-top: 82px; }
+  #battleArea .turnbar.in-scene { bottom: 92px; padding: 3px 4px; gap: 4px; }
+  #battleArea .turnbar.in-scene .btn { padding: 4px 9px; font-size: 12px; }
+  #battleArea .hand.in-scene { bottom: 3px; padding: 4px 4px 3px; }
+  #battleArea .hand.in-scene .mini .mart { height: calc(var(--mini-w, 88px) * .26); }
+  #battleArea .hand.in-scene .mini .mname { min-height: max(16px, calc(var(--mini-w, 88px) * .24)); }
 }
+
 </style>
 </head>
 <body>
@@ -2990,8 +3001,8 @@ html,body{overflow-x:hidden!important}
   </div>
 
   <div class="prestige-strip" id="prestigeStrip"></div>
-  <style>.prestige-strip{max-width:640px;margin:4px auto;padding:4px 10px;border:1px solid rgba(212,175,55,.35);border-radius:99px;background:rgba(212,175,55,.08);text-align:center;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.in-battle .prestige-strip{display:none!important}
-  .prestige-strip .ps-bar{display:none}
+  <style>.prestige-strip{max-width:640px;margin:10px auto;padding:12px 16px;border:1px solid rgba(212,175,55,.55);border-radius:14px;background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(99,55,168,.14));text-align:center;font-size:14.5px}
+  .prestige-strip .ps-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 0;overflow:hidden}
   .prestige-strip .ps-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5d76e);border-radius:99px}</style>
 
   <!-- Track A: first-time tutorial nudge (filled + shown by quests.js
@@ -8689,7 +8700,11 @@ function renderPrestigeStrip(){
   }catch(e){}
   var evOwned=CARDS.filter(function(c){return c.event&&col.counts[c.id];}).length;
   var evTotal=CARDS.filter(function(c){return c.event;}).length;
-  el.innerHTML=esc(rankTxt)+(ar?"مجموعتك ":"Collection ")+num(owned)+"/"+num(total)+" ("+num(pct)+"%) · "+(ar?"الحدث ":"Event ")+num(evOwned)+"/"+num(evTotal);
+  el.innerHTML='<div class="ps-line"><b>'+esc(rankTxt)+(ar?"مجموعتك ":"Collection ")+num(owned)+"/"+num(total)+" ("+num(pct)+"%)</b> — "
+    +(miss>0?(ar?("ناقصك "+num(miss)+" كارت وتكملها"):("only "+num(miss)+" cards to complete it")):(ar?"مجموعة كاملة!":"complete set!"))+"</div>"
+    +'<div class="ps-bar"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="ps-line">'+(ar?("كروت حدث رأس السنة: "+num(evOwned)+"/"+num(evTotal)+" — بتتسحب في الحدث بس (١٩ ديسمبر – ١ يناير)، وأول سحبة حدث بتديك إطار الحدث هدية.")
+      :("New Year event cards: "+num(evOwned)+"/"+num(evTotal)+" — pullable only during the event (19 Dec – 1 Jan); your first event pull grants the event frame free."))+"</div>";
 }
 
 /* ================= packs ================= */
@@ -9081,17 +9096,6 @@ function renderOffersBar(){
     if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
-function oddsLine(p){
-  var rows=[];
-  function row(key,label){ var w=PACK_ODDS[key]; if(!w) return;
-    rows.push((label?label+" ":"")+"C "+w.common+"% · R "+w.rare+"% · E "+w.epic+"% · L "+w.legendary+"% · M "+w.mythic+"%"); }
-  if(p.odds) row(p.odds,"");
-  if(p.packRolls) p.packRolls.forEach(function(id){ var q=SHOP_PRODUCTS.filter(function(x){return x.id===id;})[0]; if(q) row(q.odds, LANG==="ar"?q.name_ar:q.name_en); });
-  if(p.substitutePack){ var q2=SHOP_PRODUCTS.filter(function(x){return x.id===p.substitutePack;})[0]; if(q2) row(q2.odds, LANG==="ar"?q2.name_ar:q2.name_en); }
-  if(!rows.length) return "";
-  var head = LANG==="ar" ? "نسب كل بطاقة: عادي/نادر/ملحمي/أسطوري/Mythic" : "Per-card odds: Common/Rare/Epic/Legendary/Mythic";
-  return '<div class="podds">'+esc(head)+"<br>"+rows.map(esc).join("<br>")+"</div>";
-}
 function renderShop(){
   var grid = document.getElementById("shopGrid");
   if (!grid) return;
@@ -9107,7 +9111,7 @@ function renderShop(){
       (p.event ? '<div class="pevent">' + esc(t("shopEvent")) + '</div>' : '')
       + '<div class="pname2">' + esc(productName(p)) + '</div>'
       + '<div class="pprice">$' + Number(p.priceUSD).toFixed(2) + ' <span>USD</span></div>'
-      + '<div class="ppromise">' + esc(productPromise(p)) + '</div>' + oddsLine(p)
+      + '<div class="ppromise">' + esc(productPromise(p)) + '</div>'
       + '<div class="pvip">' + fill(t("vipEarn"), {n: p.vip}) + '</div>'
       /* build64: PayPal-only — payments.js fills this anchor with the
          PayPal button charged at exactly the USD price above. */
@@ -9295,7 +9299,7 @@ function tickerStep54(){
     if (t2) { t2.textContent = next54; t2.classList.remove("tick-out"); }
   }, 320);
 }
-var TEL_BUILD = "build85-360";
+var TEL_BUILD = "build83-360";
 var telSentCount = 0;
 function telReport(site, err) {
   try {
@@ -9339,22 +9343,33 @@ window.ZYRAX_GRANT_SHARE_REWARD = function () {
     return true;
   } catch (e) { return false; }
 };
-/* build87 (owner 2026-12-18): Google registration reward — +100
-   shards, ONE time per account, granted when Google is linked
-   (checked by the cloud adapter on every identity render, so the
-   OAuth return and already-linked accounts both collect once). */
+/* build88 (owner 2026-12-18): Google registration reward — a
+   GUARANTEED Epic card (above Common, guaranteed — not a chance),
+   ONE time per account, granted when Google is linked (checked by
+   the cloud adapter on every identity render, so the OAuth return
+   and already-linked accounts both collect once). Prefers an Epic
+   the player does not own yet. */
 window.ZYRAX_GRANT_GOOGLE_REWARD = function (uid) {
   try {
-    var KEY = "zyrax_google_reward_v1" + (uid ? ":" + uid : "");
+    var KEY = "zyrax_google_reward_v2" + (uid ? ":" + uid : "");
     if (localStorage.getItem(KEY)) return false;
-    localStorage.setItem(KEY, "1");
-    col.shards = (col.shards || 0) + 100;
+    var pool = CARDS.filter(function (c) { return c.rarity === "epic" && poolIncludes(c, Date.now()); });
+    if (!pool.length) pool = CARDS.filter(function (c) { return c.rarity === "epic"; });
+    if (!pool.length) return false;
+    var fresh = pool.filter(function (c) { return !col.counts[c.id]; });
+    var pickFrom = fresh.length ? fresh : pool;
+    var card = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+    localStorage.setItem(KEY, card.id);
+    col.counts[card.id] = (col.counts[card.id] || 0) + 1;
+    if (!col.best || RARITY_RANK[card.rarity] > RARITY_RANK[BY_ID[col.best].rarity]) col.best = card.id;
     saveCol();
     renderStats();
-    if (window.ZYRAX_TOAST) window.ZYRAX_TOAST(
-      (typeof LANG !== "undefined" && LANG === "ar")
-        ? "🎉 +١٠٠ شظية — مكافأة التسجيل بجوجل!"
-        : "🎉 +100 shards — Google registration reward!");
+    if (typeof renderCollection === "function") renderCollection();
+    var ar = (typeof LANG !== "undefined" && LANG === "ar");
+    var name = ar ? (card.name_ar || card.name_en) : card.name_en;
+    if (window.ZYRAX_TOAST) window.ZYRAX_TOAST(ar
+      ? "🎉 كارت ملحمي مجاني: " + name + " — مكافأة التسجيل بجوجل!"
+      : "🎉 Free Epic card: " + name + " — Google registration reward!");
     return true;
   } catch (e) { return false; }
 };
@@ -15701,13 +15716,13 @@ var ID_STR = {
     mostUsedLbl: "أكتر كارت استخدمته في المعارك", mostUsedCount: "اتلعب {n} مرة",
     mostUsedNone: "لسه ما لعبتش معارك — أول ما تلعب، أكتر كارت هتستخدمه هيبقى هو اللي يلمع هنا تلقائيًا ✨",
     viewCard: "شوف بطاقتك", close: "إغلاق",
-    linkLbl: "اربط حسابك", linkGoogle: "اربط بجوجل · +١٠٠ شظية", linkFacebook: "اربط بفيسبوك",
+    linkLbl: "اربط حسابك", linkGoogle: "اربط بجوجل · كارت ملحمي مجاني", linkFacebook: "اربط بفيسبوك",
     linkedGoogle: "جوجل · مربوط ✓", linkedFacebook: "فيسبوك · مربوط ✓",
     alreadyGoogle: "حسابك مربوط بجوجل بالفعل", alreadyFacebook: "حسابك مربوط بفيسبوك بالفعل",
     linkNote: "الربط بيخلي حسابك وتقدمك يفضلوا معاك على أي جهاز.",
     linkSoon: "الربط لسه ما اتفعّلش — هيتفتح قريب.", linkDone: "تمام — كمّل الخطوة في النافذة اللي اتفتحت.",
     linkFail: "ما نفعش الربط دلوقتي — جرب تاني بعد شوية.",
-    signInGoogle: "ادخل بجوجل · +١٠٠ شظية", signInFacebook: "ادخل بفيسبوك",
+    signInGoogle: "ادخل بجوجل · كارت ملحمي مجاني", signInFacebook: "ادخل بفيسبوك",
     signInNote: "عندك حساب زيراكس من قبل؟ ادخل بيه على طول. أول مرة؟ الدخول بيه هيعملك حساب جديد.",
     provIsYoursTitle: "حساب {provider} ده هو حسابك في زيراكس",
     provIsYoursText: "الحساب ده مربوط أصلًا بحساب زيراكس موجود، فمش هينفع يتربط بجلسة الضيف دي. ادخل بيه على طول — تقدمك اللي على الجهاز ده في أمان.",
@@ -15747,13 +15762,13 @@ var ID_STR = {
     mostUsedLbl: "Your most-used card in battles", mostUsedCount: "Played {n} times",
     mostUsedNone: "No battles yet — once you play, the card you use most will shine here automatically ✨",
     viewCard: "View your card", close: "Close",
-    linkLbl: "Link your account", linkGoogle: "Link Google · +100 shards", linkFacebook: "Link Facebook",
+    linkLbl: "Link your account", linkGoogle: "Link Google · Free Epic card", linkFacebook: "Link Facebook",
     linkedGoogle: "Google · Linked ✓", linkedFacebook: "Facebook · Linked ✓",
     alreadyGoogle: "Already linked to Google", alreadyFacebook: "Already linked to Facebook",
     linkNote: "Linking keeps your account and progress with you on any device.",
     linkSoon: "Linking isn't enabled yet — it opens soon.", linkDone: "Okay — finish the step in the window that opened.",
     linkFail: "Linking didn't work just now — try again in a bit.",
-    signInGoogle: "Sign in with Google · +100 shards", signInFacebook: "Sign in with Facebook",
+    signInGoogle: "Sign in with Google · Free Epic card", signInFacebook: "Sign in with Facebook",
     signInNote: "Already have a ZYRAX account? Sign straight into it. First time? Signing in creates your account.",
     provIsYoursTitle: "This {provider} account is your ZYRAX account",
     provIsYoursText: "It's already linked to an existing ZYRAX account, so it can't be attached to this guest session. Sign in with it instead — your progress on this device stays safe.",
@@ -22972,6 +22987,7 @@ if (typeof module !== "undefined" && module.exports) {
       /* No Web Share with files (typical desktop browser): the tap
          downloads the image; the player shares it from their own
          device wherever they choose. */
+      /* build87: download is NOT a share — no reward here. */
       downloadBlob(blob, filename);
       shareNote(meta.anchor, L("Image saved — share it from your device.", "تم حفظ الصورة — شاركها من جهازك."));
     });
@@ -26714,7 +26730,10 @@ function createCloudAdapter(deps) {
       return Promise.resolve({ error: "unavailable" });
     }
     return Promise.resolve(client.auth.resend({ type: "signup", email: user.email }))
-      .then(function (res) { return openOAuth(res); }, function (err) { return { error: String(err) }; });
+      .then(function (res) {
+        if (res && res.error) return { error: res.error.message || String(res.error) };
+        return { ok: true };
+      }, function (err) { return { error: String(err) }; });
   }
   /* ---- build15: payments + social (friends / trades) ---------------
      All of these are thin PostgREST wrappers with the adapter's usual
@@ -26990,21 +27009,24 @@ function createCloudAdapter(deps) {
      SDK resolves with an error object — callers turn that into a
      friendly "not enabled yet" toast. No secrets anywhere: only the
      public provider name crosses this boundary. */
-  function isNativeApp(){try{return typeof Capacitor!=="undefined"&&Capacitor.getPlatform&&Capacitor.getPlatform()!=="web";}catch(e){return false;}}
-  function oauthRedirect(){return isNativeApp()?"zyrax://auth-callback":((typeof location!=="undefined"&&location.href)?location.href:undefined);}
-  function openOAuth(res){if(res&&res.error)return{error:res.error.message||String(res.error)};var url=res&&res.data&&res.data.url;if(isNativeApp()&&url){var pl=(typeof Capacitor!=="undefined"&&Capacitor.Plugins&&Capacitor.Plugins.ZyraxAuth);if(pl&&pl.open){pl.open({url:url});return{ok:true};}window.location.href=url;return{ok:true};}return{ok:true};}
   function linkProvider(provider) {
     if (!client || !client.auth) return Promise.resolve({ error: "cloud off" });
-    var redirectTo = oauthRedirect();
+    var redirectTo = (typeof location !== "undefined" && location.href) ? location.href : undefined;
     stashOAuthAttempt("link", provider);
     try {
       if (typeof client.auth.linkIdentity === "function") {
-        return Promise.resolve(client.auth.linkIdentity({ provider: provider, options: { redirectTo: redirectTo, skipBrowserRedirect: isNativeApp() } }))
-          .then(function (res) { return openOAuth(res); }, function (err) { return { error: String(err) }; });
+        return Promise.resolve(client.auth.linkIdentity({ provider: provider, options: { redirectTo: redirectTo } }))
+          .then(function (res) {
+            if (res && res.error) return { error: res.error.message || String(res.error) };
+            return { ok: true };
+          }, function (err) { return { error: String(err) }; });
       }
       if (typeof client.auth.signInWithOAuth === "function") {
-        return Promise.resolve(client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: redirectTo, skipBrowserRedirect: isNativeApp() } }))
-          .then(function (res) { return openOAuth(res); }, function (err) { return { error: String(err) }; });
+        return Promise.resolve(client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: redirectTo } }))
+          .then(function (res) {
+            if (res && res.error) return { error: res.error.message || String(res.error) };
+            return { ok: true };
+          }, function (err) { return { error: String(err) }; });
       }
       return Promise.resolve({ error: "social sign-in is not available in this build" });
     } catch (e) {
@@ -27020,10 +27042,10 @@ function createCloudAdapter(deps) {
     if (typeof client.auth.signInWithOAuth !== "function") {
       return Promise.resolve({ error: "social sign-in is not available in this build" });
     }
-    var redirectTo = oauthRedirect();
+    var redirectTo = (typeof location !== "undefined" && location.href) ? location.href : undefined;
     stashOAuthAttempt("signin", provider);
     try {
-      return Promise.resolve(client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: redirectTo, skipBrowserRedirect: isNativeApp() } }))
+      return Promise.resolve(client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: redirectTo } }))
         .then(function (res) {
           if (res && res.error) return { error: res.error.message || String(res.error) };
           return { ok: true };
@@ -27428,6 +27450,7 @@ if (typeof window !== "undefined" && window.document) {
       var usr = cloud.getUser();
       if (!prof || !usr) { renderChip("guest", "☁ …"); return; }
       var guest = !!usr.is_anonymous;
+      /* build87: one-time Google registration reward */
       try {
         var lp87 = apLinkedProviders(usr);
         if (lp87 && lp87.indexOf("google") >= 0 && window.ZYRAX_GRANT_GOOGLE_REWARD)
@@ -27528,11 +27551,11 @@ if (typeof window !== "undefined" && window.document) {
          says exactly that before anything redirects. */
       if (anon) {
         return isG
-          ? '<button type="button" class="btn ap-provider ap-google" data-ap-signin="google"><span class="ap-picon">G</span>' + apT("Sign in with Google · +100 shards", "ادخل بجوجل · +١٠٠ شظية") + '</button>'
+          ? '<button type="button" class="btn ap-provider ap-google" data-ap-signin="google"><span class="ap-picon">G</span>' + apT("Sign in with Google · Free Epic card", "ادخل بجوجل · كارت ملحمي مجاني") + '</button>'
           : '<button type="button" class="btn ap-provider ap-facebook" data-ap-signin="facebook"><span class="ap-picon">f</span>' + apT("Sign in with Facebook", "ادخل بفيسبوك") + '</button>';
       }
       return isG
-        ? '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>' + apT("Link Google · +100 shards", "اربط بجوجل · +١٠٠ شظية") + '</button>'
+        ? '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>' + apT("Link Google · Free Epic card", "اربط بجوجل · كارت ملحمي مجاني") + '</button>'
         : '<button type="button" class="btn ap-provider ap-facebook" data-ap-link="facebook"><span class="ap-picon">f</span>' + apT("Link Facebook", "اربط بفيسبوك") + '</button>';
     }
     function apProvidersHTML(state) {
@@ -29805,36 +29828,5 @@ try {
   }
 } catch (e) {}
 </script>
-<script>/*build86 analytics privacy-safe: no IP/email/name, random anon id, UTM only*/
-(function(){try{var q=new URLSearchParams(location.search);var id=localStorage.getItem('zy_anon')||(Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem('zy_anon',id);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))localStorage.setItem('zy_'+k,q.get(k).slice(0,80))});
-var seen={};window.zyTrack=function(ev,meta){if(seen[ev])return;seen[ev]=1;try{var c=window.ZYRAX_SUPABASE||{};var url=c.url||'https://lrhmcpuegwhwhdhlzlmk.supabase.co';var key=c.anonKey||c.key||window.SUPABASE_ANON_KEY;if(!key){var m=document.documentElement.innerHTML.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);key=m&&m[0]}if(!key)return;fetch(url+'/rest/v1/analytics_events',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({event:ev,anon_id:id,source:localStorage.getItem('zy_utm_source')||(document.referrer?new URL(document.referrer).hostname:'direct'),medium:localStorage.getItem('zy_utm_medium'),campaign:localStorage.getItem('zy_utm_campaign'),page:location.pathname,meta:meta||{}}),keepalive:true}).catch(function(){})}catch(e){}};
-zyTrack('visit');document.addEventListener('click',function(e){var t=(e.target.innerText||'').toLowerCase();if(/google|sign in|تسجيل/.test(t))zyTrack('signup_click');if(/tutorial|learn|تعل/.test(t))zyTrack('tutorial_start');if(/attack|arena|battle|معركة|هجوم/.test(t))zyTrack('battle_start');if(/buy|purchase|شراء|اشتر/.test(t))zyTrack('purchase_click')},true);
-new MutationObserver(function(){var t=document.body.innerText||'';if(/you won|you lost|فزت|خسرت/i.test(t))zyTrack('battle_end');if(/tutorial complete|أكملت/i.test(t))zyTrack('tutorial_complete')}).observe(document.body,{childList:true,subtree:true});
-}catch(e){}})();</script><style id="battle-layout87">
-/* build87 battle layout (owner 2026-12-18): shrink text/panels on
-   phones, use top/bottom edges, keep battle + castles uncovered.
-   Player chip capped to the left 40% so it never covers the castle. */
-@media (max-width: 759px) {
-  #battleArea .hudchip { font-size: 10.5px; padding: 2px 7px; gap: 5px; row-gap: 0; border-radius: 9px; background: rgba(10,10,18,.55); }
-  #battleArea .hud-foe, #battleArea.view-3d .hud-foe { top: 4px; inset-inline-start: 4px; max-width: calc(100% - 46px); }
-  #battleArea .hud-foe .hudmeta { flex-basis: auto; font-size: 9.5px; }
-  #battleArea .hud-me { bottom: 138px; inset-inline-start: 4px; max-width: 40%; }
-  #battleArea .hudhero { font-size: 9.5px; }
-  #battleArea .hudchip .hudmeta { font-size: 9.5px; }
-  #battleArea .handtoggle { top: 4px; inset-inline-end: 4px; width: 32px; height: 42px; }
-  .turnmsg { top: 30px; width: max-content; max-width: 94%; font-size: 11px; padding: 2px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ticker { top: 56px; width: max-content; max-width: 94%; height: 20px; padding: 1px 10px; }
-  .ticker-inner { font-size: 10px; line-height: 1.25; -webkit-line-clamp: 1; }
-  body.in-battle .viewtoggle { top: 82px; inset-inline-end: 4px; }
-  #battleArea .btoasts, #battleArea.view-3d .btoasts { top: 80px; }
-  #battleArea .placebanner { top: 116px; }
-  #battleArea:not(.view-3d) #foeLanes { padding-top: 82px; }
-  #battleArea .turnbar.in-scene { bottom: 92px; padding: 3px 4px; gap: 4px; }
-  #battleArea .turnbar.in-scene .btn { padding: 4px 9px; font-size: 12px; }
-  #battleArea .hand.in-scene { bottom: 3px; padding: 4px 4px 3px; }
-  #battleArea .hand.in-scene .mini .mart { height: calc(var(--mini-w, 88px) * .26); }
-  #battleArea .hand.in-scene .mini .mname { min-height: max(16px, calc(var(--mini-w, 88px) * .24)); }
-}
-</style>
 </body>
 </html>
