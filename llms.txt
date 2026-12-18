@@ -1,9 +1,9 @@
-# ZYRAX Card Game
+# ZYRAX — TCG Card Battle Game (Collectible Card Game / CCG)
 
-> ZYRAX is a free dark-fantasy deck-building card game by BP Games, playable in the browser and on Android, in Arabic and English. It has 360 cards, 3D lane battles, story mode, Arena/PvP, 2 free packs daily, and a New Year Event 19 Dec 2026 – 1 Jan 2027.
+> ZYRAX is a free dark-fantasy TCG card battle game and collectible card game (CCG) by BP Games — a deck-building, strategy card game with online PvP card duels (لعبة كروت وبطاقات قابلة للجمع، بناء مجموعة ومعارك كروت), playable in the browser and on Android, in Arabic and English. It has 360 cards, 3D lane battles, story mode, Arena/PvP, 2 free packs daily, and a New Year Event 19 Dec 2026 – 1 Jan 2027.
 
 ## Play
-- [Play ZYRAX free](https://zyrax.is-an.ai/play/): browser game, no download needed.
+- [Play ZYRAX free](https://zyrax.is-an.ai/play/): free online card game in the browser, no download needed — build your deck, collect 360 cards, battle in PvP.
 - [Invite friends — how it works](https://zyrax.is-an.ai/invite/): invite 5 friends, win the Friendly frame + Epic card + 500 shards.
 
 ## Rewards (accurate, current)
@@ -15,3 +15,6 @@
 - Cards: 360. Languages: Arabic and English. Free to play; optional in-app purchases and rewarded ads.
 - Developer: BP Games. Contact: zyraxgame@zohomail.com
 - Social: YouTube @zyraxcardgame, Instagram @zyrax_card_game, TikTok @zyraxgame, X @ZYRAXGame.
+
+## Keywords
+TCG, CCG, card battle game, collectible card game, trading card game, deck building card game, strategy card game, online card game, PvP card battle, card duel, free card game, fantasy card game, Arabic card game, لعبة كروت، لعبة بطاقات قابلة للجمع، لعبة ورق استراتيجية، بناء مجموعة، معارك كروت.
