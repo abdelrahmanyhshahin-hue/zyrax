@@ -22914,6 +22914,33 @@ if (typeof module !== "undefined" && module.exports) {
         shareNote(meta.anchor, L("Could not prepare the image.", "تعذّر تجهيز الصورة."));
         return;
       }
+      /* build87 (owner 2026-12-18): inside the Android app the
+         WebView has no navigator.share, so the tap used to just
+         download and still grant the reward. Native path first:
+         Capacitor Share opens the real system sheet (WhatsApp /
+         Facebook / Instagram / ...); reward ONLY when it resolves
+         (share completed), never on dismiss/download. */
+      var Cap = window.Capacitor;
+      if (Cap && Cap.isNativePlatform && Cap.isNativePlatform() &&
+          Cap.Plugins && Cap.Plugins.Share && Cap.Plugins.Filesystem) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var b64 = String(reader.result || "").split(",")[1] || "";
+          Cap.Plugins.Filesystem.writeFile({
+            path: filename, data: b64, directory: "CACHE"
+          }).then(function (res) {
+            return Cap.Plugins.Share.share({ files: [res.uri] });
+          }).then(function () {
+            var bonus = rewardNote();
+            if (bonus) shareNote(meta.anchor, bonus);
+          }, function () { /* sheet dismissed/failed — no reward */ });
+        };
+        reader.onerror = function () {
+          shareNote(meta.anchor, L("Could not prepare the image.", "تعذّر تجهيز الصورة."));
+        };
+        reader.readAsDataURL(blob);
+        return;
+      }
       var file = null;
       try { file = new File([blob], filename, { type: "image/png" }); } catch (e) {}
       if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -22927,9 +22954,7 @@ if (typeof module !== "undefined" && module.exports) {
          downloads the image; the player shares it from their own
          device wherever they choose. */
       downloadBlob(blob, filename);
-      var msg = L("Image saved — share it from your device.", "تم حفظ الصورة — شاركها من جهازك.");
-      var bonus2 = rewardNote();
-      shareNote(meta.anchor, bonus2 ? msg + " " + bonus2 : msg);
+      shareNote(meta.anchor, L("Image saved — share it from your device.", "تم حفظ الصورة — شاركها من جهازك."));
     });
   }
 
@@ -29761,5 +29786,31 @@ try {
 var seen={};window.zyTrack=function(ev,meta){if(seen[ev])return;seen[ev]=1;try{var c=window.ZYRAX_SUPABASE||{};var url=c.url||'https://lrhmcpuegwhwhdhlzlmk.supabase.co';var key=c.anonKey||c.key||window.SUPABASE_ANON_KEY;if(!key){var m=document.documentElement.innerHTML.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);key=m&&m[0]}if(!key)return;fetch(url+'/rest/v1/analytics_events',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({event:ev,anon_id:id,source:localStorage.getItem('zy_utm_source')||(document.referrer?new URL(document.referrer).hostname:'direct'),medium:localStorage.getItem('zy_utm_medium'),campaign:localStorage.getItem('zy_utm_campaign'),page:location.pathname,meta:meta||{}}),keepalive:true}).catch(function(){})}catch(e){}};
 zyTrack('visit');document.addEventListener('click',function(e){var t=(e.target.innerText||'').toLowerCase();if(/google|sign in|تسجيل/.test(t))zyTrack('signup_click');if(/tutorial|learn|تعل/.test(t))zyTrack('tutorial_start');if(/attack|arena|battle|معركة|هجوم/.test(t))zyTrack('battle_start');if(/buy|purchase|شراء|اشتر/.test(t))zyTrack('purchase_click')},true);
 new MutationObserver(function(){var t=document.body.innerText||'';if(/you won|you lost|فزت|خسرت/i.test(t))zyTrack('battle_end');if(/tutorial complete|أكملت/i.test(t))zyTrack('tutorial_complete')}).observe(document.body,{childList:true,subtree:true});
-}catch(e){}})();</script></body>
+}catch(e){}})();</script><style id="battle-layout87">
+/* build87 battle layout (owner 2026-12-18): shrink text/panels on
+   phones, use top/bottom edges, keep battle + castles uncovered.
+   Player chip capped to the left 40% so it never covers the castle. */
+@media (max-width: 759px) {
+  #battleArea .hudchip { font-size: 10.5px; padding: 2px 7px; gap: 5px; row-gap: 0; border-radius: 9px; background: rgba(10,10,18,.55); }
+  #battleArea .hud-foe, #battleArea.view-3d .hud-foe { top: 4px; inset-inline-start: 4px; max-width: calc(100% - 46px); }
+  #battleArea .hud-foe .hudmeta { flex-basis: auto; font-size: 9.5px; }
+  #battleArea .hud-me { bottom: 138px; inset-inline-start: 4px; max-width: 40%; }
+  #battleArea .hudhero { font-size: 9.5px; }
+  #battleArea .hudchip .hudmeta { font-size: 9.5px; }
+  #battleArea .handtoggle { top: 4px; inset-inline-end: 4px; width: 32px; height: 42px; }
+  .turnmsg { top: 30px; width: max-content; max-width: 94%; font-size: 11px; padding: 2px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticker { top: 56px; width: max-content; max-width: 94%; height: 20px; padding: 1px 10px; }
+  .ticker-inner { font-size: 10px; line-height: 1.25; -webkit-line-clamp: 1; }
+  body.in-battle .viewtoggle { top: 82px; inset-inline-end: 4px; }
+  #battleArea .btoasts, #battleArea.view-3d .btoasts { top: 80px; }
+  #battleArea .placebanner { top: 116px; }
+  #battleArea:not(.view-3d) #foeLanes { padding-top: 82px; }
+  #battleArea .turnbar.in-scene { bottom: 92px; padding: 3px 4px; gap: 4px; }
+  #battleArea .turnbar.in-scene .btn { padding: 4px 9px; font-size: 12px; }
+  #battleArea .hand.in-scene { bottom: 3px; padding: 4px 4px 3px; }
+  #battleArea .hand.in-scene .mini .mart { height: calc(var(--mini-w, 88px) * .26); }
+  #battleArea .hand.in-scene .mini .mname { min-height: max(16px, calc(var(--mini-w, 88px) * .24)); }
+}
+</style>
+</body>
 </html>
