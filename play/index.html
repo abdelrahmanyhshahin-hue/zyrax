@@ -8302,6 +8302,7 @@ var I18N = {
     shopNote: "الدفع بيتم بأمان عبر PayPal وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.",
     youWin: "انتصرت! 🎉", youLose: "خسرت المعركة",
     resultWon: "فزت", resultLost: "خسرت",
+    rateTitle: "أول فوز! ⭐ قيّم ZYRAX", rateSub: "رأيك يساعد لاعبين جدد يكتشفوا اللعبة.", ratePlay: "قيّم على Google Play", rateLater: "لاحقًا", rateThanks: "شكرًا لتقييمك! ❤️",
     winSub: "قلب العدو سقط. لعب قوي!",
     loseSub: "قلبك سقط — عدّل تشكيلتك وحاول تاني.",
     rewardShards: "+{n} شظية",
@@ -8455,6 +8456,7 @@ var I18N = {
     shopNote: "Payment is handled securely by PayPal and verified by the server before delivery — what you pay for is delivered right away.",
     youWin: "Victory! 🎉", youLose: "Defeat",
     resultWon: "You Won", resultLost: "You Lost",
+    rateTitle: "First win! ⭐ Rate ZYRAX", rateSub: "Your rating helps new players discover the game.", ratePlay: "Rate on Google Play", rateLater: "Later", rateThanks: "Thanks for rating! ❤️",
     winSub: "The enemy Core has fallen. Well played!",
     loseSub: "Your Core has fallen — tune your deck and try again.",
     rewardShards: "+{n} shards",
@@ -10254,6 +10256,56 @@ function showResultBox(won){
   /* build68 theme-art upgrade: the board theme's victory banner */
   try { setResultTheme68(won); } catch (e) {}
 }
+/* build90: rating prompt after the player's first win (any mode
+   except the guide battle, which hands back to the tutorial).
+   Native: Play in-app review plugin when the Android build ships
+   one; otherwise the Play listing. Web: 1-5 stars saved locally,
+   plus the Play listing button for everyone (no review gating).
+   Shown once; "Later" snoozes 7 days. */
+function maybeShowRatingPrompt90(won){
+  if (!won) return;
+  var KEY = "zyrax_rating_prompt_v1", st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  if (st.done || (st.snoozeUntil && Date.now() < st.snoozeUntil)) return;
+  setTimeout(function(){
+    if (document.getElementById("ratePrompt90")) return;
+    var box = document.getElementById("resultBox");
+    if (!box || !box.classList.contains("show")) return;
+    var d = document.createElement("div");
+    d.id = "ratePrompt90";
+    d.setAttribute("dir", LANG === "ar" ? "rtl" : "ltr");
+    d.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)";
+    var stars = "";
+    for (var i = 1; i <= 5; i++) stars += '<button data-star="' + i + '" style="background:none;border:0;font-size:34px;cursor:pointer;color:#666;padding:2px">★</button>';
+    d.innerHTML = '<div style="background:#14101f;color:#fff;border:1px solid #6b4fa1;border-radius:16px;padding:20px;max-width:320px;width:88%;text-align:center">'
+      + '<div style="font-size:19px;font-weight:700;margin-bottom:6px">' + t("rateTitle") + '</div>'
+      + '<div style="font-size:14px;opacity:.85;margin-bottom:10px">' + t("rateSub") + '</div>'
+      + '<div id="rateStars90">' + stars + '</div>'
+      + '<button id="ratePlay90" style="display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:10px;background:#c62828;color:#fff;font-weight:700;cursor:pointer">' + t("ratePlay") + '</button>'
+      + '<button id="rateLater90" style="display:block;width:100%;margin-top:8px;padding:9px;border:0;border-radius:10px;background:transparent;color:#bbb;cursor:pointer">' + t("rateLater") + '</button></div>';
+    document.body.appendChild(d);
+    function save(patch){ try { var cur = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in patch) cur[k] = patch[k]; localStorage.setItem(KEY, JSON.stringify(cur)); } catch (e) {} }
+    function close(){ if (d.parentNode) d.parentNode.removeChild(d); }
+    d.querySelectorAll("[data-star]").forEach(function(b){
+      b.onclick = function(){
+        var n = parseInt(b.getAttribute("data-star"), 10);
+        d.querySelectorAll("[data-star]").forEach(function(x){ x.style.color = parseInt(x.getAttribute("data-star"),10) <= n ? "#ffc107" : "#666"; });
+        save({ done: true, stars: n, at: Date.now() });
+        try { if (window.ZYRAX_CLOUD && ZYRAX_CLOUD.logEvent) ZYRAX_CLOUD.logEvent("web_rating", { stars: n }); } catch (e) {}
+        var sub = d.querySelector("div div:nth-child(2)"); if (sub) sub.textContent = t("rateThanks");
+        setTimeout(close, 900);
+      };
+    });
+    document.getElementById("rateLater90").onclick = function(){ save({ snoozeUntil: Date.now() + 7*24*3600*1000 }); close(); };
+    document.getElementById("ratePlay90").onclick = function(){
+      save({ done: true, via: "play", at: Date.now() }); close();
+      var Cap = window.Capacitor;
+      var plugin = Cap && Cap.Plugins && (Cap.Plugins.InAppReview || Cap.Plugins.AppReview);
+      if (plugin && plugin.requestReview) { try { plugin.requestReview(); return; } catch (e) {} }
+      window.open("https://play.google.com/store/apps/details?id=com.bpgames.zyrax", "_blank");
+    };
+  }, 1400);
+}
 function hideResultBox(){
   var box = document.getElementById("resultBox");
   box.classList.remove("show");
@@ -10434,6 +10486,7 @@ function applyBattleRewards(){
     }
   }
   showResultBox(won);
+  try { maybeShowRatingPrompt90(won); } catch (e) {}
   if (shardsWon > 0) SFX.play("coin_shard", 0.45); /* Phase 4: shards land */
   renderStats(); renderDaily(); renderRivals(); renderLeaderboard();
 }
