@@ -2762,7 +2762,7 @@ body.in-battle .vtbtn { padding: 3px 12px; }
   position: absolute; inset: 0; z-index: 0; overflow: hidden;
   pointer-events: none; display: none;
 }
-.castlebackdrop img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .5; }
+.castlebackdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center 78%; display: block; opacity: .9; }
 .castlebackdrop::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(5,4,2,.45), rgba(5,4,2,.18) 40%, rgba(5,4,2,.55));
@@ -23703,7 +23703,7 @@ window.ZYRAX_BATTLE3D = (function () {
      placement, spell-FX origins, damage floaters) reads this one
      constant, so the whole scene follows. Castle SCALE is untouched
      (themed 1 / legacy 0.82, build58 equal-size rule intact). */
-  var CORE_Z = [11.0, -11.0];
+  var CORE_Z = [8.8, -8.8]; /* build92: castles back inside frame, clear of hand/turnbar */
   /* build68: the battle camera anchor (single source — scene init,
      resize() and the _debug sweep all read it). Build66 framed the
      board at (0, 10.6, 16.4) -> (0, 0.7, -0.6), a ~30° look-down at
@@ -23719,7 +23719,7 @@ window.ZYRAX_BATTLE3D = (function () {
      both sway extremes, while the castles keep 101% (desktop) /
      99% (mobile) of their build66 screen height — nothing shrunk.
      See BUILD68-REPORT.md. */
-  var CAM68 = { y: 13.6, z: 15.1, lookY: 0.1, lookZ: -0.7 };
+  var CAM68 = { y: 14.6, z: 16.8, lookY: 0.1, lookZ: 0.9 }; /* build92 frame both castles */
 
   function elementOf(card) {
     return (card && card.element) || ELEMENT_OVERRIDE[card && card.id] || "ash";
@@ -24097,7 +24097,7 @@ window.ZYRAX_BATTLE3D = (function () {
      build57 player-only shrink (MOBILE_CASTLE_F57 /
      applyMobileCastleScale57), which build57's owner follow-up
      replaced with this equal-size rule. */
-  var CASTLE_F58 = 0.6;
+  var CASTLE_F58 = 0.8; /* build92 castle clearly visible on phones */
   function applyCastleScale58() {
     if (!S || !S.cores || !S.camera) return;
     var narrow = S.camera.aspect < 1.15 && mountEl && mountEl.clientWidth <= 560;
