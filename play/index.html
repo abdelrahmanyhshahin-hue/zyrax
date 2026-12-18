@@ -9339,6 +9339,25 @@ window.ZYRAX_GRANT_SHARE_REWARD = function () {
     return true;
   } catch (e) { return false; }
 };
+/* build87 (owner 2026-12-18): Google registration reward — +100
+   shards, ONE time per account, granted when Google is linked
+   (checked by the cloud adapter on every identity render, so the
+   OAuth return and already-linked accounts both collect once). */
+window.ZYRAX_GRANT_GOOGLE_REWARD = function (uid) {
+  try {
+    var KEY = "zyrax_google_reward_v1" + (uid ? ":" + uid : "");
+    if (localStorage.getItem(KEY)) return false;
+    localStorage.setItem(KEY, "1");
+    col.shards = (col.shards || 0) + 100;
+    saveCol();
+    renderStats();
+    if (window.ZYRAX_TOAST) window.ZYRAX_TOAST(
+      (typeof LANG !== "undefined" && LANG === "ar")
+        ? "🎉 +١٠٠ شظية — مكافأة التسجيل بجوجل!"
+        : "🎉 +100 shards — Google registration reward!");
+    return true;
+  } catch (e) { return false; }
+};
 /* build63: self-healing safety net. build61's beacons carried only the
    message, and one uncaught throw could leave the page frozen (owner
    incident 2026-12-08). Now (1) the beacon carries a trimmed stack so
@@ -15682,13 +15701,13 @@ var ID_STR = {
     mostUsedLbl: "أكتر كارت استخدمته في المعارك", mostUsedCount: "اتلعب {n} مرة",
     mostUsedNone: "لسه ما لعبتش معارك — أول ما تلعب، أكتر كارت هتستخدمه هيبقى هو اللي يلمع هنا تلقائيًا ✨",
     viewCard: "شوف بطاقتك", close: "إغلاق",
-    linkLbl: "اربط حسابك", linkGoogle: "اربط بجوجل", linkFacebook: "اربط بفيسبوك",
+    linkLbl: "اربط حسابك", linkGoogle: "اربط بجوجل · +١٠٠ شظية", linkFacebook: "اربط بفيسبوك",
     linkedGoogle: "جوجل · مربوط ✓", linkedFacebook: "فيسبوك · مربوط ✓",
     alreadyGoogle: "حسابك مربوط بجوجل بالفعل", alreadyFacebook: "حسابك مربوط بفيسبوك بالفعل",
     linkNote: "الربط بيخلي حسابك وتقدمك يفضلوا معاك على أي جهاز.",
     linkSoon: "الربط لسه ما اتفعّلش — هيتفتح قريب.", linkDone: "تمام — كمّل الخطوة في النافذة اللي اتفتحت.",
     linkFail: "ما نفعش الربط دلوقتي — جرب تاني بعد شوية.",
-    signInGoogle: "ادخل بجوجل", signInFacebook: "ادخل بفيسبوك",
+    signInGoogle: "ادخل بجوجل · +١٠٠ شظية", signInFacebook: "ادخل بفيسبوك",
     signInNote: "عندك حساب زيراكس من قبل؟ ادخل بيه على طول. أول مرة؟ الدخول بيه هيعملك حساب جديد.",
     provIsYoursTitle: "حساب {provider} ده هو حسابك في زيراكس",
     provIsYoursText: "الحساب ده مربوط أصلًا بحساب زيراكس موجود، فمش هينفع يتربط بجلسة الضيف دي. ادخل بيه على طول — تقدمك اللي على الجهاز ده في أمان.",
@@ -15728,13 +15747,13 @@ var ID_STR = {
     mostUsedLbl: "Your most-used card in battles", mostUsedCount: "Played {n} times",
     mostUsedNone: "No battles yet — once you play, the card you use most will shine here automatically ✨",
     viewCard: "View your card", close: "Close",
-    linkLbl: "Link your account", linkGoogle: "Link Google", linkFacebook: "Link Facebook",
+    linkLbl: "Link your account", linkGoogle: "Link Google · +100 shards", linkFacebook: "Link Facebook",
     linkedGoogle: "Google · Linked ✓", linkedFacebook: "Facebook · Linked ✓",
     alreadyGoogle: "Already linked to Google", alreadyFacebook: "Already linked to Facebook",
     linkNote: "Linking keeps your account and progress with you on any device.",
     linkSoon: "Linking isn't enabled yet — it opens soon.", linkDone: "Okay — finish the step in the window that opened.",
     linkFail: "Linking didn't work just now — try again in a bit.",
-    signInGoogle: "Sign in with Google", signInFacebook: "Sign in with Facebook",
+    signInGoogle: "Sign in with Google · +100 shards", signInFacebook: "Sign in with Facebook",
     signInNote: "Already have a ZYRAX account? Sign straight into it. First time? Signing in creates your account.",
     provIsYoursTitle: "This {provider} account is your ZYRAX account",
     provIsYoursText: "It's already linked to an existing ZYRAX account, so it can't be attached to this guest session. Sign in with it instead — your progress on this device stays safe.",
@@ -27409,6 +27428,11 @@ if (typeof window !== "undefined" && window.document) {
       var usr = cloud.getUser();
       if (!prof || !usr) { renderChip("guest", "☁ …"); return; }
       var guest = !!usr.is_anonymous;
+      try {
+        var lp87 = apLinkedProviders(usr);
+        if (lp87 && lp87.indexOf("google") >= 0 && window.ZYRAX_GRANT_GOOGLE_REWARD)
+          window.ZYRAX_GRANT_GOOGLE_REWARD(usr.id);
+      } catch (e87) {}
       renderChip(guest ? "guest" : "linked",
         "👤 " + prof.display_name + (guest ? apT(" · Guest", " · ضيف") : apT(" · ☁ Cloud", " · ☁ سحابي")));
       var el = chipEl();
@@ -27504,11 +27528,11 @@ if (typeof window !== "undefined" && window.document) {
          says exactly that before anything redirects. */
       if (anon) {
         return isG
-          ? '<button type="button" class="btn ap-provider ap-google" data-ap-signin="google"><span class="ap-picon">G</span>' + apT("Sign in with Google", "ادخل بجوجل") + '</button>'
+          ? '<button type="button" class="btn ap-provider ap-google" data-ap-signin="google"><span class="ap-picon">G</span>' + apT("Sign in with Google · +100 shards", "ادخل بجوجل · +١٠٠ شظية") + '</button>'
           : '<button type="button" class="btn ap-provider ap-facebook" data-ap-signin="facebook"><span class="ap-picon">f</span>' + apT("Sign in with Facebook", "ادخل بفيسبوك") + '</button>';
       }
       return isG
-        ? '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>' + apT("Link Google", "اربط بجوجل") + '</button>'
+        ? '<button type="button" class="btn ap-provider ap-google" data-ap-link="google"><span class="ap-picon">G</span>' + apT("Link Google · +100 shards", "اربط بجوجل · +١٠٠ شظية") + '</button>'
         : '<button type="button" class="btn ap-provider ap-facebook" data-ap-link="facebook"><span class="ap-picon">f</span>' + apT("Link Facebook", "اربط بفيسبوك") + '</button>';
     }
     function apProvidersHTML(state) {
