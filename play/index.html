@@ -2953,6 +2953,22 @@ body.in-battle .vtbtn { padding: 3px 12px; }
   #battleArea .hand.in-scene .mini .mname { min-height: max(16px, calc(var(--mini-w, 88px) * .24)); }
 }
 
+/* build93 mobile battle fullscreen: prestige/rank panel must not steal stage */
+body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!important}
+@media (max-width:640px){
+ body.in-battle.view-battle .wrap{padding:0!important;max-width:100%}
+ body.in-battle.view-battle #battleSection.view-on{height:100dvh;max-height:100dvh;padding:2px 4px}
+ body.in-battle .board{padding:4px}
+ body.in-battle .bstage{flex:1 1 auto;min-height:52dvh}
+ body.in-battle #battle3dMount{min-height:52dvh}
+ body.in-battle .bstrip{padding:4px 6px;margin-top:4px}
+ body.in-battle .hand{margin-top:3px;padding:4px 2px 2px}
+ body.in-battle .mini{width:76px}
+ body.in-battle .turnbar{margin-top:3px}
+ body.in-battle .turnbar .btn{min-height:38px;padding:6px 10px}
+ body.in-battle .hintbar{display:none}
+}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the ZYRAX invite friends system work?", "acceptedAnswer": {"@type": "Answer", "text": "Open Friends in ZYRAX and share your invite link on WhatsApp, Messenger, Facebook or Instagram. Invited friends are added to your friends automatically and both of you get 100 shards. Fill all 5 slots with friends who register with Google and play their first match to win a guaranteed Epic card, the Friendly frame and 500 shards."}}, {"@type": "Question", "name": "إزاي نظام دعوة الأصدقاء في زيراكس بيشتغل؟", "acceptedAnswer": {"@type": "Answer", "text": "افتح الأصدقاء في زيراكس وشارك رابط الدعوة على واتساب أو ماسنجر أو فيسبوك أو إنستجرام. الصديق المدعو بيضاف لأصدقائك فورًا وكل واحد فيكم ياخد ١٠٠ شظية. املأ الخانات الخمسة بأصدقاء يسجلوا بجوجل ويلعبوا أول مباراة عشان تكسب كارت ملحمي مضمون وإطار Friendly و٥٠٠ شظية."}}, {"@type": "Question", "name": "Do I get a free Epic card for registering with Google in ZYRAX?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Registering or linking Google in ZYRAX grants one guaranteed Epic card, one time per account."}}, {"@type": "Question", "name": "هل التسجيل بجوجل في زيراكس بيدي كارت ملحمي مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. التسجيل أو الربط بجوجل في زيراكس بيديك كارت ملحمي مضمون مرة واحدة لكل حساب."}}]}</script>
 </head>
@@ -23719,7 +23735,7 @@ window.ZYRAX_BATTLE3D = (function () {
      both sway extremes, while the castles keep 101% (desktop) /
      99% (mobile) of their build66 screen height — nothing shrunk.
      See BUILD68-REPORT.md. */
-  var CAM68 = { y: 14.6, z: 16.8, lookY: 0.1, lookZ: 0.9 }; /* build92 frame both castles */
+  var CAM68 = { y: 13.2, z: 15.2, lookY: 0.1, lookZ: 0.2 }; /* build92 frame both castles */
 
   function elementOf(card) {
     return (card && card.element) || ELEMENT_OVERRIDE[card && card.id] || "ash";
@@ -24097,7 +24113,7 @@ window.ZYRAX_BATTLE3D = (function () {
      build57 player-only shrink (MOBILE_CASTLE_F57 /
      applyMobileCastleScale57), which build57's owner follow-up
      replaced with this equal-size rule. */
-  var CASTLE_F58 = 0.8; /* build92 castle clearly visible on phones */
+  var CASTLE_F58 = 1.05; /* build92 castle clearly visible on phones */
   function applyCastleScale58() {
     if (!S || !S.cores || !S.camera) return;
     var narrow = S.camera.aspect < 1.15 && mountEl && mountEl.clientWidth <= 560;
