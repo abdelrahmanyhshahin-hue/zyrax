@@ -3056,6 +3056,39 @@ body.pf-placing #battleTicker,body.pf-placing #hintBar,body.pf-placing .coachbub
 .pf-settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,162,39,.25);text-align:start}
 
 </style>
+<style>
+/* phases.css — inlined for the single-file bundle */
+/* phases 1-4 */
+body.ph-new .ad-badge,body.ph-new [class*=install],body.ph-new [id*=install],body.ph-new #questHint{display:none!important}
+.ph-spot{animation:phPulse 1.2s ease-in-out infinite;outline:3px solid #c9a227;outline-offset:3px}
+@keyframes phPulse{50%{transform:scale(1.05);box-shadow:0 0 28px rgba(201,162,39,.8)}}
+.ph-pity{color:#c9a227;font-weight:800;text-align:center;margin:8px auto;font-size:15px}
+#reveal .flip{border-radius:14px}
+.ph-glow-common{box-shadow:0 0 14px rgba(180,180,180,.55)}
+.ph-glow-rare{box-shadow:0 0 22px rgba(80,160,255,.85)}
+.ph-glow-epic{box-shadow:0 0 30px rgba(170,80,255,.95)}
+.ph-glow-legendary{box-shadow:0 0 40px rgba(255,190,40,1)}
+.ph-glow-mythic{box-shadow:0 0 48px rgba(255,60,90,1)}
+.ph-emotes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.ph-emotes button{font-size:20px;background:rgba(20,16,28,.85);border:1px solid #c9a227;border-radius:999px;padding:6px 10px;cursor:pointer}
+.ph-emotes.cd button{opacity:.45}
+.ph-bubble{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:18%;z-index:160;background:#17121f;color:#fff;border:2px solid #c9a227;border-radius:16px;padding:10px 18px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}
+[dir=rtl] .ph-bubble{transform:translateX(50%)}
+.ph-bubble.show{opacity:1}
+.ph-lane-hot{outline:2px dashed rgba(201,162,39,.9);outline-offset:-4px}
+.ph-preview{position:absolute;top:4px;inset-inline-end:6px;background:rgba(0,0,0,.75);color:#ffd76a;border:1px solid #c9a227;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800;z-index:5}
+.lane{position:relative}
+.ph-slam{animation:phSlam .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes phSlam{0%{transform:scale(1.35) translateY(-16px)}100%{transform:none}}
+.ph-shake{animation:phShake .3s}
+@keyframes phShake{25%{transform:translate(4px,-2px)}50%{transform:translate(-4px,2px)}75%{transform:translate(3px,1px)}}
+.ph-panel{max-width:760px;margin:14px auto;padding:14px;border:1px solid rgba(201,162,39,.55);border-radius:14px;background:rgba(18,14,26,.72);text-align:center}
+.ph-panel h3{color:#e8c766;margin:4px 0 8px}
+.ph-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.ph-row select{max-width:min(420px,80vw);padding:8px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.ph-spot,.ph-slam,.ph-shake{animation:none}}
+
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the ZYRAX invite friends system work?", "acceptedAnswer": {"@type": "Answer", "text": "Open Friends in ZYRAX and share your invite link on WhatsApp, Messenger, Facebook or Instagram. Invited friends are added to your friends automatically and both of you get 100 shards. Fill all 5 slots with friends who register with Google and play their first match to win a guaranteed Epic card, the Friendly frame and 500 shards."}}, {"@type": "Question", "name": "إزاي نظام دعوة الأصدقاء في زيراكس بيشتغل؟", "acceptedAnswer": {"@type": "Answer", "text": "افتح الأصدقاء في زيراكس وشارك رابط الدعوة على واتساب أو ماسنجر أو فيسبوك أو إنستجرام. الصديق المدعو بيضاف لأصدقائك فورًا وكل واحد فيكم ياخد ١٠٠ شظية. املأ الخانات الخمسة بأصدقاء يسجلوا بجوجل ويلعبوا أول مباراة عشان تكسب كارت ملحمي مضمون وإطار Friendly و٥٠٠ شظية."}}, {"@type": "Question", "name": "Do I get a free Epic card for registering with Google in ZYRAX?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Registering or linking Google in ZYRAX grants one guaranteed Epic card, one time per account."}}, {"@type": "Question", "name": "هل التسجيل بجوجل في زيراكس بيدي كارت ملحمي مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. التسجيل أو الربط بجوجل في زيراكس بيديك كارت ملحمي مضمون مرة واحدة لكل حساب."}}]}</script>
 </head>
 <body>
@@ -30502,6 +30535,225 @@ document.addEventListener("click",function(e){
 function tick(){try{icons();bidi();placing();previewClose();sickness();banners();collectionTools();categoryTabs();settings();tutorial();}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick();
 setInterval(tick,1200);
+})();
+
+</script>
+<script>
+/* ZYRAX phases 1-4 — acquisition, game feel, progression, retention. */
+(function(){"use strict";
+function ar(){return document.documentElement.dir==="rtl";}
+function L(en,arTxt){return ar()?arTxt:en;}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function motionOff(){return reduced||ls("zyrax_reduced_motion")==="1";}
+var RAR={common:0,rare:1,epic:2,legendary:3,mythic:4};
+var DIS={common:5,rare:15,epic:40,legendary:100,mythic:200};
+var CRAFT={common:20,rare:60,epic:150,legendary:400,mythic:800};
+var PITY_MAX=10;
+
+/* Phase1: defer noise for new players */
+function isNew(){try{return (typeof col!=="undefined"&&col.packs===0)&&ls("zyrax_first_battle_done")!=="1";}catch(e){return false;}}
+function deferNoise(){document.body.classList.toggle("ph-new",isNew());
+ var b=document.getElementById(isNew()?"openBtn":"trainBtn");
+ document.querySelectorAll(".ph-spot").forEach(function(e){e.classList.remove("ph-spot");});
+ if(isNew()&&b)b.classList.add("ph-spot");}
+
+/* Phase1+3: first-pack guarantee + pity, wrapping the single roll path */
+function pity(){return parseInt(ls("zyrax_pity")||"0",10)||0;}
+function pityText(){var x=Math.max(1,PITY_MAX-pity());
+ return L("Guaranteed Legendary in "+x+" pack"+(x===1?"":"s"),"أسطوري مضمون خلال "+x+" باك");}
+function renderPity(){
+ ["dailyNote","shopSection"].forEach(function(id){var host=document.getElementById(id);if(!host)return;
+  var el=host.querySelector(":scope > .ph-pity");
+  if(!el){el=document.createElement("div");el.className="ph-pity";host.appendChild(el);}
+  el.textContent="◆ "+pityText();});}
+if(typeof rollPack==="function"&&!rollPack.__ph){
+ var origRoll=rollPack;
+ window.rollPack=function(source){
+  var pulled=origRoll(source);
+  try{
+   var best=Math.max.apply(null,pulled.map(function(c){return RAR[c.rarity];}));
+   if(typeof col!=="undefined"&&col.packs===0&&best<RAR.epic){
+     pulled[pulled.length-1]=pickByRarity(Math.random()<0.25?"legendary":"epic");best=RAR[pulled[pulled.length-1].rarity];}
+   if(pity()>=PITY_MAX-1&&best<RAR.legendary){pulled[pulled.length-1]=pickByRarity("legendary");best=3;}
+   ls("zyrax_pity",best>=RAR.legendary?"0":String(pity()+1));
+   setTimeout(renderPity,600);
+  }catch(e){}
+  return pulled;};
+ window.rollPack.__ph=1;
+}
+/* reveal rarity glow */
+function glowReveal(){document.querySelectorAll("#reveal .flip").forEach(function(f){
+ var g=f.querySelector(".gem");if(!g)return;
+ ["common","rare","epic","legendary","mythic"].forEach(function(r){if(g.classList.contains(r))f.classList.add("ph-glow-"+r);});});}
+
+/* Phase2: emotes, lane preview, juice */
+var EMOTES=[["👋","Hello!","أهلًا!"],["🔥","Nice play!","لعب حلو!"],["🤔","Thinking…","بفكر…"],["⚔️","GG","لعبة حلوة"],["😱","Wow!","واو!"],["👑","My turn!","دوري!"]];
+var emoteCd=0;
+function emotes(){var area=document.getElementById("battleArea");if(!area||document.getElementById("phEmotes"))return;
+ var bar=document.createElement("div");bar.id="phEmotes";bar.className="ph-emotes";
+ EMOTES.forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=e[0];
+  b.title=L(e[1],e[2]);b.setAttribute("aria-label",b.title);
+  b.onclick=function(){if(Date.now()<emoteCd||ls("zyrax_emotes_muted")==="1")return;emoteCd=Date.now()+3000;
+   bubble(e[0]+" "+L(e[1],e[2]));bar.classList.add("cd");setTimeout(function(){bar.classList.remove("cd");},3000);};
+  bar.appendChild(b);});
+ var mute=document.createElement("button");mute.type="button";mute.textContent="🔇";mute.title=L("Mute emotes","كتم التعبيرات");
+ mute.onclick=function(){var m=ls("zyrax_emotes_muted")==="1";ls("zyrax_emotes_muted",m?"0":"1");mute.textContent=m?"🔇":"🔊";};
+ if(ls("zyrax_emotes_muted")==="1")mute.textContent="🔊";
+ bar.appendChild(mute);area.appendChild(bar);}
+function bubble(txt){var el=document.getElementById("phBubble");
+ if(!el){el=document.createElement("div");el.id="phBubble";el.className="ph-bubble";document.getElementById("battleArea").appendChild(el);}
+ el.textContent=txt;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show");},2200);}
+function lanePreview(){
+ document.querySelectorAll(".ph-preview").forEach(function(e){e.remove();});
+ try{
+  if(typeof B==="undefined"||!B||B.selected<0||B.st.over)return;
+  var me=B.st.players[0],foe=B.st.players[1],sc=B.st.byId[me.hand[B.selected]];
+  if(!sc||sc.atk==null)return;
+  document.querySelectorAll("#myLanes .lane").forEach(function(lane,i){
+   lane.classList.add("ph-lane-hot");
+   var fu=foe.lanes&&foe.lanes[i];
+   var chip=document.createElement("span");chip.className="ph-preview";
+   chip.textContent=fu?("⚔ "+sc.atk+" → "+(fu.hp!=null?fu.hp:"?")):("⚔ "+sc.atk+" → "+L("Core","القلب"));
+   lane.appendChild(chip);});
+ }catch(e){}
+}
+var knownUnits={};
+function juice(){
+ document.querySelectorAll("#myLanes .unit,#foeLanes .unit").forEach(function(u,i){
+  var key=i+"-"+(u.textContent||"").slice(0,24);
+  if(!knownUnits[key]&&!motionOff()){u.classList.add("ph-slam");}
+  knownUnits[key]=1;});
+}
+function shake(){if(motionOff())return;var s=document.querySelector(".bstage");if(!s)return;
+ s.classList.remove("ph-shake");void s.offsetWidth;s.classList.add("ph-shake");}
+
+/* Phase3: crafting + deck codes */
+function confirmBox(msg,cb){var ov=document.createElement("div");ov.className="pf-modal";
+ ov.innerHTML="<div class='pf-modal-card'><p>"+msg+"</p><div class='pf-modal-btns'><button class='btn gold' id='phYes'>"+L("Confirm","تأكيد")+"</button><button class='btn ghost' id='phNo'>"+L("Cancel","إلغاء")+"</button></div></div>";
+ document.body.appendChild(ov);
+ ov.querySelector("#phNo").onclick=function(){ov.remove();};
+ ov.querySelector("#phYes").onclick=function(){ov.remove();cb();};}
+function craftPanel(){var sec=document.getElementById("collectionSection");
+ if(!sec||document.getElementById("phCraft"))return;
+ var p=document.createElement("div");p.id="phCraft";p.className="ph-panel";
+ p.innerHTML="<h3>"+L("Crafting — Shards","التصنيع — الشظايا")+"</h3>"
+ +"<p class='note' id='phCraftBal'></p>"
+ +"<div class='ph-row'><select id='phDisSel' aria-label='Disenchant'></select><button class='btn ghost small' id='phDisBtn'>"+L("Disenchant duplicate","فك نسخة زائدة")+"</button></div>"
+ +"<div class='ph-row'><select id='phCraftSel' aria-label='Craft'></select><button class='btn gold small' id='phCraftBtn'>"+L("Craft card","اصنع كارت")+"</button></div>";
+ var grid=document.getElementById("collection");sec.insertBefore(p,grid);
+ function fill(){try{
+   document.getElementById("phCraftBal").textContent=L("Balance: ","رصيدك: ")+(col.shards||0)+" ◆";
+   var dis=document.getElementById("phDisSel"),cr=document.getElementById("phCraftSel");
+   dis.innerHTML="";cr.innerHTML="";
+   CARDS.forEach(function(c){var n=col.counts[c.id]||0;
+    if(n>2||(n>1&&(c.rarity==="legendary"||c.rarity==="mythic"))){
+     var o=document.createElement("option");o.value=c.id;
+     o.textContent=cardName(c)+" ×"+n+" → +"+DIS[c.rarity]+" ◆";dis.appendChild(o);}
+    if(n===0){var o2=document.createElement("option");o2.value=c.id;
+     o2.textContent=cardName(c)+" ("+rarityName(c.rarity)+") — "+CRAFT[c.rarity]+" ◆";cr.appendChild(o2);}});
+   if(!dis.children.length)dis.innerHTML="<option value=''>"+L("No spare duplicates","لا نسخ زائدة")+"</option>";
+  }catch(e){}}
+ fill();p._fill=fill;
+ p.querySelector("#phDisBtn").onclick=function(){var id=document.getElementById("phDisSel").value;if(!id)return;var c=BY_ID[id];
+  confirmBox(L("Disenchant 1 copy of ","فك نسخة من ")+esc(cardName(c))+" → +"+DIS[c.rarity]+" ◆?",function(){
+   if((col.counts[id]||0)>1){col.counts[id]--;col.shards=(col.shards||0)+DIS[c.rarity];saveCol();
+    if(typeof renderCollection==="function")renderCollection();if(typeof renderStats==="function")renderStats();fill();}});};
+ p.querySelector("#phCraftBtn").onclick=function(){var id=document.getElementById("phCraftSel").value;if(!id)return;var c=BY_ID[id];
+  confirmBox(L("Craft ","اصنع ")+esc(cardName(c))+" — "+CRAFT[c.rarity]+" ◆?",function(){
+   if((col.shards||0)>=CRAFT[c.rarity]&&!col.counts[id]){col.shards-=CRAFT[c.rarity];col.counts[id]=1;saveCol();
+    if(typeof renderCollection==="function")renderCollection();if(typeof renderStats==="function")renderStats();fill();}
+   else alert(L("Not enough shards.","شظايا غير كافية."));});};
+}
+function deckCode(cards){var m={};cards.forEach(function(id){m[id]=(m[id]||0)+1;});
+ return "ZYRAX1."+btoa(unescape(encodeURIComponent(JSON.stringify(m))));}
+function parseDeckCode(code){if(!code||code.indexOf("ZYRAX1.")!==0)throw new Error("format");
+ var m=JSON.parse(decodeURIComponent(escape(atob(code.slice(7)))));
+ var cards=[];Object.keys(m).forEach(function(id){if(!BY_ID[id])throw new Error("unknown:"+id);
+  var n=Math.min(2,Math.max(0,parseInt(m[id],10)||0));for(var i=0;i<n;i++)cards.push(id);});
+ if(cards.length!==20)throw new Error("size:"+cards.length);return cards;}
+window.ZYRAX_deckCode=deckCode;window.ZYRAX_parseDeckCode=parseDeckCode;
+function deckTools(){var bar=document.querySelector("#deckSection .deckbar");
+ if(!bar||document.getElementById("phCopyDeck"))return;
+ var cp=document.createElement("button");cp.id="phCopyDeck";cp.className="btn ghost small";
+ cp.textContent=L("Copy Deck Code","انسخ كود التشكيلة");
+ cp.onclick=function(){try{var d=activeDeck();var code=deckCode(d.cards);
+  if(navigator.clipboard)navigator.clipboard.writeText(code);
+  prompt(L("Deck code (copied):","كود التشكيلة (اتنسخ):"),code);}catch(e){alert(e.message);}};
+ var im=document.createElement("button");im.className="btn ghost small";
+ im.textContent=L("Import Deck","استورد تشكيلة");
+ im.onclick=function(){var code=prompt(L("Paste deck code:","الصق كود التشكيلة:"));if(!code)return;
+  try{var cards=parseDeckCode(code.trim());
+   decksData.decks.push({id:"deck-"+Date.now(),name:L("Imported deck","تشكيلة مستوردة"),cards:cards});
+   saveDecks();if(typeof renderDecks==="function")renderDecks();
+   alert(L("Deck imported ✓","تم الاستيراد ✓"));}
+  catch(e){alert(L("Invalid deck code: ","كود غير صالح: ")+e.message);}};
+ bar.appendChild(cp);bar.appendChild(im);}
+
+/* Phase4: drag & drop, post-match, weekly hook */
+function dragDrop(){var hand=document.getElementById("hand");if(!hand||hand.dataset.phDrag)return;hand.dataset.phDrag=1;
+ var dragIdx=-1;
+ hand.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest("[data-hand]");
+  if(el)dragIdx=parseInt(el.getAttribute("data-hand"),10);});
+ document.addEventListener("pointerup",function(e){if(dragIdx<0)return;
+  var laneEl=document.elementFromPoint(e.clientX,e.clientY);
+  laneEl=laneEl&&laneEl.closest?laneEl.closest("[data-lane]"):null;
+  if(laneEl&&typeof B!=="undefined"&&B&&B.selected!==dragIdx){
+   /* select then place through the identical click path */
+   var cardEl=hand.querySelector('[data-hand="'+dragIdx+'"]');
+   if(cardEl)cardEl.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+   setTimeout(function(){if(typeof playSelectedToLane==="function")
+     playSelectedToLane(parseInt(laneEl.getAttribute("data-lane"),10));},60);}
+  dragIdx=-1;});}
+function postMatch(){var card=document.getElementById("resultCard");
+ if(!card||document.getElementById("phShareResult"))return;
+ var sum=document.createElement("p");sum.id="phMatchSummary";sum.className="rline";card.appendChild(sum);
+ var sh=document.createElement("button");sh.id="phShareResult";sh.className="btn gold small";
+ sh.textContent=L("Share Result","شارك النتيجة");
+ sh.onclick=function(){var txt="ZYRAX — "+(document.getElementById("resultTitle").textContent||"")+" "+
+   (sum.textContent||"")+" https://zyrax.is-an.ai/play/";
+  if(navigator.share)navigator.share({title:"ZYRAX",text:txt,url:"https://zyrax.is-an.ai/play/"}).catch(function(){});
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt);alert(L("Copied ✓","اتنسخ ✓"));}};
+ card.appendChild(sh);}
+function fillSummary(){var sum=document.getElementById("phMatchSummary");if(!sum)return;
+ try{var d=activeDeck();var turns=(B&&B.st&&B.st.turnSeq)||"—";
+  sum.textContent=L("Deck: ","التشكيلة: ")+((d&&(d.nameKey?t(d.nameKey):d.name))||"—")+
+   " • "+L("Turns: ","الأدوار: ")+turns;}catch(e){}}
+var WEEKLY=[
+ {en:"Cheap Week — every card costs 1 less mana (min 1)",ar:"أسبوع التوفير — كل كارت أرخص ١ مانا"},
+ {en:"Beast Week — beast decks earn double shards",ar:"أسبوع الوحوش — تشكيلات الوحوش تكسب شظايا مضاعفة"},
+ {en:"Draw Week — draw an extra card each turn",ar:"أسبوع السحب — اسحب كارت إضافي كل دور"},
+ {en:"Champion Week — champions gain +1/+1",ar:"أسبوع الأبطال — الأبطال +١/+١"}];
+function weekly(){var sec=document.getElementById("battleSection");
+ if(!sec||document.getElementById("phWeekly"))return;
+ var wk=Math.floor(Date.now()/(7*864e5)),rule=WEEKLY[wk%WEEKLY.length];
+ var p=document.createElement("div");p.id="phWeekly";p.className="ph-panel";
+ var claimed=ls("zyrax_weekly_"+wk)==="1";
+ p.innerHTML="<h3>🏆 "+L("Weekly Challenge","تحدي الأسبوع")+"</h3><p>"+L(rule.en,rule.ar)+"</p>"
+  +"<p class='note'>"+L("Win a battle this week to claim the exclusive card back.","اكسب معركة الأسبوع ده وافتح ظهر الكارت الحصري.")+"</p>"
+  +"<button class='btn gold small' id='phWeeklyClaim'"+(claimed?" disabled":"")+">"
+  +(claimed?L("Claimed ✓","اتاخدت ✓"):L("Claim reward","استلم الجائزة"))+"</button>";
+ sec.insertBefore(p,sec.children[2]||null);
+ p.querySelector("#phWeeklyClaim").onclick=function(){
+  if(ls("zyrax_first_battle_done")!=="1"){alert(L("Win a battle first.","اكسب معركة الأول."));return;}
+  ls("zyrax_weekly_"+wk,"1");ls("zyrax_cardback_weekly","1");
+  this.disabled=true;this.textContent=L("Claimed ✓","اتاخدت ✓");};}
+/* settings: reduced motion toggle injected near sfx */
+function settings(){var s=document.getElementById("sfxToggle");
+ if(!s||document.getElementById("phMotion"))return;
+ var b=document.createElement("button");b.id="phMotion";b.className="btn ghost small";
+ function lbl(){b.textContent="🎞 "+L("Reduced motion: ","تقليل الحركة: ")+(motionOff()?"✓":"✕");}
+ lbl();b.onclick=function(){ls("zyrax_reduced_motion",motionOff()?"0":"1");lbl();};
+ s.parentNode.insertBefore(b,s.nextSibling);}
+
+function tick(){deferNoise();glowReveal();emotes();craftPanel();deckTools();dragDrop();postMatch();weekly();settings();renderPity();lanePreview();juice();
+ var rb=document.getElementById("resultBox");
+ if(rb&&rb.classList.contains("show")){ls("zyrax_first_battle_done","1");fillSummary();}}
+var lastUnits=0;
+setInterval(function(){var n=document.querySelectorAll("#myLanes .unit,#foeLanes .unit").length;
+ if(n<lastUnits)shake();lastUnits=n;tick();},700);
+document.addEventListener("DOMContentLoaded",tick);tick();
+window.ZYRAX_PHASES={pity:pity,pityText:pityText,deckCode:deckCode,parseDeckCode:parseDeckCode};
 })();
 
 </script>
