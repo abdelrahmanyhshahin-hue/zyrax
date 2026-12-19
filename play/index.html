@@ -419,7 +419,21 @@
   .event-banner .eb-title{font-size:19px; font-weight:800; color:#ffd977;}
   .event-banner .eb-sub{margin-top:3px; font-size:13.5px; opacity:.92;}
   .event-banner .eb-cd{margin-top:5px; font-size:16px; font-weight:700; letter-spacing:.4px; color:#fff;}
-  .event-banner .eb-open{display:block;margin:10px auto 2px;max-width:340px;padding:14px 18px;border-radius:99px;background:linear-gradient(90deg,#a30d20,#d4af37);color:#fff;font-size:18px;font-weight:900;text-decoration:none;box-shadow:0 4px 18px rgba(212,175,55,.45)}
+  .event-banner .eb-open{display:block;width:calc(100% - 8px);border:0;cursor:pointer;font-family:inherit;margin:10px auto 2px;max-width:340px;padding:14px 18px;border-radius:99px;background:linear-gradient(90deg,#a30d20,#d4af37);color:#fff;font-size:18px;font-weight:900;text-decoration:none;box-shadow:0 4px 18px rgba(212,175,55,.45)}
+
+  .event-panel{margin:0 0 14px;padding:16px;border:2px solid #d4af37;border-radius:16px;background:linear-gradient(160deg,rgba(163,13,32,.35),rgba(20,16,40,.95) 55%);text-align:center}
+  .event-panel h2{margin:0 0 6px;font-size:24px;color:#ffd977}
+  .event-panel .ev-what{font-size:15.5px;line-height:1.6;margin:6px 0}
+  .event-panel .ev-owned{font-size:16px;font-weight:800;color:#fff;margin:8px 0}
+  .event-panel .ev-btns{display:grid;gap:10px;max-width:380px;margin:12px auto 4px}
+  .event-panel .ev-btn{padding:14px 16px;border-radius:99px;border:0;cursor:pointer;font-family:inherit;font-size:16.5px;font-weight:900;color:#fff;background:linear-gradient(90deg,#a30d20,#d4af37)}
+  .event-panel .ev-btn.alt{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45)}
+  .event-panel .ev-btn:disabled{opacity:.65}
+
+  .event-panel .ev-info{display:grid;gap:8px;max-width:460px;margin:12px auto;text-align:start}
+  .event-panel .ev-row{background:rgba(0,0,0,.35);border:1px solid rgba(255,217,119,.4);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+  .event-panel .ev-row b{color:#ffd977}
+  .product.ev-highlight{outline:3px solid #ffd977;box-shadow:0 0 24px rgba(212,175,55,.8)}
 </style>
 <!-- Phase 5: ads styling (banner slots, rewarded button, ad modal) -->
 <style>
@@ -3030,7 +3044,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
   </div>
 
   <div class="prestige-strip" id="prestigeStrip"></div>
-  <style>.prestige-strip{max-width:640px;margin:6px auto;padding:6px 12px;border:1px solid rgba(212,175,55,.45);border-radius:99px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(99,55,168,.12));text-align:center;font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  <style>.prestige-strip{max-width:640px;margin:8px auto;padding:9px 14px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(99,55,168,.16));color:#fff;text-align:center;font-size:13.5px;line-height:1.55;white-space:normal;overflow:visible}
   .prestige-strip .ps-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.15);margin:4px 0 2px;overflow:hidden}
   @media (max-width:640px){.prestige-strip{margin:5px 10px;padding:5px 10px;font-size:11.5px}}
   .prestige-strip .ps-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5d76e);border-radius:99px}</style>
@@ -3048,9 +3062,22 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
     <div class="eb-title" id="eventTitleHome"></div>
     <div class="eb-sub" id="eventSubHome"></div>
     <div class="eb-cd" id="eventCdHome"></div>
-    <a class="eb-open" id="eventOpenHome" href="#packSection">🎄 OPEN EVENT</a>
+    <button type="button" class="eb-open" id="eventOpenHome">🎄 OPEN EVENT</button>
   </div>
 
+  <section class="event-panel" id="eventPanel" style="display:none;" aria-live="polite">
+    <h2 id="evPanelTitle">🎄 New Year Event</h2>
+    <div class="ev-what" id="evPanelWhat"></div>
+    <div class="ev-owned" id="evPanelOwned"></div>
+    <div class="ev-info" id="evPanelInfo"></div>
+    <div class="ev-btns">
+      <button type="button" class="ev-btn" id="evClaimBtn"></button>
+      <button type="button" class="ev-btn" id="evBuyBtn"></button>
+      <button type="button" class="ev-btn alt" id="evPacksBtn"></button>
+      <button type="button" class="ev-btn alt" id="evGauntletBtn"></button>
+      <button type="button" class="ev-btn alt" id="evCloseBtn"></button>
+    </div>
+  </section>
   <!-- build29: Daily Challenge — one date-seeded rival a day; all
        content rendered by daily.js from its own EN/AR dictionary -->
   <section class="section" id="dailySection">
@@ -3113,7 +3140,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
       <div class="eb-title" id="eventTitleShop"></div>
       <div class="eb-sub" id="eventSubShop"></div>
       <div class="eb-cd" id="eventCdShop"></div>
-      <a class="eb-open" id="eventOpenShop" href="#packSection">🎄 OPEN EVENT</a>
+      <button type="button" class="eb-open" id="eventOpenShop">🎄 OPEN EVENT</button>
     </div>
     <div class="offersbar" id="offersBar"></div>
     <div class="vipbar"><span data-i18n="vipLbl">نقاط VIP بتاعتك:</span> <b id="vipPoints">0</b></div>
@@ -12141,7 +12168,7 @@ var ADS_CONFIG = {
       sub_ar: "باكات الحدث وحزمة تنين النار وجوائز الموسم.",
       cta_en: "See the event", cta_ar: "شوف الحدث" },
     { id: "fire-drake-bundle",
-      href: "https://zyrax.is-an.ai/play/#shopSection",
+      href: "#shopSection",
       theme: "firedrake", mark: "flame",
       title_en: "Fire Drake Bundle — $2.04",
       title_ar: "حزمة تنين النار — $2.04",
@@ -30194,12 +30221,29 @@ window.ZYRAX_PVP_ARENA = {
           soon: "17 event cards enter packs & the Gauntlet \u2014 only while the event lasts!",
           startsIn: "Starts in ",
           open: "\uD83C\uDF84 OPEN EVENT \u2014 PLAY NOW", live: "Event LIVE now \u2014 17 event cards are in packs & the Gauntlet!",
-          endsIn: "Ends in " },
+          endsIn: "Ends in ",
+          what: "17 limited event cards are inside every pack and the Gauntlet until Jan 1. Cards you win stay yours forever. Claim the free Infernal Drake below, then open packs or play the Gauntlet to hunt the other event cards.",
+          owned: "Your event cards: ", claim: "🎁 Claim your FREE Infernal Drake", claimed: "Free Infernal Drake claimed ✓",
+          buy: "🔥 Buy Fire Drake Bundle — $2.04", packs: "🎴 Open packs (event cards inside)", gauntlet: "⚔️ Play the Gauntlet", close: "Close",
+          infoWhen: "🗓️ When: Dec 19, 2026 → Jan 1, 2027. ", infoFree: "🎁 Free card: Infernal Drake — claim it once, any time while the event is live, with the gold button below. No purchase needed.",
+          infoFrame: "🖼️ New Year 2027 frame: pull any event card from a pack, or finish the 3 event quests, and the frame is yours free for 30 days. Buy it in the shop (or in the Founder Bundle) to keep it forever.",
+          infoCards: "🎴 17 event cards: inside every pack and the Gauntlet only during the event — every card you win stays in your collection forever." },
     ar: { title: "\uD83C\uDF84 \u062D\u062F\u062B \u0631\u0623\u0633 \u0627\u0644\u0633\u0646\u0629",
           soon: "\u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0647\u064A\u062F\u062E\u0644\u0648\u0627 \u0627\u0644\u0628\u0627\u0643\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u062F\u064A \u2014 \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u062F\u062B \u0628\u0633!",
           startsIn: "\u064A\u0628\u062F\u0623 \u0628\u0639\u062F ",
           open: "\uD83C\uDF84 \u0627\u0641\u062A\u062D \u0627\u0644\u062D\u062F\u062B \u2014 \u0627\u0644\u0639\u0628 \u062F\u0644\u0648\u0642\u062A\u064A", live: "\u0627\u0644\u062D\u062F\u062B \u0634\u063A\u0627\u0644 \u062F\u0644\u0648\u0642\u062A\u064A \u2014 \u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0641\u064A \u0627\u0644\u0628\u0627\u0643\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u062F\u064A!",
-          endsIn: "\u064A\u0646\u062A\u0647\u064A \u0628\u0639\u062F " }
+          endsIn: "\u064A\u0646\u062A\u0647\u064A \u0628\u0639\u062F ",
+          what: "\u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0645\u062D\u062F\u0648\u062F \u062C\u0648\u0647 \u0643\u0644 \u0628\u0627\u0643 \u0648\u0627\u0644\u062A\u062D\u062F\u064A \u0644\u062D\u062F \u0661 \u064A\u0646\u0627\u064A\u0631\u060C \u0648\u0627\u0644\u0643\u0631\u0648\u062A \u0627\u0644\u0644\u064A \u062A\u0643\u0633\u0628\u0647\u0627 \u0628\u062A\u0641\u0636\u0644 \u0645\u0639\u0627\u0643 \u0644\u0644\u0623\u0628\u062F. \u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u062A\u0646\u064A\u0646 \u0627\u0644\u0645\u0644\u062A\u0647\u0628 \u0627\u0644\u0645\u062C\u0627\u0646\u064A \u0645\u0646 \u062A\u062D\u062A\u060C \u0648\u0627\u0641\u062A\u062D \u0628\u0627\u0643\u0627\u062A \u0623\u0648 \u0627\u0644\u0639\u0628 \u0627\u0644\u062A\u062D\u062F\u064A \u0639\u0634\u0627\u0646 \u062A\u062C\u0645\u0639 \u0628\u0627\u0642\u064A \u0643\u0631\u0648\u062A \u0627\u0644\u062D\u062F\u062B.",
+          owned: "\u0643\u0631\u0648\u062A \u0627\u0644\u062D\u062F\u062B \u0639\u0646\u062F\u0643: ",
+          claim: "\uD83C\uDF81 \u0627\u0633\u062A\u0644\u0645 \u0627\u0644\u062A\u0646\u064A\u0646 \u0627\u0644\u0645\u0644\u062A\u0647\u0628 \u0645\u062C\u0627\u0646\u064B\u0627",
+          claimed: "\u0627\u0633\u062A\u0644\u0645\u062A \u0627\u0644\u062A\u0646\u064A\u0646 \u0627\u0644\u0645\u0644\u062A\u0647\u0628 \u0645\u062C\u0627\u0646\u064B\u0627 \u2713",
+          buy: "\uD83D\uDD25 \u0627\u0634\u062A\u0631\u064A \u062D\u0632\u0645\u0629 \u062A\u0646\u064A\u0646 \u0627\u0644\u0646\u0627\u0631 \u2014 $2.04",
+          packs: "\uD83C\uDCCF \u0627\u0641\u062A\u062D \u0628\u0627\u0643\u0627\u062A (\u0643\u0631\u0648\u062A \u0627\u0644\u062D\u062F\u062B \u062C\u0648\u0627\u0647\u0627)",
+          gauntlet: "\u2694\uFE0F \u0627\u0644\u0639\u0628 \u0627\u0644\u062A\u062D\u062F\u064A", close: "\u0625\u063A\u0644\u0627\u0642",
+          infoWhen: "\uD83D\uDDD3\uFE0F \u0627\u0644\u0645\u0639\u0627\u062F: \u0661\u0669 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666 \u2190 \u0661 \u064A\u0646\u0627\u064A\u0631 \u0662\u0660\u0662\u0667. ",
+          infoFree: "\uD83C\uDF81 \u0627\u0644\u0643\u0627\u0631\u062A \u0627\u0644\u0645\u062C\u0627\u0646\u064A: \u0627\u0644\u062A\u0646\u064A\u0646 \u0627\u0644\u0645\u0644\u062A\u0647\u0628 \u2014 \u0627\u0633\u062A\u0644\u0645\u0647 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0641\u064A \u0623\u064A \u0648\u0642\u062A \u0648\u0627\u0644\u062D\u062F\u062B \u0634\u063A\u0627\u0644 \u0645\u0646 \u0627\u0644\u0632\u0631 \u0627\u0644\u0630\u0647\u0628\u064A \u062A\u062D\u062A\u060C \u0645\u0646 \u063A\u064A\u0631 \u0623\u064A \u0634\u0631\u0627\u0621.",
+          infoFrame: "\uD83D\uDDBC\uFE0F \u0625\u0637\u0627\u0631 \u0631\u0623\u0633 \u0627\u0644\u0633\u0646\u0629 \u0662\u0660\u0662\u0667: \u0627\u0641\u062A\u062D \u0623\u064A \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0645\u0646 \u0628\u0627\u0643\u060C \u0623\u0648 \u0643\u0645\u0644 \u0645\u0647\u0627\u0645 \u0627\u0644\u062D\u062F\u062B \u0627\u0644\u0663\u060C \u0648\u0627\u0644\u0625\u0637\u0627\u0631 \u064A\u0628\u0642\u0649 \u0628\u062A\u0627\u0639\u0643 \u0645\u062C\u0627\u0646\u064B\u0627 \u0644\u0645\u062F\u0629 \u0663\u0660 \u064A\u0648\u0645. \u0627\u0634\u062A\u0631\u064A\u0647 \u0645\u0646 \u0627\u0644\u0645\u062A\u062C\u0631 (\u0623\u0648 \u0641\u064A \u062D\u0632\u0645\u0629 \u0627\u0644\u0645\u0624\u0633\u0633) \u0639\u0634\u0627\u0646 \u064A\u0641\u0636\u0644 \u0645\u0639\u0627\u0643 \u0644\u0644\u0623\u0628\u062F.",
+          infoCards: "\uD83C\uDCCF \u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B: \u062C\u0648\u0647 \u0643\u0644 \u0628\u0627\u0643 \u0648\u0627\u0644\u062A\u062D\u062F\u064A \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u062F\u062B \u0628\u0633 \u2014 \u0648\u0643\u0644 \u0643\u0627\u0631\u062A \u062A\u0643\u0633\u0628\u0647 \u0628\u064A\u0641\u0636\u0644 \u0641\u064A \u0645\u062C\u0645\u0648\u0639\u062A\u0643 \u0644\u0644\u0623\u0628\u062F." }
   };
   function nowMs() { return (typeof window.ZYRAX_NOW === "function") ? window.ZYRAX_NOW() : Date.now(); }
   function arDigits(x) { return x.replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]; }); }
@@ -30231,7 +30275,77 @@ window.ZYRAX_PVP_ARENA = {
       }
     });
   }
-  window.zyraxEventBannerTick = zyraxEventBannerTick;
+
+  function evCopy(){ var lang=(typeof window.LANG!=="undefined"&&COPY[window.LANG])?window.LANG:"ar"; return COPY[lang]; }
+  function evScroll(el){ if(!el) return; try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }
+  function renderEventPanel(){
+    var c=evCopy(), panel=document.getElementById("eventPanel"); if(!panel) return;
+    document.getElementById("evPanelTitle").textContent=c.title;
+    document.getElementById("evPanelWhat").textContent=c.what;
+    var owned=0,total=17;
+    try{ var ev=(window.CARDS||[]).filter(function(x){return x.event;}); if(ev.length) total=ev.length;
+      owned=ev.filter(function(x){return window.col&&col.counts&&col.counts[x.id];}).length; }catch(e){}
+    document.getElementById("evPanelOwned").textContent=c.owned+owned+" / "+total;
+    var info=document.getElementById("evPanelInfo");
+    if(info){ var ar=(typeof window.LANG!=="undefined"&&window.LANG==="ar");
+      var left=cdText(Math.max(0,END-nowMs()),ar);
+      info.innerHTML=[c.infoWhen+"<b>"+(ar?"\u0645\u062A\u0628\u0642\u064A ":"Time left: ")+left+"</b>",c.infoFree,c.infoFrame,c.infoCards]
+        .map(function(x){return '<div class="ev-row">'+x+'</div>';}).join(""); }
+    var claim=document.getElementById("evClaimBtn");
+    var done=false; try{ done=!!(window.col&&col.eventDrakeClaimed); }catch(e){}
+    claim.textContent=done?c.claimed:c.claim; claim.disabled=done;
+    document.getElementById("evBuyBtn").textContent=c.buy;
+    document.getElementById("evPacksBtn").textContent=c.packs;
+    document.getElementById("evGauntletBtn").textContent=c.gauntlet;
+    document.getElementById("evCloseBtn").textContent=c.close;
+  }
+  function openEventPanel(){
+    if(window.ZYRAX_NAV&&ZYRAX_NAV.showView) ZYRAX_NAV.showView("home");
+    var panel=document.getElementById("eventPanel"); if(!panel) return;
+    panel.style.display="block"; renderEventPanel();
+    setTimeout(function(){ evScroll(panel); },60);
+  }
+  function wireEventPanel(){
+    ["eventOpenHome","eventOpenShop"].forEach(function(id){
+      var b=document.getElementById(id); if(b) b.addEventListener("click",openEventPanel);
+    });
+    var close=document.getElementById("evCloseBtn");
+    if(close) close.addEventListener("click",function(){ document.getElementById("eventPanel").style.display="none"; });
+    var packs=document.getElementById("evPacksBtn");
+    if(packs) packs.addEventListener("click",function(){ evScroll(document.getElementById("packSection")); });
+    var g=document.getElementById("evGauntletBtn");
+    if(g) g.addEventListener("click",function(){ if(window.ZYRAX_NAV&&ZYRAX_NAV.showView) ZYRAX_NAV.showView("gauntlet"); });
+    var buy=document.getElementById("evBuyBtn");
+    if(buy) buy.addEventListener("click",function(){
+      if(window.ZYRAX_NAV&&ZYRAX_NAV.showView) ZYRAX_NAV.showView("shop");
+      setTimeout(function(){
+        var card=document.querySelector('[data-product-id="bundle-firedrake"]');
+        if(card){ card.classList.add("ev-highlight"); evScroll(card);
+          setTimeout(function(){ card.classList.remove("ev-highlight"); },4000); }
+      },120);
+    });
+    var claim=document.getElementById("evClaimBtn");
+    if(claim) claim.addEventListener("click",function(){
+      try{
+        if(!window.col||col.eventDrakeClaimed) return;
+        if(typeof eventPoolOpen==="function"&&!eventPoolOpen(Date.now())) return;
+        col.eventDrakeClaimed=true;
+        if(col.counts["infernal-drake"]){ col.counts["infernal-drake"]++; col.shards++; }
+        else col.counts["infernal-drake"]=1;
+        if(typeof saveCol==="function") saveCol();
+        if(typeof renderStats==="function") renderStats();
+        if(typeof renderCollection==="function") renderCollection();
+        if(typeof renderShop==="function") renderShop();
+        if(window.ZYRAX_TOAST) ZYRAX_TOAST(evCopy().claimed);
+      }catch(e){}
+      renderEventPanel();
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",wireEventPanel);
+  else wireEventPanel();
+  setInterval(function(){ var p=document.getElementById("eventPanel");
+    if(p&&p.style.display!=="none") renderEventPanel(); },1000);
+  window.zyraxEventBannerTick = zyraxEventBannerTick; window.zyraxOpenEvent = openEventPanel;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", zyraxEventBannerTick);
   else zyraxEventBannerTick();
   setInterval(zyraxEventBannerTick, 1000);
