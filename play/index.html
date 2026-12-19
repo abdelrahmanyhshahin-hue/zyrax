@@ -9114,7 +9114,7 @@ var OFFERS_STR = {
         founder: "Founder Bundle — $4.99 USD, one time only",
         founderBody: "Big + Super Pack rolls (6 cards), permanent New Year 2027 frame, one name-change credit.",
         claimed: "Claimed", gone: "No longer available",
-        event: "New Year Event", starts: "starts in", live: "live now, ends in",
+        event: "New Year Event", starts: "starts in", live: "live now, ends in", drake: "Claim your free Infernal Drake", drakeDone: "Free Infernal Drake claimed ✓",
         prestige: "Prestige — $8.49 to $29.88 USD",
         prestigeBody: "Crown of Embers, Snow Citadel, Ashen Throne and Mythic Sovereign: cosmetic status only, never battle power. Earn them in play or claim them below." },
   ar: { cotw: "كارت الأسبوع", own: "الكارت ده عندك — أسطورة الأسبوع بتلمع في مجموعتك.",
@@ -9125,7 +9125,7 @@ var OFFERS_STR = {
         founder: "حزمة المؤسس — $4.99، مرة واحدة بس",
         founderBody: "فتح حزمة كبيرة + فائقة (٦ بطاقات)، وإطار رأس السنة ٢٠٢٧ الدائم، ورصيد تغيير اسم واحد.",
         claimed: "اتاخدت", gone: "ما بقتش متاحة",
-        event: "حدث رأس السنة", starts: "يبدأ بعد", live: "شغال دلوقتي، وينتهي بعد",
+        event: "حدث رأس السنة", starts: "يبدأ بعد", live: "شغال دلوقتي، وينتهي بعد", drake: "استلم التنين الملتهب مجانًا", drakeDone: "استلمت التنين الملتهب مجانًا ✓",
         prestige: "الهيبة — من $8.49 لـ $29.88",
         prestigeBody: "تاج الجمر وقلعة الثلج والعرش الرمادي والسيّد الخرافي: مظهر ومكانة بس، عمرها ما بتدي قوة في المعركة. اكسبها باللعب أو استلمها من تحت." }
 };
@@ -9159,12 +9159,25 @@ function renderOffersBar(){
       var ms = Math.max(0, target - now), dd = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / 3600000);
       html += '<div class="offer" data-offer-event="1"><div class="otitle">' + esc(offersT("event")) + '</div>'
         + '<div class="obody">' + esc(now < EVENT_GATE.start ? offersT("starts") : offersT("live")) + " "
-        + num(dd) + (ar ? " يوم و" : "d ") + num(hh) + (ar ? " ساعة" : "h") + '</div></div>';
+        + num(dd) + (ar ? " يوم و" : "d ") + num(hh) + (ar ? " ساعة" : "h") + '</div>'
+        + (now >= EVENT_GATE.start ? (col.eventDrakeClaimed
+            ? '<div class="obody"><b>' + esc(offersT("drakeDone")) + '</b></div>'
+            : '<button class="btn small" type="button" data-claim-drake="1">' + esc(offersT("drake")) + '</button>') : '')
+        + '</div>';
     }
   }
   html += '<div class="offer" data-offer-prestige="1"><div class="otitle">' + esc(offersT("prestige")) + '</div>'
     + '<div class="obody">' + esc(offersT("prestigeBody")) + '</div></div>';
   bar.innerHTML = html;
+  var drakeBtn = bar.querySelector("[data-claim-drake]");
+  if (drakeBtn) drakeBtn.addEventListener("click", function () {
+    if (col.eventDrakeClaimed || !eventPoolOpen(Date.now())) return;
+    col.eventDrakeClaimed = true;
+    if (col.counts["infernal-drake"]) { col.counts["infernal-drake"]++; col.shards++; }
+    else col.counts["infernal-drake"] = 1;
+    saveCol(); renderStats(); renderCollection(); renderShop();
+    if (window.ZYRAX_TOAST) window.ZYRAX_TOAST(offersT("drakeDone"));
+  });
   var go = bar.querySelector("[data-cotw-go]");
   if (go) go.addEventListener("click", function () {
     var card = document.querySelector('[data-product-id="pack-legendary"]');
