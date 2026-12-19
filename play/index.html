@@ -419,6 +419,7 @@
   .event-banner .eb-title{font-size:19px; font-weight:800; color:#ffd977;}
   .event-banner .eb-sub{margin-top:3px; font-size:13.5px; opacity:.92;}
   .event-banner .eb-cd{margin-top:5px; font-size:16px; font-weight:700; letter-spacing:.4px; color:#fff;}
+  .event-banner .eb-open{display:block;margin:10px auto 2px;max-width:340px;padding:14px 18px;border-radius:99px;background:linear-gradient(90deg,#a30d20,#d4af37);color:#fff;font-size:18px;font-weight:900;text-decoration:none;box-shadow:0 4px 18px rgba(212,175,55,.45)}
 </style>
 <!-- Phase 5: ads styling (banner slots, rewarded button, ad modal) -->
 <style>
@@ -3029,8 +3030,9 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
   </div>
 
   <div class="prestige-strip" id="prestigeStrip"></div>
-  <style>.prestige-strip{max-width:640px;margin:10px auto;padding:12px 16px;border:1px solid rgba(212,175,55,.55);border-radius:14px;background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(99,55,168,.14));text-align:center;font-size:14.5px}
-  .prestige-strip .ps-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 0;overflow:hidden}
+  <style>.prestige-strip{max-width:640px;margin:6px auto;padding:6px 12px;border:1px solid rgba(212,175,55,.45);border-radius:99px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(99,55,168,.12));text-align:center;font-size:12.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prestige-strip .ps-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.15);margin:4px 0 2px;overflow:hidden}
+  @media (max-width:640px){.prestige-strip{margin:5px 10px;padding:5px 10px;font-size:11.5px}}
   .prestige-strip .ps-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f5d76e);border-radius:99px}</style>
 
   <!-- Track A: first-time tutorial nudge (filled + shown by quests.js
@@ -3046,6 +3048,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
     <div class="eb-title" id="eventTitleHome"></div>
     <div class="eb-sub" id="eventSubHome"></div>
     <div class="eb-cd" id="eventCdHome"></div>
+    <a class="eb-open" id="eventOpenHome" href="#packSection">🎄 OPEN EVENT</a>
   </div>
 
   <!-- build29: Daily Challenge — one date-seeded rival a day; all
@@ -3110,6 +3113,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
       <div class="eb-title" id="eventTitleShop"></div>
       <div class="eb-sub" id="eventSubShop"></div>
       <div class="eb-cd" id="eventCdShop"></div>
+      <a class="eb-open" id="eventOpenShop" href="#packSection">🎄 OPEN EVENT</a>
     </div>
     <div class="offersbar" id="offersBar"></div>
     <div class="vipbar"><span data-i18n="vipLbl">نقاط VIP بتاعتك:</span> <b id="vipPoints">0</b></div>
@@ -8775,11 +8779,10 @@ function renderPrestigeStrip(){
   }catch(e){}
   var evOwned=CARDS.filter(function(c){return c.event&&col.counts[c.id];}).length;
   var evTotal=CARDS.filter(function(c){return c.event;}).length;
-  el.innerHTML='<div class="ps-line"><b>'+esc(rankTxt)+(ar?"مجموعتك ":"Collection ")+num(owned)+"/"+num(total)+" ("+num(pct)+"%)</b> — "
-    +(miss>0?(ar?("ناقصك "+num(miss)+" كارت وتكملها"):("only "+num(miss)+" cards to complete it")):(ar?"مجموعة كاملة!":"complete set!"))+"</div>"
-    +'<div class="ps-bar"><i style="width:'+pct+'%"></i></div>'
-    +'<div class="ps-line">'+(ar?("كروت حدث رأس السنة: "+num(evOwned)+"/"+num(evTotal)+" — بتتسحب في الحدث بس (١٩ ديسمبر – ١ يناير)، وأول سحبة حدث بتديك إطار الحدث هدية.")
-      :("New Year event cards: "+num(evOwned)+"/"+num(evTotal)+" — pullable only during the event (19 Dec – 1 Jan); your first event pull grants the event frame free."))+"</div>";
+  /* compact one-line strip (owner 2026-12-19: small clear bar, not a block) */
+  el.innerHTML='<div class="ps-line"><b>'+esc(rankTxt)+(ar?"مجموعتك ":"Collection ")+num(owned)+"/"+num(total)+" ("+num(pct)+"%)</b>"
+    +' · '+(ar?"الحدث ":"Event ")+num(evOwned)+"/"+num(evTotal)+"</div>"
+    +'<div class="ps-bar"><i style="width:'+pct+'%"></i></div>';
 }
 
 /* ================= packs ================= */
@@ -30190,12 +30193,12 @@ window.ZYRAX_PVP_ARENA = {
     en: { title: "\uD83C\uDF84 New Year Event",
           soon: "17 event cards enter packs & the Gauntlet \u2014 only while the event lasts!",
           startsIn: "Starts in ",
-          live: "Event LIVE now \u2014 17 event cards are in packs & the Gauntlet!",
+          open: "\uD83C\uDF84 OPEN EVENT \u2014 PLAY NOW", live: "Event LIVE now \u2014 17 event cards are in packs & the Gauntlet!",
           endsIn: "Ends in " },
     ar: { title: "\uD83C\uDF84 \u062D\u062F\u062B \u0631\u0623\u0633 \u0627\u0644\u0633\u0646\u0629",
           soon: "\u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0647\u064A\u062F\u062E\u0644\u0648\u0627 \u0627\u0644\u0628\u0627\u0643\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u062F\u064A \u2014 \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u062F\u062B \u0628\u0633!",
           startsIn: "\u064A\u0628\u062F\u0623 \u0628\u0639\u062F ",
-          live: "\u0627\u0644\u062D\u062F\u062B \u0634\u063A\u0627\u0644 \u062F\u0644\u0648\u0642\u062A\u064A \u2014 \u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0641\u064A \u0627\u0644\u0628\u0627\u0643\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u062F\u064A!",
+          open: "\uD83C\uDF84 \u0627\u0641\u062A\u062D \u0627\u0644\u062D\u062F\u062B \u2014 \u0627\u0644\u0639\u0628 \u062F\u0644\u0648\u0642\u062A\u064A", live: "\u0627\u0644\u062D\u062F\u062B \u0634\u063A\u0627\u0644 \u062F\u0644\u0648\u0642\u062A\u064A \u2014 \u0661\u0667 \u0643\u0627\u0631\u062A \u062D\u062F\u062B \u0641\u064A \u0627\u0644\u0628\u0627\u0643\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u062F\u064A!",
           endsIn: "\u064A\u0646\u062A\u0647\u064A \u0628\u0639\u062F " }
   };
   function nowMs() { return (typeof window.ZYRAX_NOW === "function") ? window.ZYRAX_NOW() : Date.now(); }
@@ -30218,7 +30221,7 @@ window.ZYRAX_PVP_ARENA = {
       if (!box) return;
       if (t > END) { box.style.display = "none"; return; }
       box.style.display = "";
-      document.getElementById(ids[1]).textContent = c.title;
+      document.getElementById(ids[1]).textContent = c.title; var ob=document.getElementById(ids[0]==="eventBannerHome"?"eventOpenHome":"eventOpenShop"); if(ob) ob.textContent=c.open;
       if (t < START) {
         document.getElementById(ids[2]).textContent = c.soon;
         document.getElementById(ids[3]).textContent = c.startsIn + cdText(START - t, ar);
