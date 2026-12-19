@@ -3133,7 +3133,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
 
   <section class="section" id="shopSection">
     <h2 data-i18n="shopTitle">متجر الحزم</h2>
-    <p class="sub" data-i18n="shopSub">حزم إضافية بحظ أوفر — والدفع الآمن عبر PayPal بالدولار، والسعر اللي شايفه هو اللي بيتدفع بالظبط. الحزمتان المجانيتان كل يوم يفضلوا زي ما هما بالظبط.</p>
+    <p class="sub" data-i18n="shopSub">حزم إضافية بحظ أوفر — والدفع الآمن عبر PayPal / الكارت بالدولار، والسعر اللي شايفه هو اللي بيتدفع بالظبط. الحزمتان المجانيتان كل يوم يفضلوا زي ما هما بالظبط.</p>
 
     <!-- build37: New Year event banner (Shop) -->
     <div class="event-banner" id="eventBannerShop" style="display:none;">
@@ -3146,7 +3146,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
     <div class="vipbar"><span data-i18n="vipLbl">نقاط VIP بتاعتك:</span> <b id="vipPoints">0</b></div>
     <div class="shopgrid" id="shopGrid"></div>
     <p class="note" id="shopNotice" style="display:none;"></p>
-    <p class="note" data-i18n="shopNote">الدفع بيتم بأمان عبر PayPal وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.</p>
+    <p class="note" data-i18n="shopNote">الدفع بيتم بأمان عبر PayPal / الكارت وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.</p>
   </section>
 
   <!-- build13: the Vault — shards-only cosmetics, titles, foil, XP.
@@ -8389,10 +8389,10 @@ var I18N = {
     framedLbl: "النسخة الأصلية بالفريم", detailClose: "إغلاق", costLbl: "التكلفة: ",
     navShop: "المتجر",
     shopTitle: "متجر الحزم",
-    shopSub: "حزم إضافية بحظ أوفر — والدفع الآمن عبر PayPal بالدولار، والسعر اللي شايفه هو اللي بيتدفع بالظبط. الحزمتان المجانيتان كل يوم يفضلوا زي ما هما بالظبط.",
+    shopSub: "حزم إضافية بحظ أوفر — والدفع الآمن عبر PayPal / الكارت بالدولار، والسعر اللي شايفه هو اللي بيتدفع بالظبط. الحزمتان المجانيتان كل يوم يفضلوا زي ما هما بالظبط.",
     vipLbl: "نقاط VIP بتاعتك:", buyBtn: "اشتري دلوقتي",
     vipEarn: "+{n} نقطة VIP", shopEvent: "حدث رأس السنة",
-    shopNote: "الدفع بيتم بأمان عبر PayPal وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.",
+    shopNote: "الدفع بيتم بأمان عبر PayPal / الكارت وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.",
     youWin: "انتصرت! 🎉", youLose: "خسرت المعركة",
     resultWon: "فزت", resultLost: "خسرت",
     rateTitle: "أول فوز! ⭐ قيّم ZYRAX", rateSub: "رأيك يساعد لاعبين جدد يكتشفوا اللعبة.", ratePlay: "قيّم على Google Play", rateLater: "لاحقًا", rateThanks: "شكرًا لتقييمك! ❤️",
@@ -8543,10 +8543,10 @@ var I18N = {
     framedLbl: "Original framed edition", detailClose: "Close", costLbl: "Cost: ",
     navShop: "Shop",
     shopTitle: "Pack Shop",
-    shopSub: "Extra packs with better luck — secure payment via PayPal in USD; the price you see is exactly what you pay. Your 2 free daily packs stay exactly as they are.",
+    shopSub: "Extra packs with better luck — secure payment via PayPal / Card in USD; the price you see is exactly what you pay. Your 2 free daily packs stay exactly as they are.",
     vipLbl: "Your VIP points:", buyBtn: "Buy Now",
     vipEarn: "+{n} VIP points", shopEvent: "NEW YEAR EVENT",
-    shopNote: "Payment is handled securely by PayPal and verified by the server before delivery — what you pay for is delivered right away.",
+    shopNote: "Payment is handled securely by PayPal / Card and verified by the server before delivery — what you pay for is delivered right away.",
     youWin: "Victory! 🎉", youLose: "Defeat",
     resultWon: "You Won", resultLost: "You Lost",
     rateTitle: "First win! ⭐ Rate ZYRAX", rateSub: "Your rating helps new players discover the game.", ratePlay: "Rate on Google Play", rateLater: "Later", rateThanks: "Thanks for rating! ❤️",
@@ -18256,7 +18256,7 @@ function paypalChargeFor(info) {
 /* ---------- strings (own EN/AR table, like the other modules) ---- */
 var PAY_STR = {
   en: {
-    paypalBtn: "PayPal",
+    paypalBtn: "PayPal / Card",
     verifying: "Verifying your payment…",
     granted: "Payment verified — {name} is yours!",
     alreadyGranted: "This payment was already delivered.",
@@ -18266,7 +18266,7 @@ var PAY_STR = {
     unavailable: "PayPal could not load — check your connection and tap the button again."
   },
   ar: {
-    paypalBtn: "PayPal",
+    paypalBtn: "PayPal / Card",
     verifying: "بنتحقق من دفعتك…",
     granted: "اتأكد الدفع — {name} بقى بتاعك!",
     alreadyGranted: "الدفعة دي اتسلّمت قبل كده.",
@@ -18391,7 +18391,7 @@ function loadPaypalSdk(currency) {
   paypalSdkPromises[currency] = new Promise(function (resolve, reject) {
     var s = document.createElement("script");
     s.src = PAYMENTS.paypal.sdkUrl + "?client-id=" + encodeURIComponent(PAYMENTS.paypal.clientId) +
-            "&currency=" + encodeURIComponent(currency) + "&intent=capture";
+            "&currency=" + encodeURIComponent(currency) + "&intent=capture&enable-funding=card";
     s.setAttribute("data-namespace", ns);
     s.onload = function () { resolve(window[ns] || window.paypal); };
     s.onerror = function () { delete paypalSdkPromises[currency]; reject(new Error("paypal sdk failed to load")); };
@@ -18431,7 +18431,7 @@ function renderPaypalButton(container, info) {
     host.className = "paypal-host";
     container.appendChild(host);
     return paypal.Buttons({
-      style: { layout: "horizontal", height: 36, label: "paypal", tagline: false },
+      style: { layout: "vertical", height: 40, label: "paypal", tagline: false },
       createOrder: function (data, actions) {
         return actions.order.create({
           purchase_units: [{
