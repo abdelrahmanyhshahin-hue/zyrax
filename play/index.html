@@ -2987,6 +2987,75 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
 }
 
 </style>
+<style>
+/* profix.css — inlined for the single-file bundle */
+/* profix — professional review pass 2026-12-19. Loaded last. */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap');
+body{font-family:"Cairo","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,select,textarea{font-family:inherit}
+.pf-svg{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.pf-bidi{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* dark scrollbars everywhere */
+*{scrollbar-width:thin;scrollbar-color:#8a6d1f #14101c}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#14101c}
+*::-webkit-scrollbar-thumb{background:#6d5518;border-radius:8px}
+*::-webkit-scrollbar-thumb:hover{background:#c9a227}
+/* battle overlaps: reserve lanes for overlays */
+#battleArea .hud-foe{max-width:min(44%,340px)}
+.turnmsg{top:46px;max-width:min(56%,560px)}
+@media(max-width:759px){.turnmsg{top:52px;max-width:72%;font-size:12.5px}#battleArea .hud-foe{max-width:52%}}
+#battleArea .hand.in-scene{width:min(62%,620px)}
+@media(min-width:760px){#battleArea .hand.in-scene{width:min(54%,580px);left:47%}}
+@media(max-width:759px){#battleArea .hand.in-scene{width:96%}}
+#battleArea .hud-me{max-width:min(40%,320px)}
+@media(max-width:759px){#battleArea .hud-me{bottom:196px;max-width:64%}#battleArea .turnbar.in-scene{bottom:148px}}
+/* visible lanes before selection */
+.lane{border:1.5px solid rgba(201,162,39,.28);background:rgba(20,16,28,.35);box-shadow:inset 0 0 24px rgba(0,0,0,.45)}
+.lane .empty{color:#9a8f6d}
+.lane.targetable{border-color:var(--gold,#c9a227)}
+/* single placement prompt: hide ticker+hint while placing */
+body.pf-placing #battleTicker,body.pf-placing #hintBar,body.pf-placing .coachbubble{display:none!important}
+.placebanner{pointer-events:none}
+/* card preview offset so centre lane stays visible; auto-close handled in JS */
+.cardpop{inset-inline-start:12px!important;left:auto;right:12px;max-width:min(300px,72vw)}
+[dir=rtl] .cardpop{right:auto;left:12px}
+/* summoning sickness badge */
+.pf-sick{position:absolute;top:4px;inset-inline-end:4px;z-index:6;background:rgba(20,16,28,.88);color:#ffd75e;border:1px solid #c9a227;border-radius:999px;font-size:10px;font-weight:800;padding:1px 7px;pointer-events:none}
+.unit{position:relative}
+/* banners / install / nav arrows / AD badge */
+.questhint{max-height:none;overflow:visible}
+.pf-install-compact{max-width:340px!important;inset-inline-end:10px!important;bottom:10px!important}
+[class*=tab] [class*=arrow],.nav-arrow,.tabs-arrow{padding:0 6px}
+#navTabs,.navtabs{padding-inline:34px}
+.ad-badge,[class*=adbadge]{margin:6px}
+/* stats centred LTR */
+[dir=ltr] .stats{justify-content:center;text-align:center;margin-inline:auto}
+/* arena avatar smaller */
+.arena-card img,.opponent-card img,.soc-avatar img,.soc-avatar{max-width:56px;max-height:56px}
+.soc-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
+/* collection text not clipped */
+.collection .card{height:auto;min-height:0}
+.collection .card .body{overflow:visible}
+.collection .card .ability{display:block;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset}
+/* pack reveal focus */
+.pf-reveal-focus{outline:2px solid rgba(201,162,39,.8);outline-offset:6px;border-radius:16px;transition:outline-color .4s}
+/* generic profix modal */
+.pf-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(5,4,10,.72);backdrop-filter:blur(3px)}
+.pf-modal-card{background:linear-gradient(160deg,#1d1428,#100a18);border:1.5px solid #c9a227;border-radius:16px;padding:22px;max-width:min(420px,92vw);width:100%;color:#f3e9c8;box-shadow:0 18px 60px rgba(0,0,0,.7);text-align:center}
+.pf-modal-card h3{margin:0 0 10px;color:#ffd75e}
+.pf-modal-card input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #8a6d1f;background:#0d0a14;color:#fff;font-size:16px;margin:8px 0 14px}
+.pf-modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* collection tools + category tabs + settings */
+.pf-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.pf-tools input,.pf-tools select{padding:9px 12px;border-radius:10px;border:1px solid #8a6d1f;background:#14101c;color:#f3e9c8;font-size:14px}
+.pf-tools label{display:flex;gap:6px;align-items:center;font-weight:700;color:#f3e9c8}
+.pf-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pf-tab{padding:7px 16px;border-radius:999px;border:1px solid #8a6d1f;background:#14101c;color:#f3e9c8;font-weight:800;cursor:pointer}
+.pf-tab.active{background:linear-gradient(90deg,#a30d20,#c9a227);color:#fff;border-color:#ffd75e}
+.pf-settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,162,39,.25);text-align:start}
+
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the ZYRAX invite friends system work?", "acceptedAnswer": {"@type": "Answer", "text": "Open Friends in ZYRAX and share your invite link on WhatsApp, Messenger, Facebook or Instagram. Invited friends are added to your friends automatically and both of you get 100 shards. Fill all 5 slots with friends who register with Google and play their first match to win a guaranteed Epic card, the Friendly frame and 500 shards."}}, {"@type": "Question", "name": "إزاي نظام دعوة الأصدقاء في زيراكس بيشتغل؟", "acceptedAnswer": {"@type": "Answer", "text": "افتح الأصدقاء في زيراكس وشارك رابط الدعوة على واتساب أو ماسنجر أو فيسبوك أو إنستجرام. الصديق المدعو بيضاف لأصدقائك فورًا وكل واحد فيكم ياخد ١٠٠ شظية. املأ الخانات الخمسة بأصدقاء يسجلوا بجوجل ويلعبوا أول مباراة عشان تكسب كارت ملحمي مضمون وإطار Friendly و٥٠٠ شظية."}}, {"@type": "Question", "name": "Do I get a free Epic card for registering with Google in ZYRAX?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Registering or linking Google in ZYRAX grants one guaranteed Epic card, one time per account."}}, {"@type": "Question", "name": "هل التسجيل بجوجل في زيراكس بيدي كارت ملحمي مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. التسجيل أو الربط بجوجل في زيراكس بيديك كارت ملحمي مضمون مرة واحدة لكل حساب."}}]}</script>
 </head>
 <body>
@@ -5012,7 +5081,7 @@ function startTurn(st) {
       if (u.buffTauntSeq >= 0 && st.turnSeq > u.buffTauntSeq) u.buffTauntSeq = -1;
     });
   });
-  log(st, "— " + pnm(st, side, "en") + "'s turn (" + p.crystals + " mana) —",
+  log(st, (pnm(st, side, "en") === "You" ? "Your turn (" + p.crystals + " mana)" : "— " + pnm(st, side, "en") + "'s turn (" + p.crystals + " mana) —"),
           "— دور " + pnm(st, side, "ar") + " (" + p.crystals + " مانا) —", "turn");
   /* start-of-turn unit triggers (skipped while suspended by Time Lock) */
   boardUnits(st, side).forEach(function (u) {
@@ -6693,7 +6762,7 @@ function playCard(st, side, handIdx, choice) {
   var card = st.byId[p.hand[handIdx]];
   p.mana -= effCost(st, side, card);
   p.hand.splice(handIdx, 1);
-  log(st, pnm(st, side, "en") + " plays " + nm(st, card.id, "en") + ".",
+  log(st, pnm(st, side, "en") + (pnm(st, side, "en") === "You" ? " play " : " plays ") + nm(st, card.id, "en") + ".",
           pnm(st, side, "ar") + " يلعب " + nm(st, card.id, "ar") + ".", "play");
   if (card.type === "beast" || card.type === "champion") {
     var lane = (typeof choice.lane === "number" && !p.lanes[choice.lane]) ? choice.lane : chooseLane(st, side);
@@ -8538,7 +8607,7 @@ var I18N = {
     coachMana: "This is your mana — every card has a cost, and mana grows each turn up to 12",
     coachSelect: "Tap a gold-glowing card in your hand to select it",
     coachPlace: "Now choose a glowing lane to place it — you pick where it lands",
-    coachEnd: "Done? Press End Turn & Attack so your units strike",
+    coachEnd: "Done? Press Attack so your units strike",
     placeBanner: "You place the card yourself — choose a glowing lane",
     playThisCard: "Play this card",
     framedLbl: "Original framed edition", detailClose: "Close", costLbl: "Cost: ",
@@ -8707,7 +8776,7 @@ function initSeason(){
    are the same 20 cards the owner approved. */
 function initDecks(){
   if (!decksData.decks.length) {
-    var d = { id: "deck-" + Date.now(), name: t("starterDeckName"), cards: STARTER_DECK.slice() };
+    var d = { id: "deck-" + Date.now(), name: t("starterDeckName"), nameKey: "starterDeckName", cards: STARTER_DECK.slice() };
     decksData.decks.push(d);
     decksData.activeId = d.id;
     saveDecks();
@@ -9287,7 +9356,7 @@ function renderDeckBar(){
   decksData.decks.forEach(function (d) {
     var o = document.createElement("option");
     o.value = d.id;
-    o.textContent = d.name + " (" + d.cards.length + ")" + (d.id === decksData.activeId ? " ★" : "");
+    o.textContent = (d.nameKey ? t(d.nameKey) : d.name) + " (" + d.cards.length + ")" + (d.id === decksData.activeId ? " ★" : "");
     sel.appendChild(o);
   });
   var d = editDeck();
@@ -9653,7 +9722,7 @@ function renderBattleSetup(){
   var deck = activeDeck();
   var v = deckValidation(deck);
   if (deck && v.ok) {
-    note.innerHTML = fill(t("battleDeckOk"), {name: esc(deck.name)});
+    note.innerHTML = fill(t("battleDeckOk"), {name: esc(deck.nameKey ? t(deck.nameKey) : deck.name)});
     document.getElementById("trainBtn").disabled = false;
   } else {
     note.innerHTML = t("battleDeckBad");
@@ -11547,6 +11616,7 @@ function setLang(l){
   LANG = l;
   Backend.setLang(l);
   applyLang();
+  if (window.zyraxEventBannerTick) window.zyraxEventBannerTick();
 }
 
 /* ================= wiring ================= */
@@ -11663,19 +11733,25 @@ document.getElementById("deckSelect").addEventListener("change", function(){
   renderDeckEditor();
 });
 document.getElementById("newDeckBtn").addEventListener("click", function(){
-  var name = prompt(t("deckNamePrompt"), fill(t("deckNewName"), {n: decksData.decks.length + 1}));
-  if (name === null) return;
-  var d = { id: "deck-" + Date.now(), name: name || fill(t("deckNewName"), {n: decksData.decks.length + 1}), cards: [] };
-  decksData.decks.push(d);
-  editDeckId = d.id;
-  saveDecks(); renderDeckEditor();
+  var def = fill(t("deckNewName"), {n: decksData.decks.length + 1});
+  var done = function(name){
+    if (name === null) return;
+    var d = { id: "deck-" + Date.now(), name: name || def, cards: [] };
+    decksData.decks.push(d); editDeckId = d.id;
+    saveDecks(); renderDeckEditor();
+  };
+  if (window.zyraxDeckNameModal) window.zyraxDeckNameModal(t("deckNamePrompt"), def, done);
+  else done(prompt(t("deckNamePrompt"), def));
 });
 document.getElementById("renameDeckBtn").addEventListener("click", function(){
   var d = editDeck(); if (!d) return;
-  var name = prompt(t("deckNamePrompt"), d.name);
-  if (name === null || !name) return;
-  d.name = name;
-  saveDecks(); renderDeckEditor(); renderBattleSetup();
+  var done = function(name){
+    if (name === null || !name) return;
+    d.name = name; delete d.nameKey;
+    saveDecks(); renderDeckEditor(); renderBattleSetup();
+  };
+  if (window.zyraxDeckNameModal) window.zyraxDeckNameModal(t("deckNamePrompt"), d.nameKey ? t(d.nameKey) : d.name, done);
+  else done(prompt(t("deckNamePrompt"), d.name));
 });
 document.getElementById("deleteDeckBtn").addEventListener("click", function(){
   var d = editDeck(); if (!d) return;
@@ -15582,7 +15658,7 @@ function renderCosmetics() {
   /* Vault shop: shards-only cosmetics (backs, themes, the Void
      castle). build68 Part E: the foil panel that used to sit under
      this grid is GONE — foils are not bought or applied here. */
-  h += '<h3 class="cxh">' + esc(cxT("vaultTitle")) + ' — ' + esc(cxT("backsLbl")) + ' · ' + esc(cxT("themesLbl")) + ' · ' + esc(cxT("castlesLbl")) + '</h3>';
+  h += '<h3 class="cxh">' + esc(cxT("backsLbl")) + ' · ' + esc(cxT("themesLbl")) + ' · ' + esc(cxT("castlesLbl")) + '</h3>';
   h += '<div class="cxgrid">'
     + VAULT_ITEMS.map(function (v) {
         var it = v.kind === "castle" ? null : cxById(v.kind === "back" ? CARD_BACKS : BOARD_THEMES, v.itemId);
@@ -28631,7 +28707,7 @@ if (typeof module !== "undefined" && module.exports) {
     menuBtn.id = "navMenuBtn";
     menuBtn.setAttribute("aria-label", lang() === "en" ? "Menu" : "القائمة");
     menuBtn.setAttribute("aria-haspopup", "true");
-    menuBtn.textContent = "☰";
+    menuBtn.innerHTML = '<svg class="pf-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     menuBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleMenu(); });
     document.body.appendChild(menuBtn);
 
@@ -30206,6 +30282,226 @@ window.ZYRAX_PVP_ARENA = {
   state: function () { return state; },
   WAIT_S: WAIT_S, REV: REV
 };
+})();
+
+</script>
+<script>
+/* profix — professional review pass 2026-12-19. Presentation only. */
+(function(){
+"use strict";
+function ar(){return document.documentElement.dir==="rtl"||(typeof window.LANG!=="undefined"&&window.LANG==="ar");}
+var SVG_MENU='<svg class="pf-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+var SVG_X='<svg class="pf-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var SVG_GEM='<svg class="pf-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 7-6 11L6 10z"/></svg>';
+function icons(){
+  var m=document.getElementById("navMenuBtn");
+  if(m&&!m.dataset.pf){m.innerHTML=SVG_MENU;m.dataset.pf=1;m.setAttribute("aria-label",ar()?"القائمة":"Menu");}
+  document.querySelectorAll("button").forEach(function(b){
+    var tx=(b.textContent||"").trim();
+    if((tx==="×"||tx==="✕"||tx==="✖")&&!b.dataset.pf){b.innerHTML=SVG_X;b.dataset.pf=1;if(!b.getAttribute("aria-label"))b.setAttribute("aria-label",ar()?"إغلاق":"Close");}
+    if(tx==="▯"&&!b.dataset.pf){b.innerHTML=SVG_GEM;b.dataset.pf=1;}
+  });
+  document.querySelectorAll(".corner-badge,.gauntlet-badge").forEach(function(el){
+    if((el.textContent||"").indexOf("▯")>=0)el.innerHTML=SVG_GEM;
+  });
+}
+/* bidi isolation for counters/prices in RTL */
+var RE=/(\$\s?\d+(?:\.\d+)?|\d+\s*\/\s*\d+)/g;
+function bidi(){
+  if(!ar())return;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    if(!n.nodeValue||!RE.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+    RE.lastIndex=0;
+    var p=n.parentElement;
+    if(!p||p.closest(".pf-bidi,script,style,textarea,input,select,option"))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.slice(0,300).forEach(function(n){
+    var frag=document.createDocumentFragment(),last=0,m;RE.lastIndex=0;
+    while((m=RE.exec(n.nodeValue))){
+      frag.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));
+      var s=document.createElement("span");s.className="pf-bidi";s.dir="ltr";s.textContent=m[0];frag.appendChild(s);
+      last=m.index+m[0].length;
+    }
+    frag.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+/* generic modal */
+function modal(html){
+  var ov=document.createElement("div");ov.className="pf-modal";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+  ov.innerHTML='<div class="pf-modal-card">'+html+'</div>';document.body.appendChild(ov);
+  ov.addEventListener("click",function(e){if(e.target===ov)ov.remove();});
+  return ov;
+}
+window.zyraxDeckNameModal=function(title,initial,cb){
+  var ov=modal("<h3>"+title+"</h3><input id='pfDeckName' maxlength='40'><div class='pf-modal-btns'><button class='btn gold' id='pfDeckOk'>"+(ar()?"حفظ":"Save")+"</button><button class='btn ghost' id='pfDeckCancel'>"+(ar()?"إلغاء":"Cancel")+"</button></div>");
+  var inp=ov.querySelector("#pfDeckName");inp.value=initial||"";inp.focus();inp.select();
+  ov.querySelector("#pfDeckOk").onclick=function(){var v=inp.value.trim();ov.remove();cb(v||null);};
+  ov.querySelector("#pfDeckCancel").onclick=function(){ov.remove();cb(null);};
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")ov.querySelector("#pfDeckOk").click();});
+};
+/* concede confirmation */
+var concedeOk=false;
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("#concedeBtn");
+  if(!b||concedeOk||b.disabled)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  var ov=modal("<h3>"+(ar()?"الانسحاب من المعركة؟":"Concede this battle?")+"</h3><p>"+(ar()?"هتخسر المعركة دي فورًا.":"You will lose this battle immediately.")+"</p><div class='pf-modal-btns'><button class='btn ghost' id='pfCcCancel'>"+(ar()?"إلغاء":"Cancel")+"</button><button class='btn' id='pfCcYes'>"+(ar()?"انسحاب":"Concede")+"</button></div>");
+  ov.querySelector("#pfCcCancel").onclick=function(){ov.remove();};
+  ov.querySelector("#pfCcYes").onclick=function(){ov.remove();concedeOk=true;b.click();concedeOk=false;};
+},true);
+/* placement: single prompt + preview auto-close after placement */
+function placing(){
+  var banner=document.getElementById("placeBanner");
+  var on=banner&&(banner.classList.contains("show")||(banner.textContent||"").trim());
+  document.body.classList.toggle("pf-placing",!!on);
+}
+var lastLaneCount=0;
+function previewClose(){
+  var lanes=document.querySelectorAll("#myLanes .unit").length;
+  if(lanes>lastLaneCount){
+    var pop=document.getElementById("cardPop");
+    if(pop){pop.style.display="none";pop.setAttribute("aria-hidden","true");}
+  }
+  lastLaneCount=lanes;
+}
+/* summoning sickness badges on freshly played own units */
+function sickness(){
+  document.querySelectorAll("#myLanes .unit").forEach(function(u){
+    var fresh=u.classList.contains("just-played")||u.dataset.justPlayed==="1"||/summon|sick/i.test(u.className);
+    var badge=u.querySelector(".pf-sick");
+    if(fresh&&!badge){
+      badge=document.createElement("span");badge.className="pf-sick";
+      badge.textContent=ar()?"💤 يستعد":"💤 Ready next turn";
+      badge.title=ar()?"الوحدة الجديدة لا تهاجم في دور نزولها":"Newly played units cannot attack the turn they are played";
+      u.appendChild(badge);
+    }else if(!fresh&&badge)badge.remove();
+  });
+}
+/* daily quests banner dismissal persisted + install compact */
+function banners(){
+  var q=document.getElementById("questHint");
+  if(q){
+    try{if(localStorage.getItem("zyrax_quest_hint_dismissed")==="1")q.style.display="none";}catch(e){}
+    var d=document.getElementById("questHintDismiss");
+    if(d&&!d.dataset.pf){d.dataset.pf=1;d.addEventListener("click",function(){try{localStorage.setItem("zyrax_quest_hint_dismissed","1");}catch(e){}q.style.display="none";});}
+  }
+  document.querySelectorAll("[class*=install],[id*=install]").forEach(function(el){el.classList.add("pf-install-compact");});
+}
+/* collection tools */
+function collectionTools(){
+  var grid=document.getElementById("collection");if(!grid||document.getElementById("pfColTools"))return;
+  var bar=document.createElement("div");bar.className="pf-tools";bar.id="pfColTools";
+  bar.innerHTML="<input type='search' id='pfColSearch' placeholder='"+(ar()?"ابحث عن كارت…":"Search cards…")+"' aria-label='Search cards'>"
+    +"<select id='pfColSort' aria-label='Sort'><option value='default'>"+(ar()?"الترتيب الافتراضي":"Default order")+"</option><option value='cost'>"+(ar()?"التكلفة":"Cost")+"</option><option value='rarity'>"+(ar()?"الندرة":"Rarity")+"</option><option value='name'>"+(ar()?"الاسم":"Name")+"</option></select>"
+    +"<label><input type='checkbox' id='pfColOwned'> "+(ar()?"اللي عندي بس":"Owned only")+"</label>";
+  grid.parentNode.insertBefore(bar,grid);
+  var RAR={common:0,rare:1,epic:2,legendary:3,mythic:4};
+  function apply(){
+    var q=(document.getElementById("pfColSearch").value||"").toLowerCase();
+    var owned=document.getElementById("pfColOwned").checked;
+    var sort=document.getElementById("pfColSort").value;
+    var cards=Array.prototype.slice.call(grid.children);
+    cards.forEach(function(c){
+      var txt=(c.textContent||"").toLowerCase();
+      var isOwned=!c.classList.contains("locked");
+      c.style.display=(!q||txt.indexOf(q)>=0)&&(!owned||isOwned)?"":"none";
+    });
+    if(sort!=="default"){
+      cards.sort(function(a,b){
+        if(sort==="name")return (a.textContent||"").localeCompare(b.textContent||"");
+        if(sort==="cost"){
+          var ca=parseInt((a.querySelector(".cost")||{}).textContent)||99,cb=parseInt((b.querySelector(".cost")||{}).textContent)||99;
+          return ca-cb;
+        }
+        function rar(el){var g=el.querySelector(".gem");if(!g)return 0;for(var k in RAR)if(g.classList.contains(k))return RAR[k];return 0;}
+        return rar(b)-rar(a);
+      });
+      cards.forEach(function(c){grid.appendChild(c);});
+    }
+  }
+  bar.addEventListener("input",apply);bar.addEventListener("change",apply);
+  new MutationObserver(function(){apply();}).observe(grid,{childList:true});
+}
+/* category tabs: shop / quests / rankings (filter by keywords, safe) */
+function tabs(sectionId,gridSel,defs){
+  var sec=document.getElementById(sectionId);if(!sec||sec.querySelector(".pf-tabs"))return;
+  var grid=sec.querySelector(gridSel);if(!grid)return;
+  var bar=document.createElement("div");bar.className="pf-tabs";
+  defs.forEach(function(d,i){
+    var b=document.createElement("button");b.className="pf-tab"+(i===0?" active":"");b.textContent=ar()?d[1]:d[0];
+    b.onclick=function(){
+      bar.querySelectorAll(".pf-tab").forEach(function(x){x.classList.remove("active");});b.classList.add("active");
+      var keys=d[2];
+      Array.prototype.forEach.call(grid.children,function(c){
+        if(!keys){c.style.display="";return;}
+        var hay=((c.className||"")+" "+(c.textContent||"")+" "+(c.dataset.productId||"")).toLowerCase();
+        c.style.display=keys.some(function(k){return hay.indexOf(k)>=0;})?"":"none";
+      });
+    };
+    bar.appendChild(b);
+  });
+  grid.parentNode.insertBefore(bar,grid);
+}
+function categoryTabs(){
+  tabs("shopSection",".shopgrid",[["Featured","مميز",null],["Bundles","حزم",["bundle","حزمة"]],["Packs","باكات",["pack","باك"]],["Prestige","بريستيج",["prestige","founder","frame","إطار","مؤسس"]]]);
+  tabs("questSection",".questlist",[["Daily","يومي",null],["Weekly","أسبوعي",["weekly","أسبوع"]],["Achievements","إنجازات",["achievement","إنجاز","event","حدث"]]]);
+  var rank=document.querySelector("[id*=rank i],[class*=rank i]");
+  if(rank&&rank.id)tabs(rank.id,".ranklist,.standings,table,ul",[["Global","عالمي",null],["Friends / Season","أصدقاء / موسم",["friend","season","صديق","موسم"]],["All-time","كل الوقت",null]]);
+}
+/* settings entry in GO TO sidebar */
+function settings(){
+  if(document.getElementById("pfSettingsBtn"))return;
+  var menu=document.querySelector("#navMenu,.nav-menu,#sideMenu,.sidebar,aside");
+  var host=menu||document.body;
+  var b=document.createElement("button");b.id="pfSettingsBtn";b.className="pf-tab";
+  b.textContent="⚙️ "+(ar()?"الإعدادات":"Settings");
+  b.onclick=function(){
+    var ov=modal("<h3>⚙️ "+(ar()?"الإعدادات":"Settings")+"</h3>"
+      +"<div class='pf-settings-row'><span>"+(ar()?"اللغة":"Language")+"</span><span><button class='pf-tab' id='pfLangEn'>English</button> <button class='pf-tab' id='pfLangAr'>العربية</button></span></div>"
+      +"<div class='pf-settings-row'><span>"+(ar()?"الصوت":"Sound / SFX")+"</span><input type='range' id='pfVol' min='0' max='100' value='80' aria-label='Volume'></div>"
+      +"<div class='pf-settings-row'><span>"+(ar()?"لوحة ثلاثية الأبعاد":"3D board")+"</span><input type='checkbox' id='pf3d'></div>"
+      +"<div class='pf-settings-row'><span>"+(ar()?"إعادة الدليل":"Replay tutorial")+"</span><button class='pf-tab' id='pfGuide'>"+(ar()?"ابدأ":"Start")+"</button></div>"
+      +"<div class='pf-modal-btns' style='margin-top:14px'><button class='btn gold' id='pfSetClose'>"+(ar()?"تم":"Done")+"</button></div>");
+    ov.querySelector("#pfSetClose").onclick=function(){ov.remove();};
+    ov.querySelector("#pfLangEn").onclick=function(){if(typeof setLang==="function")setLang("en");ov.remove();};
+    ov.querySelector("#pfLangAr").onclick=function(){if(typeof setLang==="function")setLang("ar");ov.remove();};
+    ov.querySelector("#pfVol").oninput=function(e){try{localStorage.setItem("zyrax_volume",e.target.value);if(window.ZYRAX_SFX&&ZYRAX_SFX.setVolume)ZYRAX_SFX.setVolume(e.target.value/100);}catch(x){}};
+    var t3=ov.querySelector("#pf3d");
+    t3.onchange=function(){var btn=document.getElementById(t3.checked?"view3dBtn":"view2dBtn");if(btn)btn.click();};
+    ov.querySelector("#pfGuide").onclick=function(){ov.remove();var g=document.querySelector("[id*=guide i] button,#guideBtn");if(g)g.click();};
+  };
+  host.appendChild(b);
+}
+/* tutorial: ensure Next on pack step; pack reveal focus */
+function tutorial(){
+  document.querySelectorAll("[class*=guide],[id*=guide]").forEach(function(g){
+    if(g.offsetParent===null||g.querySelector(".pf-next"))return;
+    var txt=g.textContent||"";
+    if(!/skip guide|تخطي/i.test(txt))return;
+    if(/pack|باك/i.test(txt)){
+      var pack=document.getElementById("pack")||document.getElementById("openBtn");
+      if(pack)pack.classList.add("pf-reveal-focus");
+    }
+    var hasNext=Array.prototype.some.call(g.querySelectorAll("button"),function(b){return /next|التالي/i.test(b.textContent||"");});
+    if(hasNext)return;
+    var nx=document.createElement("button");nx.className="btn gold small pf-next";nx.textContent=ar()?"التالي":"Next";
+    nx.onclick=function(){var b=g.querySelector("[class*=next]");if(b)b.click();};
+    g.appendChild(nx);
+  });
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#openBtn,#pack")){
+    setTimeout(function(){
+      var rev=document.querySelector("#reveal,.reveal,#packReveal,[class*=reveal]");
+      if(rev){rev.classList.add("pf-reveal-focus");rev.scrollIntoView({behavior:"smooth",block:"center"});}
+    },450);
+  }
+});
+function tick(){try{icons();bidi();placing();previewClose();sickness();banners();collectionTools();categoryTabs();settings();tutorial();}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tick);else tick();
+setInterval(tick,1200);
 })();
 
 </script>
