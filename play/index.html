@@ -3022,7 +3022,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
 
   <div class="stats">
     <div class="stat"><b id="statPacks">0</b><span class="lbl" data-i18n="statPacks">باكات اتفتحت</span></div>
-    <div class="stat"><b id="statOwned">0 / 60</b><span class="lbl" data-i18n="statOwned">كروت في مجموعتك</span></div>
+    <div class="stat"><b id="statOwned">0 / 360</b><span class="lbl" data-i18n="statOwned">كروت في مجموعتك</span></div>
     <div class="stat shard"><img class="stat-ic" src="icons52/shards.webp" alt="" onerror="this.style.display='none'"><b id="statShards">0</b><span class="lbl" data-i18n="statShards">شظايا</span></div>
     <div class="stat rating"><b id="statRating">1000</b><span class="lbl" data-i18n="statRating">تصنيف الأرينا</span></div>
     <div class="stat"><b id="statLevel">1</b><span class="lbl" id="statLevelLbl">المستوى</span></div>
@@ -3154,7 +3154,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
 
   <section class="section" id="collectionSection">
     <h2 data-i18n="colTitle">المجموعة</h2>
-    <p class="sub" data-i18n="colSub">كل الكروت الستين — اللي جمعته بيظهر بكامل تفاصيله، والباقي مستنيك.</p>
+    <p class="sub" data-i18n="colSub">كل الكروت التلاتمية وستين — اللي جمعته بيظهر بكامل تفاصيله، والباقي مستنيك.</p>
     <div class="filters">
       <div class="frow" id="typeFilters">
         <span class="flabel" data-i18n="fType">النوع:</span>
@@ -3329,7 +3329,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
        state (Backend key zyrax_gauntlet_run_v1). -->
   <section class="section" id="gauntletSection">
     <h2 data-i18n="gauntletTitle">التحدي</h2>
-    <p class="sub" data-i18n="gauntletSub">اسحب تشكيلة من كل الكروت الستين، وبعدين اهزم خمسة حراس ورا بعض. خسارة واحدة بتنهي المحاولة.</p>
+    <p class="sub" data-i18n="gauntletSub">اسحب تشكيلة من كل الكروت التلاتمية وستين، وبعدين اهزم خمسة حراس ورا بعض. خسارة واحدة بتنهي المحاولة.</p>
     <div id="gauntletBody"></div>
   </section>
 
@@ -3490,7 +3490,7 @@ var GAME_CONFIG = {
   elo: { k: 32, startRating: 1000 }
 };
 
-/* Token created by Cosmic Forge. Not part of the 60-card roster. */
+/* Token created by Cosmic Forge. Not part of the 360-card roster. */
 var STAR_UNIT = {
   id: "star-unit", name_en: "Star Unit", name_ar: "وحدة النجم",
   type: "champion", element: null, rarity: "rare",
@@ -3890,7 +3890,7 @@ function seasonIdFor(date) {
 /* ---------------------------------------------------------------------
    Track C — THE GAUNTLET (roguelike draft / run mode).
    A run drafts a deck of GAME_CONFIG.deckSize cards from the FULL
-   60-card pool (choicesPerPick offers per pick, rarity-weighted by the
+   360-card pool (choicesPerPick offers per pick, rarity-weighted by the
    internal PACK_ODDS "free" row — internal only, never displayed),
    then climbs a 5-battle ladder. ONE life: a single loss ends the run.
    Ladder entries reference RIVALS by id (deck + identity) with a
@@ -3948,7 +3948,7 @@ if (typeof module !== "undefined" && module.exports) {
    - Units attack at end of their controller's turn (combat phase):
      a unit fights the enemy unit in its lane, or hits the enemy Core
      when its lane is empty.
-   - Every written ability on the 60 cards maps to a real mechanic via
+   - Every written ability on the 360 cards maps to a real mechanic via
      the ABILITY REGISTRY below (keyed by card id, never text parsing).
    - Targeted effects (Volley, Rift, Soul Rend, ...) resolve through
      shared heuristic auto-targeting used by BOTH the human UI and the
@@ -9619,7 +9619,7 @@ function renderBattleSetup(){
 /* build13 merged startBattle(mode, rival, opts):
    - Track C: opts.playerDeck (Gauntlet) — a plain card-id array checked
      with the engine's legality rules but WITHOUT the collection-
-     ownership rule (the Gauntlet drafts from the full 60-card pool).
+     ownership rule (the Gauntlet drafts from the full 360-card pool).
    - Track B: for Adventure ("campaign") the same opts object is the
      node's campCfg: coreHpFoe (foe Core HP), foeHand (foe opening hand
      size), playerManaBonus / foeManaBonus (starting crystals) and
@@ -13509,7 +13509,7 @@ function qMulberry32(seed) {
      elem_deck_win{element}                       (applyBattleRewards, deck
                                                     has 4+ cards of element)
      ad_pack      {}                               (ads.js grantAdPack)
-   Element availability in the 60-card roster: fire 4 cards (max 8
+   Element availability in the original roster: fire 4 cards (max 8
    copies in a deck), ice 3 (max 6), nature 2 (max 4), tide 2 (max 4)
    — play targets and the 4+ deck threshold are set to stay reachable
    for every element. */
@@ -14388,7 +14388,7 @@ if (typeof document !== "undefined") {
    ZYRAX Track C — THE GAUNTLET (roguelike draft / run mode)
    ---------------------------------------------------------------------
    A run:
-     1. DRAFT — 20 picks from the FULL 60-card pool (not the owned
+     1. DRAFT — 20 picks from the FULL 360-card pool (not the owned
         collection: trying cards you don't own yet is the point of the
         mode). Each pick offers 3 cards; tap one to add 1 copy. Offer
         rarities are weighted by the internal PACK_ODDS "free" row via
@@ -14476,7 +14476,7 @@ var G_STR = {
   },
   en: {
     howTitle: "How a run works",
-    howBody: "The Draft: 20 picks — each pick offers 3 cards from all 60 (even cards you don't own yet); tap one to add it to your run deck. Then the Ladder: 5 battles against guardians who grow stronger rung by rung. You have ONE life — a single defeat ends the run, but everything you earned on the way stays yours.",
+    howBody: "The Draft: 20 picks — each pick offers 3 cards from all 360 (even cards you don't own yet); tap one to add it to your run deck. Then the Ladder: 5 battles against guardians who grow stronger rung by rung. You have ONE life — a single defeat ends the run, but everything you earned on the way stays yours.",
     rewardsTitle: "Rewards — paid as you climb",
     rewardsBody: "Every guardian you beat pays shards on the spot. Beat the 3rd guardian for a Reroll token (swap your draft offers), and the 5th for a Revive token + the exclusive Gauntlet card back + the title “Gauntlet Runner”.",
     startRun: "Start a Run",
@@ -19909,7 +19909,7 @@ window.ZYRAX_SOCIAL = {
    - "Why" coaching (owner amendment): battle tips and the detail
      line are GENERATED from live state / real card data by
      recommendPlay() and whyForCard() — deterministic for a given
-     state, valid for all 60 cards, never hand-written per card.
+     state, valid for all 360 cards, never hand-written per card.
    - The training battle is a GUARANTEED WIN: the rival deck is all
      1-ATK vanilla units behind a weakened 10-HP Core, the player's
      Core is floored every turn, and from round 2 the rival Core
@@ -20199,7 +20199,7 @@ function gSave(s) { Backend.saveGuideState(s); }
 /* ============ generated "why" lines (data-driven) ============ */
 /* One plain-language sentence about what makes THIS card good,
    generated from its real stats, keyword registry entry and ability
-   text patterns — works for all 60 cards, deterministic per card. */
+   text patterns — works for all 360 cards, deterministic per card. */
 function whyForCard(c) {
   if (!c) return null;
   var L = glang();
