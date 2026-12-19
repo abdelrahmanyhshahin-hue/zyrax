@@ -3133,7 +3133,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
 
   <section class="section" id="shopSection">
     <h2 data-i18n="shopTitle">متجر الحزم</h2>
-    <p class="sub" data-i18n="shopSub">حزم إضافية بحظ أوفر — والدفع الآمن عبر PayPal / الكارت بالدولار، والسعر اللي شايفه هو اللي بيتدفع بالظبط. الحزمتان المجانيتان كل يوم يفضلوا زي ما هما بالظبط.</p>
+    <p class="sub" data-i18n="shopSub">حزم إضافية بحظ أوفر — والدفع الآمن عبر PayPal بالدولار، والسعر اللي شايفه هو اللي بيتدفع بالظبط. الحزمتان المجانيتان كل يوم يفضلوا زي ما هما بالظبط.</p>
 
     <!-- build37: New Year event banner (Shop) -->
     <div class="event-banner" id="eventBannerShop" style="display:none;">
@@ -3146,7 +3146,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
     <div class="vipbar"><span data-i18n="vipLbl">نقاط VIP بتاعتك:</span> <b id="vipPoints">0</b></div>
     <div class="shopgrid" id="shopGrid"></div>
     <p class="note" id="shopNotice" style="display:none;"></p>
-    <p class="note" data-i18n="shopNote">الدفع بيتم بأمان عبر PayPal / الكارت وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.</p>
+    <p class="note" data-i18n="shopNote">الدفع بيتم بأمان عبر PayPal وبيتأكد من السيرفر قبل التسليم — اللي بتدفعه بيوصلك على طول.</p>
   </section>
 
   <!-- build13: the Vault — shards-only cosmetics, titles, foil, XP.
@@ -3408,6 +3408,7 @@ body.in-battle .prestige-strip,body.in-battle #prestigeStrip{display:none!import
 
   <footer>
     <span data-i18n="foot">ZYRAX — لعبة ورق خيالية مظلمة من BP Games. تقدمك محفوظ على هذا الجهاز؛ الحسابات السحابية قادمة.</span>
+    <div style="margin-top:12px"><a href="https://launchbuck.com/p/zyrax-tcg-card-battle-game" target="_blank" rel="noopener noreferrer"><img src="https://launchbuck.com/badges/card-light.png" alt="ZYRAX: TCG Card Battle Game — Featured on LaunchBuck" width="190" height="58" /></a></div>
   </footer>
 </div>
 
@@ -18391,7 +18392,7 @@ function loadPaypalSdk(currency) {
   paypalSdkPromises[currency] = new Promise(function (resolve, reject) {
     var s = document.createElement("script");
     s.src = PAYMENTS.paypal.sdkUrl + "?client-id=" + encodeURIComponent(PAYMENTS.paypal.clientId) +
-            "&currency=" + encodeURIComponent(currency) + "&intent=capture&enable-funding=card";
+            "&currency=" + encodeURIComponent(currency) + "&intent=capture";
     s.setAttribute("data-namespace", ns);
     s.onload = function () { resolve(window[ns] || window.paypal); };
     s.onerror = function () { delete paypalSdkPromises[currency]; reject(new Error("paypal sdk failed to load")); };
