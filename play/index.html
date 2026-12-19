@@ -30484,7 +30484,7 @@ function tutorial(){
       var pack=document.getElementById("pack")||document.getElementById("openBtn");
       if(pack)pack.classList.add("pf-reveal-focus");
     }
-    var hasNext=Array.prototype.some.call(g.querySelectorAll("button"),function(b){return /next|التالي/i.test(b.textContent||"");});
+    var hasNext=Array.prototype.some.call(document.querySelectorAll("button"),function(b){return /^(next|التالي)$/i.test((b.textContent||"").trim())&&b.offsetParent!==null;});
     if(hasNext)return;
     var nx=document.createElement("button");nx.className="btn gold small pf-next";nx.textContent=ar()?"التالي":"Next";
     nx.onclick=function(){var b=g.querySelector("[class*=next]");if(b)b.click();};
